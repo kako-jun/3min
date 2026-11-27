@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faPalette, faTableCells, faSquare, faChevronDown } from '@fortawesome/free-solid-svg-icons'
@@ -39,7 +39,10 @@ export function CalendarThemeSelector() {
   const updateCalendarGridStyle = useCalendarStore((state) => state.updateCalendarGridStyle)
   const appTheme = APP_THEMES[settings.appTheme]
   const [isOpen, setIsOpen] = useState(false)
+  const [popupLeft, setPopupLeft] = useState(0)
   const containerRef = useRef<HTMLDivElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const popupRef = useRef<HTMLDivElement>(null)
 
   // 現在表示中の月のテーマとグリッドスタイルを取得（store の getter と同じフォールバック）
   const monthKey = `${view.year}-${String(view.month + 1).padStart(2, '0')}`
@@ -54,6 +57,34 @@ export function CalendarThemeSelector() {
   const handleGridStyleChange = (style: GridStyle) => {
     updateCalendarGridStyle(view.year, view.month, style)
   }
+
+  // ビューポート端でポップアップが切れないよう、開くたびに左右位置を収める。
+  useLayoutEffect(() => {
+    if (!isOpen) return
+
+    const updatePopupPosition = () => {
+      const button = buttonRef.current
+      const container = containerRef.current
+      const popup = popupRef.current
+      if (!button || !container || !popup) return
+
+      const margin = 8
+      const viewportWidth = document.documentElement.clientWidth
+      const popupWidth = popup.getBoundingClientRect().width
+      const maxLeft = Math.max(margin, viewportWidth - popupWidth - margin)
+      const viewportLeft = Math.min(Math.max(button.getBoundingClientRect().left, margin), maxLeft)
+
+      setPopupLeft(viewportLeft - container.getBoundingClientRect().left)
+    }
+
+    updatePopupPosition()
+    window.addEventListener('resize', updatePopupPosition)
+    window.addEventListener('scroll', updatePopupPosition, true)
+    return () => {
+      window.removeEventListener('resize', updatePopupPosition)
+      window.removeEventListener('scroll', updatePopupPosition, true)
+    }
+  }, [isOpen])
 
   // 外側クリックで閉じる
   useEffect(() => {
@@ -75,6 +106,7 @@ export function CalendarThemeSelector() {
     <div className="relative" ref={containerRef}>
       {/* テーマ選択トグルボタン */}
       <button
+        ref={buttonRef}
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         className="flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2 text-xs transition-opacity hover:opacity-80"
@@ -96,13 +128,14 @@ export function CalendarThemeSelector() {
       {/* テーマ選択ポップアップ */}
       {isOpen && (
         <div
-          className="absolute left-1/2 z-10 mt-1 -translate-x-1/2 rounded-lg p-2 shadow-lg"
-          style={{ backgroundColor: appTheme.surface }}
+          ref={popupRef}
+          className="absolute z-10 mt-1 max-w-[calc(100vw-16px)] rounded-lg p-2 shadow-lg"
+          style={{ backgroundColor: appTheme.surface, left: popupLeft }}
         >
           {/* テーマカラー選択（2段） */}
           <div className="flex flex-col gap-1">
             {/* 上段: 明るい系 */}
-            <div className="flex gap-1">
+            <div className="flex flex-wrap gap-1">
               {LIGHT_THEME_IDS.map((themeId) => {
                 const theme = THEMES[themeId]
                 const isSelected = currentThemeId === themeId
@@ -130,7 +163,7 @@ export function CalendarThemeSelector() {
               })}
             </div>
             {/* 下段: 暗い系 */}
-            <div className="flex gap-1">
+            <div className="flex flex-wrap gap-1">
               {DARK_THEME_IDS.map((themeId) => {
                 const theme = THEMES[themeId]
                 const isSelected = currentThemeId === themeId
