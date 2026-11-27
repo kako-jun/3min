@@ -26,7 +26,7 @@ export function AffiliateGrid() {
             >
               {/* 円形 orb 画像 */}
               <div
-                className="relative mx-auto aspect-square w-full overflow-hidden rounded-full transition-transform duration-200 ease-out group-hover:scale-105"
+                className="relative mx-auto aspect-square w-full overflow-hidden rounded-full transition-transform duration-150 ease-out group-hover:scale-105"
                 style={{
                   backgroundColor: appTheme.bg,
                   boxShadow: 'inset 0 0 14px rgba(0,0,0,0.3), 0 0 10px rgba(0,0,0,0.12)',
@@ -39,7 +39,7 @@ export function AffiliateGrid() {
                   decoding="async"
                   width={120}
                   height={120}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-200 ease-out group-hover:scale-105"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-150 ease-out group-hover:scale-105"
                   onError={(e) => {
                     ;(e.currentTarget as HTMLImageElement).style.visibility = 'hidden'
                   }}

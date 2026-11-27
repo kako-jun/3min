@@ -103,7 +103,7 @@ export function EmojiPicker({ onSelect, appTheme }: EmojiPickerProps) {
         createPortal(
           <div
             ref={popupRef}
-            className="fixed z-50 w-64 rounded-lg shadow-xl"
+            className="fixed z-50 w-64 rounded-lg shadow-lg"
             style={{
               top: popupPosition.top,
               left: popupPosition.left,

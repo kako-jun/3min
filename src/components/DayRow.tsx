@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCopy, faClipboard, faTrashCan } from '@fortawesome/free-solid-svg-icons'
+import { faCopy, faPaste, faTrashCan } from '@fortawesome/free-solid-svg-icons'
 import { format } from 'date-fns'
 import { useCalendarStore } from '../lib/store'
 import { APP_THEMES, THEMES } from '../lib/types'
@@ -249,13 +249,17 @@ export function DayRow({
             }}
             onFocus={handleFocus}
             placeholder={t('editor.freeTextPlaceholder')}
-            className="w-full rounded border py-1 pl-2 pr-7 text-sm focus:outline-none"
+            className={`w-full rounded border py-1 pl-2 text-sm focus:outline-none ${localFreeText ? 'pr-[4.5rem]' : 'pr-11'}`}
             style={{
               backgroundColor: appTheme.bg,
               borderColor: appTheme.textMuted,
               color: appTheme.text,
             }}
           />
+          {/* 絵文字ピッカー（入力欄の右端に内蔵） */}
+          <div className="absolute right-0.5 top-1/2 -translate-y-1/2">
+            <EmojiPicker appTheme={settings.appTheme} onSelect={handleEmojiSelect} />
+          </div>
           {localFreeText && (
             <button
               onClick={() => {
@@ -263,7 +267,7 @@ export function DayRow({
                 setLocalFreeText('')
                 handleFreeTextChange('')
               }}
-              className="absolute right-1 top-1/2 -translate-y-1/2 rounded px-1"
+              className="absolute right-9 top-1/2 -translate-y-1/2 rounded px-1"
               style={{ color: appTheme.textMuted }}
               title={t('actions.clear')}
             >
@@ -303,7 +307,17 @@ export function DayRow({
           style={{ backgroundColor: appTheme.bg, color: appTheme.text }}
           title={t('actions.paste')}
         >
-          <FontAwesomeIcon icon={faClipboard} />
+          <FontAwesomeIcon icon={faPaste} />
+        </button>
+
+        {/* クリアボタン（この日の内容を全部消す） */}
+        <button
+          onClick={handleClear}
+          className="shrink-0 rounded px-2 py-1 text-xs transition-opacity hover:opacity-80"
+          style={{ backgroundColor: appTheme.bg, color: appTheme.textMuted }}
+          title={t('actions.clear')}
+        >
+          <FontAwesomeIcon icon={faTrashCan} />
         </button>
       </div>
 
@@ -357,22 +371,6 @@ export function DayRow({
             ))}
           </select>
         </div>
-
-        {/* 絵文字ピッカー */}
-        <EmojiPicker appTheme={settings.appTheme} onSelect={handleEmojiSelect} />
-
-        {/* スペーサー */}
-        <div className="w-3" />
-
-        {/* クリアボタン */}
-        <button
-          onClick={handleClear}
-          className="rounded px-2 py-0.5 text-sm transition-opacity hover:opacity-80"
-          style={{ backgroundColor: appTheme.bg, color: appTheme.textMuted }}
-          title={t('actions.clear')}
-        >
-          <FontAwesomeIcon icon={faTrashCan} />
-        </button>
       </div>
     </div>
   )

@@ -2,14 +2,14 @@ import { useState, useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faChevronDown } from '@fortawesome/free-solid-svg-icons'
+import { faChevronDown, faCalendarDays, faQrcode } from '@fortawesome/free-solid-svg-icons'
 import { useCalendarStore } from '../lib/store'
 import { APP_THEMES } from '../lib/types'
 import { loadOnboardingDismissed, saveOnboardingDismissed } from '../lib/storage'
 
 const PAGES = [
-  { path: '/calendar', titleKey: 'app.title' },
-  { path: '/qr', titleKey: 'app.titleQR' },
+  { path: '/calendar', titleKey: 'app.title', icon: faCalendarDays },
+  { path: '/qr', titleKey: 'app.titleQR', icon: faQrcode },
 ] as const
 
 const TIP_KEYS: Record<string, string> = {
@@ -113,7 +113,7 @@ export function AppHeader() {
         <img
           src="/logo.webp"
           alt=""
-          className="mt-[4px] h-9 w-9"
+          className="mt-[6px] h-8 w-8 max-[380px]:mt-[5px] max-[380px]:h-7 max-[380px]:w-7"
           style={{
             filter: settings.appTheme === 'light' ? 'brightness(0)' : 'brightness(0) invert(1)',
           }}
@@ -122,13 +122,19 @@ export function AppHeader() {
           <div className="relative inline-block" ref={dropdownRef}>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="flex items-center gap-1 text-sm font-bold leading-tight transition-opacity hover:opacity-80"
-              style={{ color: appTheme.text }}
+              aria-expanded={isOpen}
+              className="flex items-center gap-0.5 whitespace-nowrap rounded-full border px-1 py-1 text-sm font-bold leading-tight transition-opacity hover:opacity-80 max-[380px]:text-[13px]"
+              style={{
+                color: appTheme.text,
+                backgroundColor: appTheme.surface,
+                borderColor: `${appTheme.textMuted}40`,
+              }}
             >
+              <FontAwesomeIcon icon={currentPage.icon} style={{ color: appTheme.accent }} />
               {t(currentPage.titleKey)}
               <FontAwesomeIcon
                 icon={faChevronDown}
-                className="animate-gentle-bounce text-xs"
+                className={`text-[10px] transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}`}
                 style={{ color: appTheme.accent }}
               />
             </button>
@@ -142,12 +148,13 @@ export function AppHeader() {
                   <button
                     key={page.path}
                     onClick={() => handleSelect(page.path)}
-                    className="block w-full px-4 py-2 text-left text-sm transition-opacity hover:opacity-70"
+                    className="flex w-full items-center gap-2 px-4 py-2 text-left text-sm transition-opacity hover:opacity-70"
                     style={{
                       color: appTheme.text,
                       backgroundColor: page.path === currentPage.path ? appTheme.bg : 'transparent',
                     }}
                   >
+                    <FontAwesomeIcon icon={page.icon} style={{ color: appTheme.accent }} />
                     {t(page.titleKey)}
                   </button>
                 ))}
@@ -169,7 +176,11 @@ export function AppHeader() {
               </button>
             )}
           </div>
-          <p className="mt-0.5 text-[10px] leading-tight" style={{ color: appTheme.textMuted }}>
+          {/* キャッチフレーズはピルのタイトル文字の開始位置にほぼ揃える */}
+          <p
+            className="mt-0.5 pl-5 text-[10px] leading-tight"
+            style={{ color: appTheme.textMuted }}
+          >
             {t('app.tagline')}
           </p>
         </div>

@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faPalette, faTableCells, faSquare } from '@fortawesome/free-solid-svg-icons'
+import { faPalette, faTableCells, faSquare, faChevronDown } from '@fortawesome/free-solid-svg-icons'
 import { useCalendarStore } from '../lib/store'
 import { THEMES, APP_THEMES, type CalendarThemeId, type GridStyle } from '../lib/types'
 
@@ -76,7 +76,8 @@ export function CalendarThemeSelector() {
       {/* テーマ選択トグルボタン */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex h-[26px] items-center gap-1.5 rounded-full border px-3 text-xs transition-opacity hover:opacity-80"
+        aria-expanded={isOpen}
+        className="flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2 text-xs transition-opacity hover:opacity-80"
         style={{
           backgroundColor: appTheme.surface,
           color: appTheme.text,
@@ -86,6 +87,10 @@ export function CalendarThemeSelector() {
       >
         <FontAwesomeIcon icon={faPalette} />
         <span className="h-3 w-3 rounded-full" style={{ backgroundColor: currentTheme.bg }} />
+        <FontAwesomeIcon
+          icon={faChevronDown}
+          className={`text-[10px] transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}`}
+        />
       </button>
 
       {/* テーマ選択ポップアップ */}

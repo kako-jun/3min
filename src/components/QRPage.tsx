@@ -4,7 +4,7 @@ import { QRCode } from 'react-qrcode-logo'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
-  faDownload,
+  faFileArrowDown,
   faShareNodes,
   faGear,
   faShieldHalved,
@@ -190,7 +190,7 @@ export function QRPage() {
               className="flex flex-1 items-center justify-center gap-2 rounded py-3 text-sm font-bold transition-opacity hover:opacity-80 disabled:opacity-40"
               style={{ backgroundColor: appTheme.surface, color: appTheme.text }}
             >
-              <FontAwesomeIcon icon={faDownload} />
+              <FontAwesomeIcon icon={faFileArrowDown} />
               {t('actions.download')}
             </button>
           </div>

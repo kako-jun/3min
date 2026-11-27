@@ -503,7 +503,7 @@ export function SettingsPanel({ isOpen, onClose }: SettingsPanelProps) {
               href="https://github.com/sponsors/kako-jun"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm transition-all hover:opacity-80"
+              className="inline-flex items-center gap-2 rounded border px-4 py-2 text-sm transition-all hover:opacity-80"
               style={{
                 backgroundColor: appTheme.bg,
                 borderColor: appTheme.textMuted,
@@ -525,7 +525,7 @@ export function SettingsPanel({ isOpen, onClose }: SettingsPanelProps) {
                 href="https://amzn.to/4vcZqRx"
                 target="_blank"
                 rel="noopener noreferrer sponsored nofollow"
-                className="inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm transition-all hover:opacity-80"
+                className="inline-flex items-center gap-2 rounded border px-4 py-2 text-sm transition-all hover:opacity-80"
                 style={{
                   backgroundColor: appTheme.bg,
                   borderColor: appTheme.textMuted,

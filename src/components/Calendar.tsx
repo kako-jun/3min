@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect, useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faGear, faReply } from '@fortawesome/free-solid-svg-icons'
+import { faGear, faCopy } from '@fortawesome/free-solid-svg-icons'
 import { useCalendarStore } from '../lib/store'
 import { getYearMonthParams } from '../lib/calendar'
 import { APP_THEMES } from '../lib/types'
@@ -86,19 +86,19 @@ export function Calendar() {
         {/* カレンダーグリッド + コントロール（テーマ＆アクション） */}
         <div className="flex flex-col items-center gap-2 lg:w-1/2">
           <CalendarGridCanvas ref={calendarRef} comment={comment} />
-          <div className="flex items-center gap-3">
+          <div className="flex w-full flex-wrap items-center justify-center gap-1.5">
             <CalendarThemeSelector />
             <button
               onClick={handleCopyFromPrev}
               disabled={isCopying}
-              className="flex items-center gap-1 rounded-full border px-3 py-1 text-xs transition-opacity hover:opacity-80 disabled:opacity-50"
+              className="flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2 text-xs transition-opacity hover:opacity-80 disabled:opacity-50"
               style={{
                 backgroundColor: appTheme.surface,
                 color: appTheme.text,
                 borderColor: `${appTheme.textMuted}40`,
               }}
             >
-              <FontAwesomeIcon icon={faReply} />
+              <FontAwesomeIcon icon={faCopy} />
               <span>{t('actions.copyFromPrevShort')}</span>
             </button>
             <ActionButtons calendarRef={calendarRef} filename={filename} />

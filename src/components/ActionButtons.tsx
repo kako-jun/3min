@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faShareNodes, faDownload } from '@fortawesome/free-solid-svg-icons'
+import { faShareNodes, faFileArrowDown } from '@fortawesome/free-solid-svg-icons'
 import { dataURLToBlob, downloadBlob, shareBlob } from '../lib/capture'
 import { useCalendarStore } from '../lib/store'
 import { APP_THEMES } from '../lib/types'
@@ -65,22 +65,28 @@ export function ActionButtons({ calendarRef, filename }: ActionButtonsProps) {
       <button
         onClick={handleShare}
         disabled={isProcessing}
-        className="flex h-8 w-8 items-center justify-center rounded-full text-white transition-opacity hover:opacity-80 disabled:opacity-50"
+        className="flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 text-xs text-white transition-opacity hover:opacity-80 disabled:opacity-50"
         style={{ backgroundColor: appTheme.accent }}
         title={t('actions.share')}
       >
         <FontAwesomeIcon icon={faShareNodes} />
+        <span>{t('actions.share')}</span>
       </button>
 
-      {/* ダウンロードボタン */}
+      {/* ダウンロードボタン（画像として保存） */}
       <button
         onClick={handleDownload}
         disabled={isProcessing}
-        className="flex h-8 w-8 items-center justify-center rounded-full transition-opacity hover:opacity-80 disabled:opacity-50"
-        style={{ backgroundColor: appTheme.surface, color: appTheme.text }}
+        className="flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2 text-xs transition-opacity hover:opacity-80 disabled:opacity-50"
+        style={{
+          backgroundColor: appTheme.surface,
+          color: appTheme.text,
+          borderColor: `${appTheme.textMuted}40`,
+        }}
         title={t('actions.download')}
       >
-        <FontAwesomeIcon icon={faDownload} />
+        <FontAwesomeIcon icon={faFileArrowDown} />
+        <span>{t('actions.download')}</span>
       </button>
 
       {/* メッセージ表示（ポップアップ） */}

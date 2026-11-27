@@ -66,17 +66,17 @@ Inter, "Zen Kaku Gothic Antique", "Noto Sans SC", system-ui, Avenir, Helvetica, 
 
 ### Type Scale
 
-| Element          | Size    | Weight | Notes                    |
-| ---------------- | ------- | ------ | ------------------------ |
-| Calendar month   | 24px    | bold   | Canvas rendered          |
-| Calendar year    | 16px    | bold   | Opacity 0.6              |
-| Weekday headers  | 14px    | bold   |                          |
-| Date numbers     | 12px    | bold   | In calendar cells        |
-| Free text (cell) | 10px    | bold   | Wrapped in cell          |
-| Time (cell)      | 9px     | bold   |                          |
-| Rokuyo           | 6px     | —      | Tiny traditional markers |
-| UI labels        | 12-14px | 400    | Forms, settings          |
-| Buttons          | 12-14px | —      |                          |
+| Element          | Size    | Weight | Notes                                                                                                                          |
+| ---------------- | ------- | ------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Calendar month   | 24px    | bold   | Canvas rendered                                                                                                                |
+| Calendar year    | 16px    | bold   | Opacity 0.6                                                                                                                    |
+| Weekday headers  | 14px    | bold   |                                                                                                                                |
+| Date numbers     | 12px    | bold   | In calendar cells                                                                                                              |
+| Free text (cell) | 10-13px | bold   | Wrapped in cell; grows up to 13px when the cell has room (short text; a time line leaves less room). Cell height never changes |
+| Time (cell)      | 9px     | bold   |                                                                                                                                |
+| Rokuyo           | 6px     | —      | Tiny traditional markers                                                                                                       |
+| UI labels        | 12-14px | 400    | Forms, settings                                                                                                                |
+| Buttons          | 12-14px | —      |                                                                                                                                |
 
 Font rendering: `optimizeLegibility`, antialiased.
 
@@ -166,14 +166,15 @@ Font rendering: `optimizeLegibility`, antialiased.
 
 ### Border Radius
 
-| Component      | Radius        |
-| -------------- | ------------- |
-| Buttons        | `4px`         |
-| Cards/surfaces | `4-8px`       |
-| Toggle switch  | `9999px`      |
-| Modal          | `8px`         |
-| Calendar cells | `4px` / `0px` |
-| Stamps         | `2px`         |
+| Component            | Radius                  |
+| -------------------- | ----------------------- |
+| Buttons              | `4px`                   |
+| Toolbar/header pills | `9999px` (rounded-full) |
+| Cards/surfaces       | `4-8px`                 |
+| Toggle switch        | `9999px`                |
+| Modal                | `8px`                   |
+| Calendar cells       | `4px` / `0px`           |
+| Stamps               | `2px`                   |
 
 ### Z-Index
 

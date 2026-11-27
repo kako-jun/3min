@@ -33,7 +33,10 @@ export function MonthSelector({ title }: MonthSelectorProps) {
         ◀
       </button>
 
-      <h1 className="text-lg font-bold" style={{ color: appTheme.text }}>
+      <h1
+        className="whitespace-nowrap text-lg font-bold max-[420px]:text-base"
+        style={{ color: appTheme.text }}
+      >
         {title}
       </h1>
 
