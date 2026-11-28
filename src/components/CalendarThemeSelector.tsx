@@ -129,13 +129,13 @@ export function CalendarThemeSelector() {
       {isOpen && (
         <div
           ref={popupRef}
-          className="absolute z-10 mt-1 max-w-[calc(100vw-16px)] rounded-lg p-2 shadow-lg"
+          className="absolute z-10 mt-1 w-[208px] max-w-[calc(100vw-16px)] rounded-lg p-2 shadow-lg"
           style={{ backgroundColor: appTheme.surface, left: popupLeft }}
         >
           {/* テーマカラー選択（2段） */}
           <div className="flex flex-col gap-1">
             {/* 上段: 明るい系 */}
-            <div className="flex flex-wrap gap-1">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(24px,1fr))] justify-items-center gap-1">
               {LIGHT_THEME_IDS.map((themeId) => {
                 const theme = THEMES[themeId]
                 const isSelected = currentThemeId === themeId
@@ -151,6 +151,7 @@ export function CalendarThemeSelector() {
                       backgroundColor: theme.bg,
                       // @ts-expect-error CSS custom property for Tailwind ring color
                       '--tw-ring-color': isSelected ? appTheme.accent : undefined,
+                      '--tw-ring-offset-color': appTheme.surface,
                     }}
                     title={t(`calendarThemes.${themeId}`)}
                   >
@@ -163,7 +164,7 @@ export function CalendarThemeSelector() {
               })}
             </div>
             {/* 下段: 暗い系 */}
-            <div className="flex flex-wrap gap-1">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(24px,1fr))] justify-items-center gap-1">
               {DARK_THEME_IDS.map((themeId) => {
                 const theme = THEMES[themeId]
                 const isSelected = currentThemeId === themeId
@@ -179,6 +180,7 @@ export function CalendarThemeSelector() {
                       backgroundColor: theme.bg,
                       // @ts-expect-error CSS custom property for Tailwind ring color
                       '--tw-ring-color': isSelected ? appTheme.accent : undefined,
+                      '--tw-ring-offset-color': appTheme.surface,
                     }}
                     title={t(`calendarThemes.${themeId}`)}
                   >
@@ -209,6 +211,7 @@ export function CalendarThemeSelector() {
                 color: appTheme.text,
                 // @ts-expect-error CSS custom property for Tailwind ring color
                 '--tw-ring-color': currentGridStyle === 'rounded' ? appTheme.accent : undefined,
+                '--tw-ring-offset-color': appTheme.surface,
               }}
               title={t('gridStyles.rounded')}
             >
@@ -226,6 +229,7 @@ export function CalendarThemeSelector() {
                 color: appTheme.text,
                 // @ts-expect-error CSS custom property for Tailwind ring color
                 '--tw-ring-color': currentGridStyle === 'lined' ? appTheme.accent : undefined,
+                '--tw-ring-offset-color': appTheme.surface,
               }}
               title={t('gridStyles.lined')}
             >

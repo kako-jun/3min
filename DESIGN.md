@@ -28,6 +28,8 @@ Each theme defines: bg, surface, text, accent.
 
 **Dark themes:** Neutral, Red (`#f87171`), Orange (`#fb923c`), Yellow (`#facc15`), Green (`#4ade80`), Blue (`#60a5fa`), Purple (`#c084fc`)
 
+The calendar theme picker presents matching light and dark colors in aligned rows of seven. Its width is capped by the viewport; on exceptionally narrow screens both rows wrap into matching columns. Selection rings use the current app surface for their offset.
+
 ### Day Colors
 
 | Day      | Light     | Dark      |
