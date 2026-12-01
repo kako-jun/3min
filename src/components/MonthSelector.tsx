@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons'
@@ -10,19 +10,27 @@ import { MonthPicker } from './MonthPicker'
 
 interface MonthSelectorProps {
   title: string
+  /** 外枠と見出し。ヘッダー行に収める計測を親が行うため、親が持つ */
+  containerRef: RefObject<HTMLDivElement>
+  headingRef: RefObject<HTMLHeadingElement>
   /** 年月選択UIの開閉。カレンダー内の年月表示からも開くため親が持つ */
   isPickerOpen: boolean
   onPickerOpenChange: (open: boolean) => void
 }
 
-export function MonthSelector({ title, isPickerOpen, onPickerOpenChange }: MonthSelectorProps) {
+export function MonthSelector({
+  title,
+  containerRef,
+  headingRef,
+  isPickerOpen,
+  onPickerOpenChange,
+}: MonthSelectorProps) {
   const { t } = useTranslation()
   const view = useCalendarStore((state) => state.view)
   const goToPrevMonth = useCalendarStore((state) => state.goToPrevMonth)
   const goToNextMonth = useCalendarStore((state) => state.goToNextMonth)
   const settings = useCalendarStore((state) => state.settings)
   const appTheme = APP_THEMES[settings.appTheme]
-  const containerRef = useRef<HTMLDivElement>(null)
   const titleButtonRef = useRef<HTMLButtonElement>(null)
 
   const closePicker = useCallback(() => {
@@ -79,6 +87,7 @@ export function MonthSelector({ title, isPickerOpen, onPickerOpenChange }: Month
       </button>
 
       <h1
+        ref={headingRef}
         className="whitespace-nowrap text-lg font-bold max-[420px]:text-base"
         style={{ color: appTheme.text }}
       >

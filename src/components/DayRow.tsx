@@ -315,7 +315,7 @@ export function DayRow({
           onClick={handleClear}
           className="shrink-0 rounded px-2 py-1 text-xs transition-opacity hover:opacity-80"
           style={{ backgroundColor: appTheme.bg, color: appTheme.textMuted }}
-          title={t('actions.clear')}
+          title={t('actions.clearDay')}
         >
           <FontAwesomeIcon icon={faTrashCan} />
         </button>

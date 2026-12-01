@@ -68,17 +68,17 @@ Inter, "Zen Kaku Gothic Antique", "Noto Sans SC", system-ui, Avenir, Helvetica, 
 
 ### Type Scale
 
-| Element          | Size    | Weight | Notes                                                                                                                          |
-| ---------------- | ------- | ------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| Calendar month   | 24px    | bold   | Canvas rendered                                                                                                                |
-| Calendar year    | 16px    | bold   | Opacity 0.6                                                                                                                    |
-| Weekday headers  | 14px    | bold   |                                                                                                                                |
-| Date numbers     | 12px    | bold   | In calendar cells                                                                                                              |
-| Free text (cell) | 10-13px | bold   | Wrapped in cell; grows up to 13px when the cell has room (short text; a time line leaves less room). Cell height never changes |
-| Time (cell)      | 9px     | bold   |                                                                                                                                |
-| Rokuyo           | 6px     | —      | Tiny traditional markers                                                                                                       |
-| UI labels        | 12-14px | 400    | Forms, settings                                                                                                                |
-| Buttons          | 12-14px | —      |                                                                                                                                |
+| Element          | Size    | Weight | Notes                                                                                                                                                                                                                                                  |
+| ---------------- | ------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Calendar month   | 24px    | bold   | Canvas rendered                                                                                                                                                                                                                                        |
+| Calendar year    | 16px    | bold   | Opacity 0.6                                                                                                                                                                                                                                            |
+| Weekday headers  | 14px    | bold   |                                                                                                                                                                                                                                                        |
+| Date numbers     | 12px    | bold   | In calendar cells                                                                                                                                                                                                                                      |
+| Free text (cell) | 10-13px | bold   | Wrapped in cell. Largest of 13-10px at which the whole text fits (a time line leaves less room), measured with the canvas wrapping and remeasured when web fonts load. If 10px does not fit, 10px using all available lines. Cell height never changes |
+| Time (cell)      | 9px     | bold   |                                                                                                                                                                                                                                                        |
+| Rokuyo           | 6px     | —      | Tiny traditional markers                                                                                                                                                                                                                               |
+| UI labels        | 12-14px | 400    | Forms, settings                                                                                                                                                                                                                                        |
+| Buttons          | 12-14px | —      |                                                                                                                                                                                                                                                        |
 
 Font rendering: `optimizeLegibility`, antialiased.
 
@@ -129,7 +129,16 @@ Font rendering: `optimizeLegibility`, antialiased.
 - Color circles: `24px` diameter
 - Inner circle: `10px`
 - Selected: `ring-2`, `ring-offset-1`, accent ring
-- Layout: 7 circles per row, 2 rows
+- Layout: 2 rows (light, dark) of 7 circles in aligned columns. The popup is `208px` wide, capped to the viewport (8px margin); if it gets narrower than that, both rows wrap into the same number of columns
+- Closes on: outside click or tap (`pointerdown`), focus leaving the selector, Escape (focus returns to the trigger). Choosing a color keeps it open
+
+### App Header
+
+- Tagline: below the app name pill, no indent. Its length never widens the header column or moves other header items. Same size and color
+  - One line whenever it fits (measured, no breakpoint) in the pill width, or in the free space from the pill's left edge to the next item (the month selector on the calendar, the gear on `/qr`), without shrinking the year-month title. Up to the pill width it is centered on the pill; a longer line starts at the pill's left edge and extends to the right
+  - Otherwise it wraps to the pill width, centered. Korean wraps only at spaces
+- `1px` space above the app name pill so that its top border stays visible at the top edge of the screen; it does not move other header items
+- Year-month title: only when the header row cannot fit it without overlap, its font size shrinks by just as much as needed (measured, no breakpoint), but never below `12px` (and never enlarged if it is already smaller). At the floor, some overlap is accepted (e.g. a `320px` viewport or a large browser default font size). Other header items keep their size. It returns to the normal size when there is room
 
 ### Settings Modal
 

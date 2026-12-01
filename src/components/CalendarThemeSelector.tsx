@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faPalette, faTableCells, faSquare, faChevronDown } from '@fortawesome/free-solid-svg-icons'
 import { useCalendarStore } from '../lib/store'
+import { isOutsideElements } from '../lib/monthPicker'
 import { THEMES, APP_THEMES, type CalendarThemeId, type GridStyle } from '../lib/types'
 
 // 上段: 明るい系（白→虹）
@@ -86,18 +87,30 @@ export function CalendarThemeSelector() {
     }
   }, [isOpen])
 
-  // 外側クリックで閉じる
+  // 外側クリック・フォーカスの移動・Escape で閉じる
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+    if (!isOpen) return
+
+    const handleOutside = (event: Event) => {
+      if (isOutsideElements(event.target as Node, [containerRef.current])) {
         setIsOpen(false)
       }
     }
-
-    if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside)
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setIsOpen(false)
+      buttonRef.current?.focus({ preventScroll: true })
     }
-    return () => document.removeEventListener('mousedown', handleClickOutside)
+
+    // タッチ操作では mousedown が発火しない場合があるため pointerdown を使う
+    document.addEventListener('pointerdown', handleOutside)
+    document.addEventListener('focusin', handleOutside)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', handleOutside)
+      document.removeEventListener('focusin', handleOutside)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
   }, [isOpen])
 
   const currentTheme = THEMES[currentThemeId]

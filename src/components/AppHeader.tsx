@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -22,8 +22,15 @@ const TIP_TRANSLATION_KEYS: Record<string, string> = {
   '/qr': 'onboarding.calendarTip',
 }
 
-export function AppHeader() {
-  const { t } = useTranslation()
+interface AppHeaderProps {
+  /** ヘッダー行の幅を測る親向け */
+  headerRef?: RefObject<HTMLElement>
+  nameButtonRef?: RefObject<HTMLButtonElement>
+  taglineRef?: RefObject<HTMLParagraphElement>
+}
+
+export function AppHeader({ headerRef, nameButtonRef, taglineRef }: AppHeaderProps) {
+  const { t, i18n } = useTranslation()
   const location = useLocation()
   const navigate = useNavigate()
   const settings = useCalendarStore((state) => state.settings)
@@ -108,7 +115,8 @@ export function AppHeader() {
   }
 
   return (
-    <header className="text-left">
+    // ピル上の 1px は -mb-px で打ち消し、ヘッダー行の高さと他の要素の位置を保つ
+    <header ref={headerRef} className="-mb-px text-left">
       <div className="flex">
         <img
           src="/logo.webp"
@@ -119,8 +127,10 @@ export function AppHeader() {
           }}
         />
         <div>
-          <div className="relative inline-block" ref={dropdownRef}>
+          {/* 画面上端でピルの上の枠線が見えるように 1px 空ける */}
+          <div className="relative mt-px inline-block" ref={dropdownRef}>
             <button
+              ref={nameButtonRef}
               onClick={() => setIsOpen(!isOpen)}
               aria-expanded={isOpen}
               className="flex items-center gap-0.5 whitespace-nowrap rounded-full border px-1 py-1 text-sm font-bold leading-tight transition-opacity hover:opacity-80 max-[380px]:text-[13px]"
@@ -176,9 +186,15 @@ export function AppHeader() {
               </button>
             )}
           </div>
-          {/* キャッチフレーズはピルのタイトル文字の開始位置にほぼ揃える */}
+          {/*
+            キャッチフレーズは w-0 min-w-full で列の幅を広げず、ピルの中央に置く。
+            1 行で置ける空きがあれば親が折り返しを止める（ピルより長い行は左端から右へ伸びる）。
+            空きがなければピルの幅で折り返す
+          */}
           <p
-            className="mt-0.5 pl-5 text-[10px] leading-tight"
+            ref={taglineRef}
+            // 韓国語は空白でだけ折り返す（既定では単語の途中で改行される）
+            className={`mt-0.5 w-0 min-w-full text-center text-[10px] leading-tight ${i18n.language === 'ko' ? 'break-keep' : ''}`}
             style={{ color: appTheme.textMuted }}
           >
             {t('app.tagline')}

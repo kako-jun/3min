@@ -86,6 +86,7 @@
     "copy": "복사",
     "paste": "붙여넣기",
     "clear": "지우기",
+    "clearDay": "이 날 전체 지우기",
     "settings": "설정",
     "copyFromPrev": "지난달에서 복사",
     "copyFromPrevShort": "지난달에서"

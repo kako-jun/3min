@@ -86,6 +86,7 @@
     "copy": "コピー",
     "paste": "ペースト",
     "clear": "クリア",
+    "clearDay": "この日をすべて消去",
     "settings": "設定",
     "copyFromPrev": "先月からコピー",
     "copyFromPrevShort": "先月から"
