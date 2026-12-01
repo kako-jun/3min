@@ -17,6 +17,8 @@ import { getRokuyoName } from '../lib/rokuyo'
 import { getWarekiYear } from '../lib/wareki'
 import { useMonthSwipe } from '../hooks/useMonthSwipe'
 import { createHitAreaProps } from '../lib/hitArea'
+import { fitFreeTextFontSize } from '../lib/cellText'
+import { useFontLoadCount } from '../hooks/useFontLoadCount'
 import { THEMES, SYMBOL_STYLES, STAMP_STYLES } from '../lib/types'
 
 /** 記号系スタイルを取得 */
@@ -25,44 +27,23 @@ function getSymbolStyle(symbolKey: string | null | undefined) {
   return SYMBOL_STYLES.find((s) => s.key === symbolKey) ?? null
 }
 
-/**
- * 予定テキストの文字サイズを、セルの空き具合に合わせて決める。
- * 基準は 10px（DESIGN.md）。時刻やスタンプで場所を取られていないセルでは、
- * 行数が収まる範囲で最大 13px まで大きくする。縦のレイアウトは一切変えない
- * （スマホでスクロールなしに使う前提を守るため）。
- */
-function fitFreeTextFontSize(
-  text: string,
-  textWidth: number,
-  availableH: number
-): { fontSize: number; maxLines: number } {
-  for (const fontSize of [13, 12, 11, 10]) {
-    // 1文字の幅の見積もり: 全角=1em、半角=0.62em（太字の英数字は太めに見積もる）
-    let lines = 1
-    let lineWidth = 0
-    for (const ch of text) {
-      if (ch === '\n') {
-        lines += 1
-        lineWidth = 0
-        continue
-      }
-      const w = /[^\x00-\xff]/.test(ch) ? fontSize : fontSize * 0.62
-      if (lineWidth + w > textWidth) {
-        lines += 1
-        lineWidth = w
-      } else {
-        lineWidth += w
-      }
-    }
-    if (lines * fontSize <= availableH) return { fontSize, maxLines: lines }
-  }
-  return { fontSize: 10, maxLines: Math.floor(availableH / 10) }
-}
-
 /** スタンプ系スタイルを取得 */
 function getStampStyle(stampKey: string | null | undefined) {
   if (!stampKey) return null
   return STAMP_STYLES.find((s) => s.key === stampKey) ?? null
+}
+
+/** 描画と同じ折り返しで、全文が何行になるかを数える */
+function countTextLines(text: string, width: number, fontSize: number): number {
+  const node = new Konva.Text({
+    text,
+    width,
+    fontSize,
+    fontStyle: 'bold',
+    fontFamily: FONT_FAMILY,
+    wrap: 'char',
+  })
+  return node.textArr.length
 }
 
 /** Canvas のベースサイズ（論理ピクセル） */
@@ -243,6 +224,9 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
     const backgroundImage = useLoadImage(settings.backgroundImage)
     // 店名ロゴ
     const shopLogoImage = useLoadImage(settings.shopLogo)
+
+    // Web フォントが後から届いたら、予定テキストを測り直して描き直す
+    const fontLoadCount = useFontLoadCount()
 
     const entryMap = useMemo(() => {
       const map = new Map<string, (typeof entries)[number]>()
@@ -746,19 +730,19 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
                     (() => {
                       const availableH = cellHeight - (time ? 44 : 30)
                       if (availableH < 10) return null
-                      // 時刻があるセルは使える高さが減るが、その範囲でも収まれば文字を大きくする（スタンプは上帯にあり干渉しない）
-                      const { fontSize, maxLines } = fitFreeTextFontSize(
-                        freeText,
-                        cellWidth - 8,
-                        availableH
+                      // 時刻があるセルは使える高さが減るが、その範囲でも全文が収まれば文字を大きくする（スタンプは上帯にあり干渉しない）
+                      const textWidth = cellWidth - 8
+                      const fontSize = fitFreeTextFontSize(availableH, (size) =>
+                        countTextLines(freeText, textWidth, size)
                       )
-                      const textH = maxLines * fontSize
                       return (
                         <Text
+                          // Konva は折り返し結果を保持するため、フォント到着後は作り直す
+                          key={fontLoadCount}
                           x={4}
                           y={time ? 40 : 26}
-                          width={cellWidth - 8}
-                          height={textH}
+                          width={textWidth}
+                          height={availableH}
                           text={freeText}
                           fontSize={fontSize}
                           fontStyle="bold"
