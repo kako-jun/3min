@@ -108,7 +108,8 @@ export function AppHeader() {
   }
 
   return (
-    <header className="text-left">
+    // ピル上の 1px は -mb-px で打ち消し、ヘッダー行の高さと他の要素の位置を保つ
+    <header className="-mb-px text-left">
       <div className="flex">
         <img
           src="/logo.webp"
@@ -119,7 +120,8 @@ export function AppHeader() {
           }}
         />
         <div>
-          <div className="relative inline-block" ref={dropdownRef}>
+          {/* 画面上端でピルの上の枠線が見えるように 1px 空ける */}
+          <div className="relative mt-px inline-block" ref={dropdownRef}>
             <button
               onClick={() => setIsOpen(!isOpen)}
               aria-expanded={isOpen}
@@ -176,9 +178,9 @@ export function AppHeader() {
               </button>
             )}
           </div>
-          {/* キャッチフレーズはピルのタイトル文字の開始位置にほぼ揃える */}
+          {/* キャッチフレーズはピルの幅で折り返して中央に置く。w-0 min-w-full で列の幅を広げない */}
           <p
-            className="mt-0.5 pl-5 text-[10px] leading-tight"
+            className="mt-0.5 w-0 min-w-full text-center text-[10px] leading-tight"
             style={{ color: appTheme.textMuted }}
           >
             {t('app.tagline')}
