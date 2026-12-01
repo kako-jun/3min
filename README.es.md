@@ -60,6 +60,8 @@ Toca una fecha en el calendario, aparecerá la pantalla de edición abajo.
 ¡Solo toca los botones!
 También puedes introducir horario y comentarios libres.
 
+**Cambiar de mes** - Desliza el calendario a la izquierda o a la derecha para ir al mes siguiente o al anterior (a la izquierda es el siguiente). Toca el mes y el año para elegir directamente cualquier mes (desde mayo de 2019).
+
 ### Paso 2: Configura el nombre de la tienda (opcional)
 
 Toca el botón **⚙️Configuración** arriba a la derecha para configurar el nombre y logo de la tienda.

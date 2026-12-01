@@ -91,6 +91,14 @@ Font rendering: `optimizeLegibility`, antialiased.
 - Cell gap: `4px` (rounded) / `0px` (lined)
 - Padding: `12px`
 
+### Month Picker
+
+- Trigger: the year-month title (small accent chevron below it, adding no header width) and the year-month text inside the calendar canvas
+- Popup: `240px` wide, capped to the viewport (8px margin), `shadow-lg`, 1px muted border, border radius `8px`, z-index `50`
+- Year row: previous / next buttons around the year. Months: 4 columns x 3 rows, buttons `36px` high
+- Current month: accent bg, white text. Months before May 2019: disabled at 30% opacity
+- Month swipe on the calendar canvas has no visual transition
+
 ### Quick Input Buttons
 
 - Height: `28px`

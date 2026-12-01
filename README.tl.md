@@ -60,6 +60,8 @@ I-tap ang petsa sa calendar, lalabas ang editing screen sa ibaba.
 I-tap lang ang mga button!
 Maaari ring maglagay ng oras at libreng komento.
 
+**Paglipat ng buwan** - I-swipe ang calendar pakaliwa o pakanan para lumipat sa susunod o nakaraang buwan (pakaliwa para sa susunod). I-tap ang buwan at taon para direktang pumili ng kahit anong buwan (mula Mayo 2019).
+
 ### Hakbang 2: I-set ang pangalan ng tindahan (opsyonal)
 
 I-tap ang **⚙️Settings** button sa kanang itaas para i-set ang pangalan at logo ng tindahan.

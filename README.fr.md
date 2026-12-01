@@ -60,6 +60,8 @@ Touchez une date sur le calendrier, l'écran d'édition apparaîtra en dessous.
 Touchez simplement les boutons !
 Vous pouvez aussi saisir des horaires et des commentaires libres.
 
+**Changer de mois** - Faites glisser le calendrier vers la gauche ou la droite pour passer au mois suivant ou précédent (vers la gauche pour le suivant). Touchez le mois et l'année pour choisir directement n'importe quel mois (à partir de mai 2019).
+
 ### Étape 2 : Configurez le nom du commerce (optionnel)
 
 Touchez le bouton **⚙️Paramètres** en haut à droite pour configurer le nom et le logo du commerce.

@@ -61,6 +61,8 @@ Just tap the buttons!
 
 You can also add time slots and custom comments.
 
+**Changing months** - Swipe the calendar left or right to move to the next or previous month (swipe left for next). Tap the month and year to pick any month directly (May 2019 or later).
+
 ### Step 2: Set your shop name (optional)
 
 Tap the **⚙️ Settings** button in the top right to set your shop name and logo.
