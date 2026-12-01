@@ -130,13 +130,13 @@ Font rendering: `optimizeLegibility`, antialiased.
 - Inner circle: `10px`
 - Selected: `ring-2`, `ring-offset-1`, accent ring
 - Layout: 2 rows (light, dark) of 7 circles in aligned columns. The popup is `208px` wide, capped to the viewport (8px margin); if it gets narrower than that, both rows wrap into the same number of columns
-- Closes on: outside click, focus leaving the selector, Escape (focus returns to the trigger). Choosing a color keeps it open
+- Closes on: outside click or tap (`pointerdown`), focus leaving the selector, Escape (focus returns to the trigger). Choosing a color keeps it open
 
 ### App Header
 
 - Tagline: centered below the app name pill and wrapped to the pill width (no indent). Its length never widens the header column or moves the pill. Same size and color. Korean wraps only at spaces
 - `1px` space above the app name pill so that its top border stays visible at the top edge of the screen; it does not move other header items
-- Year-month title: only when the header row cannot fit it without overlap, its font size shrinks by just as much as needed (measured, no breakpoint). Other header items keep their size. It returns to the normal size when there is room
+- Year-month title: only when the header row cannot fit it without overlap, its font size shrinks by just as much as needed (measured, no breakpoint), but never below `12px` (and never enlarged if it is already smaller). At the floor, some overlap is accepted (e.g. a `320px` viewport or a large browser default font size). Other header items keep their size. It returns to the normal size when there is room
 
 ### Settings Modal
 
