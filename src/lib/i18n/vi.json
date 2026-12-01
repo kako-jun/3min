@@ -214,7 +214,11 @@
   },
   "aria": {
     "previousMonth": "Tháng trước",
-    "nextMonth": "Tháng sau"
+    "nextMonth": "Tháng sau",
+    "openMonthPicker": "{{title}} (chọn tháng và năm)",
+    "monthPicker": "Chọn tháng và năm",
+    "previousYear": "Năm trước",
+    "nextYear": "Năm sau"
   },
   "pwa": {
     "updateRestarting": "Có phiên bản mới. Đang khởi động lại..."

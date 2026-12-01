@@ -214,7 +214,11 @@
   },
   "aria": {
     "previousMonth": "अघिल्लो महिना",
-    "nextMonth": "अर्को महिना"
+    "nextMonth": "अर्को महिना",
+    "openMonthPicker": "{{title}} (महिना र वर्ष छान्नुहोस्)",
+    "monthPicker": "महिना र वर्ष छान्नुहोस्",
+    "previousYear": "अघिल्लो वर्ष",
+    "nextYear": "अर्को वर्ष"
   },
   "pwa": {
     "updateRestarting": "नयाँ संस्करण उपलब्ध छ। पुनः सुरु हुँदैछ..."

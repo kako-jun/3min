@@ -214,7 +214,11 @@
   },
   "aria": {
     "previousMonth": "เดือนก่อนหน้า",
-    "nextMonth": "เดือนถัดไป"
+    "nextMonth": "เดือนถัดไป",
+    "openMonthPicker": "{{title}} (เลือกเดือนและปี)",
+    "monthPicker": "เลือกเดือนและปี",
+    "previousYear": "ปีก่อนหน้า",
+    "nextYear": "ปีถัดไป"
   },
   "pwa": {
     "updateRestarting": "มีเวอร์ชันใหม่ กำลังรีสตาร์ท..."

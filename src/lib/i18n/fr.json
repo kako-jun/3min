@@ -214,7 +214,11 @@
   },
   "aria": {
     "previousMonth": "Mois précédent",
-    "nextMonth": "Mois suivant"
+    "nextMonth": "Mois suivant",
+    "openMonthPicker": "{{title}} (choisir le mois et l’année)",
+    "monthPicker": "Choisir le mois et l’année",
+    "previousYear": "Année précédente",
+    "nextYear": "Année suivante"
   },
   "pwa": {
     "updateRestarting": "Nouvelle version disponible. Redémarrage..."

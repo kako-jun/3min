@@ -23,6 +23,7 @@ export function Calendar() {
   const appTheme = APP_THEMES[settings.appTheme]
   const calendarRef = useRef<CalendarGridCanvasHandle>(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [monthPickerOpen, setMonthPickerOpen] = useState(false)
   const [isCopying, setIsCopying] = useState(false)
   const [comment, setComment] = useState('')
   // コメント入力欄ラッパ。実測してDayEditorが下に確保すべき余白として渡す（画面外に消さない）
@@ -71,7 +72,11 @@ export function Calendar() {
       {/* アプリヘッダー + 月セレクター */}
       <div className="flex items-center justify-between">
         <AppHeader />
-        <MonthSelector title={title} />
+        <MonthSelector
+          title={title}
+          isPickerOpen={monthPickerOpen}
+          onPickerOpenChange={setMonthPickerOpen}
+        />
         <button
           onClick={() => setSettingsOpen(true)}
           className="p-1 text-base transition-opacity hover:opacity-60"
@@ -85,7 +90,11 @@ export function Calendar() {
       <div className="mt-2 flex flex-col gap-2 lg:flex-row lg:items-start">
         {/* カレンダーグリッド + コントロール（テーマ＆アクション） */}
         <div className="flex flex-col items-center gap-2 lg:w-1/2">
-          <CalendarGridCanvas ref={calendarRef} comment={comment} />
+          <CalendarGridCanvas
+            ref={calendarRef}
+            comment={comment}
+            onYearMonthPress={() => setMonthPickerOpen(true)}
+          />
           <div className="flex w-full flex-wrap items-center justify-center gap-1.5">
             <CalendarThemeSelector />
             <button

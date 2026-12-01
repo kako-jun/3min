@@ -15,6 +15,7 @@ import { getCalendarDays, getWeekdayHeaders, getYearMonthParams } from '../lib/c
 import { isHoliday } from '../lib/holidays'
 import { getRokuyoName } from '../lib/rokuyo'
 import { getWarekiYear } from '../lib/wareki'
+import { useMonthSwipe } from '../hooks/useMonthSwipe'
 import { THEMES, SYMBOL_STYLES, STAMP_STYLES } from '../lib/types'
 
 /** 記号系スタイルを取得 */
@@ -70,6 +71,8 @@ const HEADER_HEIGHT = 32
 const WEEKDAY_HEADER_HEIGHT = 28
 const GAP = 4
 const CELL_RADIUS = 4
+/** 年月表示（ヘッダー右側）のタップ領域の幅 */
+const YEAR_MONTH_HIT_WIDTH = 160
 
 /** フォントファミリー（index.cssと同じ） */
 const FONT_FAMILY =
@@ -183,10 +186,12 @@ export interface CalendarGridCanvasHandle {
 
 interface CalendarGridCanvasProps {
   comment?: string
+  /** カレンダー内の年月表示がタップ・クリックされた */
+  onYearMonthPress?: () => void
 }
 
 export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarGridCanvasProps>(
-  function CalendarGridCanvas({ comment: propComment }, ref) {
+  function CalendarGridCanvas({ comment: propComment, onYearMonthPress }, ref) {
     const { t } = useTranslation()
     const stageRef = useRef<Konva.Stage>(null)
     const calendarLayerRef = useRef<Konva.Layer>(null)
@@ -198,6 +203,8 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
     const calendarComments = useCalendarStore((state) => state.calendarComments)
     const selectedDate = useCalendarStore((state) => state.selectedDate)
     const setSelectedDate = useCalendarStore((state) => state.setSelectedDate)
+    const goToPrevMonth = useCalendarStore((state) => state.goToPrevMonth)
+    const goToNextMonth = useCalendarStore((state) => state.goToNextMonth)
     // 状態変更を検知するために直接購読
     const calendarThemes = useCalendarStore((state) => state.calendarThemes)
     const calendarGridStyles = useCalendarStore((state) => state.calendarGridStyles)
@@ -259,6 +266,24 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
 
     const scale = containerSize / BASE_SIZE
 
+    const suppressTapRef = useMonthSwipe(containerRef, (direction) => {
+      if (direction === 'prev') goToPrevMonth()
+      else goToNextMonth()
+    })
+
+    // タップ・クリックを受ける透明な領域の共通設定
+    const hitAreaProps = (onPress: () => void) => ({
+      fill: 'transparent',
+      // Konva の既定（true）は touchstart を打ち消し、カレンダー上からの縦スクロールを止める
+      preventDefault: false,
+      onClick: onPress,
+      onTap: (e: Konva.KonvaEventObject<TouchEvent>) => {
+        // 後続の擬似 click を止める（二重実行や、開いた直後のポップアップの誤タップを防ぐ）
+        if (e.evt.cancelable) e.evt.preventDefault()
+        if (!suppressTapRef.current) onPress()
+      },
+    })
+
     // エクスポート用メソッド
     useImperativeHandle(ref, () => ({
       toDataURL: (pixelRatio = 2) => {
@@ -313,6 +338,8 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
           width: '100%',
           maxWidth: `${BASE_SIZE}px`,
           aspectRatio: '1 / 1',
+          // 縦スクロールと拡大はブラウザに任せ、横方向の操作は月移動のスワイプに使う
+          touchAction: 'pan-y pinch-zoom',
         }}
       >
         <Stage
@@ -323,7 +350,7 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
           scaleY={scale}
         >
           {/* カレンダー本体レイヤー */}
-          <Layer ref={calendarLayerRef}>
+          <Layer ref={calendarLayerRef} listening={false}>
             {/* 背景 */}
             <Rect
               x={0}
@@ -558,13 +585,7 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
                   : `${theme.bg}80`
 
               return (
-                <Group
-                  key={day.dateString}
-                  x={pos.x}
-                  y={pos.y}
-                  onClick={() => day.isCurrentMonth && setSelectedDate(day.dateString)}
-                  onTap={() => day.isCurrentMonth && setSelectedDate(day.dateString)}
-                >
+                <Group key={day.dateString} x={pos.x} y={pos.y}>
                   {/* セル背景 */}
                   <Rect
                     width={cellWidth}
@@ -774,7 +795,7 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
           </Layer>
 
           {/* 選択枠レイヤー（エクスポート時は非表示） */}
-          <Layer ref={selectionLayerRef}>
+          <Layer ref={selectionLayerRef} listening={false}>
             <SelectionRect
               days={days}
               selectedDate={selectedDate}
@@ -784,6 +805,41 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
               theme={theme}
               isLinedStyle={isLinedStyle}
             />
+          </Layer>
+
+          {/* 操作レイヤー（透明。描画はせず、タップ・クリックだけを受ける） */}
+          <Layer>
+            {days.map((day, index) => {
+              if (!day.isCurrentMonth) return null
+              const pos = getCellPosition(index)
+              return (
+                <Rect
+                  key={day.dateString}
+                  x={pos.x}
+                  y={pos.y}
+                  width={cellWidth}
+                  height={cellHeight}
+                  {...hitAreaProps(() => setSelectedDate(day.dateString))}
+                />
+              )
+            })}
+            {onYearMonthPress && (
+              <Rect
+                x={BASE_SIZE - PADDING - YEAR_MONTH_HIT_WIDTH}
+                y={PADDING}
+                width={YEAR_MONTH_HIT_WIDTH}
+                height={HEADER_HEIGHT}
+                {...hitAreaProps(onYearMonthPress)}
+                onMouseEnter={(e) => {
+                  const container = e.target.getStage()?.container()
+                  if (container) container.style.cursor = 'pointer'
+                }}
+                onMouseLeave={(e) => {
+                  const container = e.target.getStage()?.container()
+                  if (container) container.style.cursor = ''
+                }}
+              />
+            )}
           </Layer>
         </Stage>
       </div>

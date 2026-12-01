@@ -20,3 +20,17 @@ export function computeDayEditorMaxHeight(available: number, minListHeight: numb
   const rounded = Math.round(available)
   return rounded > 0 ? rounded : minListHeight
 }
+
+/**
+ * ポップアップの左端（ビューポート座標）を、画面からはみ出さない範囲に収める。
+ * ポップアップが画面より広い場合は左の余白を優先する。
+ */
+export function clampPopupLeft(
+  desiredLeft: number,
+  popupWidth: number,
+  viewportWidth: number,
+  margin = 8
+): number {
+  const maxLeft = Math.max(margin, viewportWidth - popupWidth - margin)
+  return Math.min(Math.max(desiredLeft, margin), maxLeft)
+}

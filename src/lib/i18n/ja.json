@@ -200,7 +200,11 @@
   },
   "aria": {
     "previousMonth": "前月",
-    "nextMonth": "翌月"
+    "nextMonth": "翌月",
+    "openMonthPicker": "{{title}}（年月を選択）",
+    "monthPicker": "年月を選択",
+    "previousYear": "前の年",
+    "nextYear": "次の年"
   },
   "pwa": {
     "updateRestarting": "新しいバージョンがあります。再起動します..."
