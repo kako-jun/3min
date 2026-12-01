@@ -214,6 +214,27 @@ describe('useMonthSwipe: 対象の外にある指', () => {
     expect(onSwipe).toHaveBeenCalledTimes(1)
   })
 
+  it.each([
+    [10, 1, '無効にしない'],
+    [11, 0, '無効にする'],
+  ])('外の指が %ipx 動くと onSwipe は %i 回（操作を%s）', (distance, calls) => {
+    const { emit, onSwipe } = setup()
+    const moved = outsideTouch(9, 20 + distance, 700)
+    emit('touchstart', [rest, finger(200, 100)], [finger(200, 100)])
+    emit('touchmove', [moved, finger(100, 100)], [finger(100, 100)])
+    emit('touchend', [moved], [finger(100, 100)])
+    expect(onSwipe).toHaveBeenCalledTimes(calls)
+  })
+
+  it('外の指の移動が指を離した時点で初めて分かる場合も、月を変えない', () => {
+    const { emit, onSwipe, suppressTap } = setup()
+    emit('touchstart', [rest, finger(200, 100)], [finger(200, 100)])
+    emit('touchmove', [rest, finger(100, 100)], [finger(100, 100)])
+    emit('touchend', [outsideTouch(9, 31, 700)], [finger(100, 100)])
+    expect(onSwipe).not.toHaveBeenCalled()
+    expect(suppressTap.current).toBe(true)
+  })
+
   it('内外にまたがるピンチ（外の指も動く）では月を変えず、タップを抑止する', () => {
     const { emit, onSwipe, suppressTap } = setup()
     emit('touchstart', [finger(100, 100)], [finger(100, 100)])
