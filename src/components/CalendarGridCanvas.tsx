@@ -73,6 +73,11 @@ const GAP = 4
 const CELL_RADIUS = 4
 /** 年月表示（ヘッダー右側）のタップ領域の幅 */
 const YEAR_MONTH_HIT_WIDTH = 160
+/**
+ * 年月表示のタップ領域の高さ（上端から）。狭い画面でも指で押せるよう曜日ヘッダーの下端まで取る。
+ * 日付セルには重ならない
+ */
+const YEAR_MONTH_HIT_HEIGHT = PADDING + HEADER_HEIGHT + 8 + WEEKDAY_HEADER_HEIGHT
 
 /** フォントファミリー（index.cssと同じ） */
 const FONT_FAMILY =
@@ -826,9 +831,9 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
             {onYearMonthPress && (
               <Rect
                 x={BASE_SIZE - PADDING - YEAR_MONTH_HIT_WIDTH}
-                y={PADDING}
+                y={0}
                 width={YEAR_MONTH_HIT_WIDTH}
-                height={HEADER_HEIGHT}
+                height={YEAR_MONTH_HIT_HEIGHT}
                 {...hitAreaProps(onYearMonthPress)}
                 onMouseEnter={(e) => {
                   const container = e.target.getStage()?.container()
