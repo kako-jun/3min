@@ -6,6 +6,7 @@ import { useCalendarStore } from '../lib/store'
 import { getYearMonthParams } from '../lib/calendar'
 import { APP_THEMES } from '../lib/types'
 import { useFitHeaderTitle } from '../hooks/useFitHeaderTitle'
+import { useFitTagline } from '../hooks/useFitTagline'
 import { AppHeader } from './AppHeader'
 import { MonthSelector } from './MonthSelector'
 import { CalendarGridCanvas, type CalendarGridCanvasHandle } from './CalendarGridCanvas'
@@ -74,6 +75,7 @@ export function Calendar() {
   const monthSelectorRef = useRef<HTMLDivElement>(null)
   const monthTitleRef = useRef<HTMLHeadingElement>(null)
   const settingsButtonRef = useRef<HTMLButtonElement>(null)
+  const taglineRef = useRef<HTMLParagraphElement>(null)
   useFitHeaderTitle(
     {
       row: headerRowRef,
@@ -85,12 +87,16 @@ export function Calendar() {
     },
     title
   )
+  useFitTagline(
+    { row: headerRowRef, appName: appNameRef, tagline: taglineRef, limit: monthSelectorRef },
+    t('app.tagline')
+  )
 
   return (
     <div className="mx-auto max-w-6xl px-2">
       {/* アプリヘッダー + 月セレクター */}
       <div ref={headerRowRef} className="flex items-center justify-between">
-        <AppHeader headerRef={appHeaderRef} nameButtonRef={appNameRef} />
+        <AppHeader headerRef={appHeaderRef} nameButtonRef={appNameRef} taglineRef={taglineRef} />
         <MonthSelector
           title={title}
           containerRef={monthSelectorRef}

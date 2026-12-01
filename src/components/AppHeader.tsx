@@ -26,9 +26,10 @@ interface AppHeaderProps {
   /** ヘッダー行の幅を測る親向け */
   headerRef?: RefObject<HTMLElement>
   nameButtonRef?: RefObject<HTMLButtonElement>
+  taglineRef?: RefObject<HTMLParagraphElement>
 }
 
-export function AppHeader({ headerRef, nameButtonRef }: AppHeaderProps) {
+export function AppHeader({ headerRef, nameButtonRef, taglineRef }: AppHeaderProps) {
   const { t, i18n } = useTranslation()
   const location = useLocation()
   const navigate = useNavigate()
@@ -185,8 +186,13 @@ export function AppHeader({ headerRef, nameButtonRef }: AppHeaderProps) {
               </button>
             )}
           </div>
-          {/* キャッチフレーズはピルの幅で折り返して中央に置く。w-0 min-w-full で列の幅を広げない */}
+          {/*
+            キャッチフレーズは w-0 min-w-full で列の幅を広げず、ピルの中央に置く。
+            1 行で置ける空きがあれば親が折り返しを止める（ピルより長い行は左端から右へ伸びる）。
+            空きがなければピルの幅で折り返す
+          */}
           <p
+            ref={taglineRef}
             // 韓国語は空白でだけ折り返す（既定では単語の途中で改行される）
             className={`mt-0.5 w-0 min-w-full text-center text-[10px] leading-tight ${i18n.language === 'ko' ? 'break-keep' : ''}`}
             style={{ color: appTheme.textMuted }}

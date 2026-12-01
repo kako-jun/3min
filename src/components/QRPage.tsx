@@ -27,6 +27,7 @@ import {
 } from '../lib/qr'
 import { canvasToBlob, downloadBlob, shareBlob } from '../lib/capture'
 import { useLogoImage } from '../hooks/useLogoImage'
+import { useFitTagline } from '../hooks/useFitTagline'
 import { AppHeader } from './AppHeader'
 import { SettingsPanel } from './SettingsPanel'
 import { SegmentedControl } from './ui/SegmentedControl'
@@ -57,6 +58,15 @@ export function QRPage() {
   } = useLogoImage()
 
   const qrRef = useRef<HTMLDivElement>(null)
+
+  const headerRowRef = useRef<HTMLDivElement>(null)
+  const appNameRef = useRef<HTMLButtonElement>(null)
+  const taglineRef = useRef<HTMLParagraphElement>(null)
+  const settingsButtonRef = useRef<HTMLButtonElement>(null)
+  useFitTagline(
+    { row: headerRowRef, appName: appNameRef, tagline: taglineRef, limit: settingsButtonRef },
+    t('app.tagline')
+  )
   const isValidUrl = url.trim().length > 0
   const logoSize = getLogoSize(size, logoAspectRatio)
 
@@ -95,10 +105,11 @@ export function QRPage() {
   return (
     <div className="mx-auto max-w-6xl px-2 pb-8">
       {/* ヘッダー */}
-      <div className="flex items-center justify-between">
-        <AppHeader />
+      <div ref={headerRowRef} className="flex items-center justify-between">
+        <AppHeader nameButtonRef={appNameRef} taglineRef={taglineRef} />
         <div>{/* スペーサー */}</div>
         <button
+          ref={settingsButtonRef}
           onClick={() => setIsSettingsOpen(true)}
           className="p-1 text-base transition-opacity hover:opacity-60"
           style={{ color: appTheme.textMuted }}
