@@ -47,7 +47,7 @@ function measureWidestTitle(title: HTMLElement, candidates: string[]): number {
 /**
  * キャッチコピーを、1 行で置ける空きがあれば折り返さない。
  * 行を描くコンポーネントで呼ぶ（子で呼ぶと、後ろの要素の ref がまだ入っていない）。
-
+ * 年月の縮小の結果には依存しない（一番広い年月で判定する）ので、useFitHeaderTitle との呼び出し順は問わない。
  *
  * @param text 表示中のコピー（言語の切り替えで測り直す）
  * @param widestTitle 右隣が月セレクターのときに渡す。行数が表示中の年月で変わらなくなる
