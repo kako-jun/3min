@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons'
 import { useCalendarStore } from '../lib/store'
 import { isAtMinMonth } from '../lib/month'
+import { useFitHeaderTitle } from '../hooks/useFitHeaderTitle'
 import { isOutsideElements } from '../lib/monthPicker'
 import { APP_THEMES } from '../lib/types'
 import { MonthPicker } from './MonthPicker'
@@ -24,6 +25,8 @@ export function MonthSelector({ title, isPickerOpen, onPickerOpenChange }: Month
   const appTheme = APP_THEMES[settings.appTheme]
   const containerRef = useRef<HTMLDivElement>(null)
   const titleButtonRef = useRef<HTMLButtonElement>(null)
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  useFitHeaderTitle(containerRef, headingRef, title)
 
   const closePicker = useCallback(() => {
     onPickerOpenChange(false)
@@ -79,6 +82,7 @@ export function MonthSelector({ title, isPickerOpen, onPickerOpenChange }: Month
       </button>
 
       <h1
+        ref={headingRef}
         className="whitespace-nowrap text-lg font-bold max-[420px]:text-base"
         style={{ color: appTheme.text }}
       >
