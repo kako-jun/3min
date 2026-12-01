@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { computeDayEditorMaxHeight } from './layout'
+import { clampPopupLeft, computeDayEditorMaxHeight } from './layout'
 
 /**
  * Characterization tests for computeDayEditorMaxHeight (GitHub Issue #41).
@@ -61,5 +61,34 @@ describe('computeDayEditorMaxHeight', () => {
     ['positive above MIN', 300, 300],
   ])('decision table: %s available=%d -> %d', (_label, available, expected) => {
     expect(computeDayEditorMaxHeight(available, MIN)).toBe(expected)
+  })
+})
+
+describe('clampPopupLeft', () => {
+  // 画面幅320・ポップアップ幅240・余白8 のとき、左端の範囲は 8〜72
+  it.each([
+    [7, 8],
+    [8, 8],
+    [9, 9],
+    [71, 71],
+    [72, 72],
+    [73, 72],
+  ])('keeps the popup inside a 320px viewport: desired=%d -> %d', (desired, expected) => {
+    expect(clampPopupLeft(desired, 240, 320, 8)).toBe(expected)
+  })
+
+  it.each([
+    [255, 8],
+    [256, 8],
+    [257, 9],
+  ])('prefers the left margin when space runs out: viewport=%d -> %d', (viewport, expected) => {
+    expect(clampPopupLeft(1000, 240, viewport, 8)).toBe(expected)
+  })
+
+  it.each([
+    [0, 16],
+    [1000, 64],
+  ])('applies a custom margin on both sides: desired=%d -> %d', (desired, expected) => {
+    expect(clampPopupLeft(desired, 240, 320, 16)).toBe(expected)
   })
 })
