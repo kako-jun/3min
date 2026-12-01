@@ -25,6 +25,15 @@ export interface TextMeasureConfig {
   width: number
   fontSize: number
   fontFamily: string
+  /** 本文を描ける高さ。これに収まらないと分かった時点で折り返しを打ち切る */
+  availableH: number
+}
+
+/** 計測ノードを作るときの設定 */
+export type TextMeasureNodeConfig = Omit<TextMeasureConfig, 'availableH'> & {
+  height: number
+  fontStyle: 'bold'
+  wrap: 'char'
 }
 
 /** 行数の計測に使うノード（Konva.Text のうち使う部分） */
@@ -35,13 +44,16 @@ export interface TextMeasureNode {
 
 /**
  * 描画と同じ折り返しで、全文が何行になるかを数える。
+ * ただし長文を最後まで折り返すと重いので、収まる行数を 1 行超えたところで打ち切る
+ * （返る行数は「収まる行数 + 1」まで。収まるかどうかの判定は変わらない）。
  * Konva のノードは破棄するまで内部の一覧に残るため、計測のたびに必ず破棄する
  */
 export function countTextLines(
-  createNode: (config: TextMeasureConfig & { fontStyle: 'bold'; wrap: 'char' }) => TextMeasureNode,
-  config: TextMeasureConfig
+  createNode: (config: TextMeasureNodeConfig) => TextMeasureNode,
+  { availableH, ...config }: TextMeasureConfig
 ): number {
-  const node = createNode({ ...config, fontStyle: 'bold', wrap: 'char' })
+  const height = (Math.floor(availableH / config.fontSize) + 1) * config.fontSize
+  const node = createNode({ ...config, height, fontStyle: 'bold', wrap: 'char' })
   try {
     return node.textArr.length
   } finally {

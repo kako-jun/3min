@@ -731,6 +731,7 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
                             width: textWidth,
                             fontSize: size,
                             fontFamily: FONT_FAMILY,
+                            availableH,
                           })
                         )
                         fontSizeCache.set(cacheKey, fontSize)

@@ -86,14 +86,23 @@ describe('fitFreeTextFontSize: 半角大文字・6週の高さ', () => {
 })
 
 describe('countTextLines: 計測ノードの扱い', () => {
-  const config = { text: 'ABC', width: 60, fontSize: 12, fontFamily: 'sans-serif' }
+  const config = { text: 'ABC', width: 60, fontSize: 12, fontFamily: 'sans-serif', availableH: 34 }
 
   it('描画と同じ太字・文字単位の折り返しでノードを作り、行数を返して破棄する', () => {
     const destroy = vi.fn()
     const createNode = vi.fn(() => ({ textArr: [{}, {}, {}], destroy }))
 
     expect(countTextLines(createNode, config)).toBe(3)
-    expect(createNode).toHaveBeenCalledWith({ ...config, fontStyle: 'bold', wrap: 'char' })
+    const { text, width, fontSize, fontFamily } = config
+    expect(createNode).toHaveBeenCalledWith({
+      text,
+      width,
+      fontSize,
+      fontFamily,
+      height: 36,
+      fontStyle: 'bold',
+      wrap: 'char',
+    })
     expect(destroy).toHaveBeenCalledTimes(1)
   })
 
@@ -123,4 +132,54 @@ describe('countTextLines: 計測ノードの扱い', () => {
     expect(() => countTextLines(createNode, config)).toThrow('measure failed')
     expect(destroy).toHaveBeenCalledTimes(1)
   })
+})
+
+/**
+ * Konva の打ち切り（高さに次の行が入らなくなったら折り返しをやめる）を模擬するノード。
+ * 本文全体は totalLines 行になるが、返すのは高さに入る行まで。
+ */
+const cappedNode =
+  (totalLines: number) =>
+  ({ height, fontSize }: { height: number; fontSize: number }) => ({
+    textArr: Array.from({ length: Math.min(totalLines, Math.floor(height / fontSize)) }),
+    destroy: () => {},
+  })
+
+describe('countTextLines: 収まらないと分かる行数で打ち切る', () => {
+  const base = { text: 'long', width: 60, fontFamily: 'sans-serif' }
+
+  // [高さ, サイズ, 計測ノードに渡す高さ]。収まる行数 + 1 行ぶん
+  it.each([
+    [34, 13, 39],
+    [34, 11, 44],
+    [33.6, 11, 44],
+    [26, 13, 39],
+    [25.9, 13, 26],
+    [20, 10, 30],
+  ])('高さ %d・%dpx なら計測の高さは %d', (availableH, fontSize, height) => {
+    const createNode = vi.fn(cappedNode(100))
+    countTextLines(createNode, { ...base, availableH, fontSize })
+    expect(createNode).toHaveBeenCalledWith(expect.objectContaining({ height }))
+  })
+
+  it.each([
+    ['ちょうど収まる', 2, 2],
+    ['1行超過', 3, 3],
+    ['大幅に超過しても 1行超過ぶんで止まる', 500, 3],
+  ])('%s', (_label, totalLines, counted) => {
+    const config = { ...base, availableH: 26, fontSize: 13 }
+    expect(countTextLines(cappedNode(totalLines), config)).toBe(counted)
+  })
+
+  it.each([20, 25.9, 26, 33.6, 34, 39, 47.6])(
+    '高さ %d では、打ち切っても選ぶサイズが全文を数えた場合と同じ',
+    (availableH) => {
+      for (let totalLines = 1; totalLines <= 8; totalLines++) {
+        const capped = fitFreeTextFontSize(availableH, (fontSize) =>
+          countTextLines(cappedNode(totalLines), { ...base, availableH, fontSize })
+        )
+        expect(capped).toBe(fitFreeTextFontSize(availableH, () => totalLines))
+      }
+    }
+  )
 })
