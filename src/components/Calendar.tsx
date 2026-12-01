@@ -5,6 +5,7 @@ import { faGear, faCopy } from '@fortawesome/free-solid-svg-icons'
 import { useCalendarStore } from '../lib/store'
 import { getYearMonthParams } from '../lib/calendar'
 import { APP_THEMES } from '../lib/types'
+import { useFitHeaderTitle } from '../hooks/useFitHeaderTitle'
 import { AppHeader } from './AppHeader'
 import { MonthSelector } from './MonthSelector'
 import { CalendarGridCanvas, type CalendarGridCanvasHandle } from './CalendarGridCanvas'
@@ -67,17 +68,38 @@ export function Calendar() {
   const title = t('calendar.yearMonth', { ...yearMonthParams, monthName })
   const filename = `calendar-${view.year}-${String(view.month + 1).padStart(2, '0')}`
 
+  const headerRowRef = useRef<HTMLDivElement>(null)
+  const appHeaderRef = useRef<HTMLElement>(null)
+  const appNameRef = useRef<HTMLButtonElement>(null)
+  const monthSelectorRef = useRef<HTMLDivElement>(null)
+  const monthTitleRef = useRef<HTMLHeadingElement>(null)
+  const settingsButtonRef = useRef<HTMLButtonElement>(null)
+  useFitHeaderTitle(
+    {
+      row: headerRowRef,
+      appHeader: appHeaderRef,
+      appName: appNameRef,
+      monthSelector: monthSelectorRef,
+      title: monthTitleRef,
+      settingsButton: settingsButtonRef,
+    },
+    title
+  )
+
   return (
     <div className="mx-auto max-w-6xl px-2">
       {/* アプリヘッダー + 月セレクター */}
-      <div className="flex items-center justify-between">
-        <AppHeader />
+      <div ref={headerRowRef} className="flex items-center justify-between">
+        <AppHeader headerRef={appHeaderRef} nameButtonRef={appNameRef} />
         <MonthSelector
           title={title}
+          containerRef={monthSelectorRef}
+          headingRef={monthTitleRef}
           isPickerOpen={monthPickerOpen}
           onPickerOpenChange={setMonthPickerOpen}
         />
         <button
+          ref={settingsButtonRef}
           onClick={() => setSettingsOpen(true)}
           className="p-1 text-base transition-opacity hover:opacity-60"
           style={{ color: appTheme.textMuted }}

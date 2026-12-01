@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -22,7 +22,13 @@ const TIP_TRANSLATION_KEYS: Record<string, string> = {
   '/qr': 'onboarding.calendarTip',
 }
 
-export function AppHeader() {
+interface AppHeaderProps {
+  /** ヘッダー行の幅を測る親向け */
+  headerRef?: RefObject<HTMLElement>
+  nameButtonRef?: RefObject<HTMLButtonElement>
+}
+
+export function AppHeader({ headerRef, nameButtonRef }: AppHeaderProps) {
   const { t, i18n } = useTranslation()
   const location = useLocation()
   const navigate = useNavigate()
@@ -109,7 +115,7 @@ export function AppHeader() {
 
   return (
     // ピル上の 1px は -mb-px で打ち消し、ヘッダー行の高さと他の要素の位置を保つ
-    <header className="-mb-px text-left">
+    <header ref={headerRef} className="-mb-px text-left">
       <div className="flex">
         <img
           src="/logo.webp"
@@ -123,6 +129,7 @@ export function AppHeader() {
           {/* 画面上端でピルの上の枠線が見えるように 1px 空ける */}
           <div className="relative mt-px inline-block" ref={dropdownRef}>
             <button
+              ref={nameButtonRef}
               onClick={() => setIsOpen(!isOpen)}
               aria-expanded={isOpen}
               className="flex items-center gap-0.5 whitespace-nowrap rounded-full border px-1 py-1 text-sm font-bold leading-tight transition-opacity hover:opacity-80 max-[380px]:text-[13px]"

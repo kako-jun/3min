@@ -2,27 +2,40 @@ import { useLayoutEffect, type RefObject } from 'react'
 import { fitTitleFontSize } from '../lib/titleFit'
 import { useFontLoadCount } from './useFontLoadCount'
 
+/** ヘッダー1行を構成する要素 */
+export interface HeaderRowRefs {
+  row: RefObject<HTMLElement>
+  appHeader: RefObject<HTMLElement>
+  appName: RefObject<HTMLElement>
+  monthSelector: RefObject<HTMLDivElement>
+  title: RefObject<HTMLHeadingElement>
+  settingsButton: RefObject<HTMLElement>
+}
+
 /**
  * ヘッダー1行（アプリ名・月セレクター・歯車）に収まらないときだけ、年月の文字を縮める。
  * 他の要素の大きさは変えない。
- *
- * @param selectorRef 月セレクターの外枠。親がヘッダーの行で、直前がアプリ名、直後が歯車
+ * 行を描くコンポーネントで呼ぶ（子で呼ぶと、後ろの要素の ref がまだ入っていない）。
  */
-export function useFitHeaderTitle(
-  selectorRef: RefObject<HTMLElement>,
-  titleRef: RefObject<HTMLElement>,
-  title: string
-) {
+export function useFitHeaderTitle(refs: HeaderRowRefs, title: string) {
   const fontLoadCount = useFontLoadCount()
+  const {
+    row: rowRef,
+    appHeader: appHeaderRef,
+    appName: appNameRef,
+    monthSelector: selectorRef,
+    title: titleRef,
+    settingsButton: settingsButtonRef,
+  } = refs
 
   useLayoutEffect(() => {
+    const row = rowRef.current
+    const appHeader = appHeaderRef.current
+    const appName = appNameRef.current
     const selector = selectorRef.current
     const heading = titleRef.current
-    const row = selector?.parentElement
-    const appHeader = selector?.previousElementSibling
-    const appName = appHeader?.querySelector('button')
-    const settingsButton = selector?.nextElementSibling
-    if (!selector || !heading || !row || !appHeader || !appName || !settingsButton) return
+    const settingsButton = settingsButtonRef.current
+    if (!row || !appHeader || !appName || !selector || !heading || !settingsButton) return
 
     const fit = () => {
       // 元の大きさに戻してから測る（広くなれば元のサイズに戻る）
@@ -53,5 +66,14 @@ export function useFitHeaderTitle(
       observer.disconnect()
       window.removeEventListener('resize', fit)
     }
-  }, [selectorRef, titleRef, title, fontLoadCount])
+  }, [
+    rowRef,
+    appHeaderRef,
+    appNameRef,
+    selectorRef,
+    titleRef,
+    settingsButtonRef,
+    title,
+    fontLoadCount,
+  ])
 }
