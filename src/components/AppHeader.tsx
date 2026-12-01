@@ -23,7 +23,7 @@ const TIP_TRANSLATION_KEYS: Record<string, string> = {
 }
 
 export function AppHeader() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const location = useLocation()
   const navigate = useNavigate()
   const settings = useCalendarStore((state) => state.settings)
@@ -180,7 +180,8 @@ export function AppHeader() {
           </div>
           {/* キャッチフレーズはピルの幅で折り返して中央に置く。w-0 min-w-full で列の幅を広げない */}
           <p
-            className="mt-0.5 w-0 min-w-full text-center text-[10px] leading-tight"
+            // 韓国語は空白でだけ折り返す（既定では単語の途中で改行される）
+            className={`mt-0.5 w-0 min-w-full text-center text-[10px] leading-tight ${i18n.language === 'ko' ? 'break-keep' : ''}`}
             style={{ color: appTheme.textMuted }}
           >
             {t('app.tagline')}
