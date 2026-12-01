@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons'
 import { useCalendarStore } from '../lib/store'
-import { isBeforeMinMonth } from '../lib/month'
+import { isAtMinMonth } from '../lib/month'
+import { isOutsideElements } from '../lib/monthPicker'
 import { APP_THEMES } from '../lib/types'
 import { MonthPicker } from './MonthPicker'
 
@@ -23,9 +24,6 @@ export function MonthSelector({ title, isPickerOpen, onPickerOpenChange }: Month
   const appTheme = APP_THEMES[settings.appTheme]
   const containerRef = useRef<HTMLDivElement>(null)
   const titleButtonRef = useRef<HTMLButtonElement>(null)
-
-  // 前の月が下限より前になるなら戻れない（month - 1 が -1 でも同じ年として比較できる）
-  const isAtMinMonth = isBeforeMinMonth(view.year, view.month - 1)
 
   const closePicker = useCallback(() => {
     onPickerOpenChange(false)
@@ -48,11 +46,11 @@ export function MonthSelector({ title, isPickerOpen, onPickerOpenChange }: Month
     // ポップアップと開閉ボタン以外への操作・フォーカス移動で閉じる。
     // タッチ操作では mousedown が発火しない場合があるため pointerdown を使う
     const handleOutside = (event: Event) => {
-      const target = event.target as Node
-      if (titleButtonRef.current?.contains(target)) return
-      if (containerRef.current?.querySelector('[role="dialog"]')?.contains(target)) return
+      const dialog = containerRef.current?.querySelector('[role="dialog"]')
       // 外へ移ったフォーカスは奪い返さない
-      onPickerOpenChange(false)
+      if (isOutsideElements(event.target as Node, [titleButtonRef.current, dialog])) {
+        onPickerOpenChange(false)
+      }
     }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') closePicker()
@@ -72,7 +70,7 @@ export function MonthSelector({ title, isPickerOpen, onPickerOpenChange }: Month
     <div ref={containerRef} className="relative flex items-center gap-1">
       <button
         onClick={goToPrevMonth}
-        disabled={isAtMinMonth}
+        disabled={isAtMinMonth(view)}
         className="px-1 text-lg transition-opacity hover:opacity-70 disabled:opacity-30"
         style={{ color: appTheme.text }}
         aria-label={t('aria.previousMonth')}

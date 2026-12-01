@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { clampPopupLeft, computeDayEditorMaxHeight } from './layout'
+import { clampPopupLeft, computeDayEditorMaxHeight, placePopupVertically } from './layout'
 
 /**
  * Characterization tests for computeDayEditorMaxHeight (GitHub Issue #41).
@@ -90,5 +90,23 @@ describe('clampPopupLeft', () => {
     [1000, 64],
   ])('applies a custom margin on both sides: desired=%d -> %d', (desired, expected) => {
     expect(clampPopupLeft(desired, 240, 320, 16)).toBe(expected)
+  })
+})
+
+describe('placePopupVertically', () => {
+  it('収まるときは基準の直下に置く', () => {
+    expect(placePopupVertically(35, 174, 500)).toEqual({ top: 39, maxHeight: 453 })
+  })
+
+  it('基準が画面の上へ出ていても、上の余白より上には置かない', () => {
+    expect(placePopupVertically(-65, 174, 500).top).toBe(8)
+  })
+
+  it('下へはみ出すときは上へ寄せて全体を表示する', () => {
+    expect(placePopupVertically(180, 174, 300)).toEqual({ top: 118, maxHeight: 174 })
+  })
+
+  it('画面より高いときは上の余白に合わせ、高さを画面内に制限する', () => {
+    expect(placePopupVertically(35, 174, 150)).toEqual({ top: 8, maxHeight: 134 })
   })
 })

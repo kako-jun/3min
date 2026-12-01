@@ -34,3 +34,20 @@ export function clampPopupLeft(
   const maxLeft = Math.max(margin, viewportWidth - popupWidth - margin)
   return Math.min(Math.max(desiredLeft, margin), maxLeft)
 }
+
+/**
+ * ポップアップの上端と最大の高さ（ビューポート座標）を決める。基準の直下を優先し、
+ * 画面からはみ出す場合は画面内へ寄せる（ページはスクロールしない）。
+ * 画面より高い場合は上の余白に合わせ、高さを制限する（中身はポップアップ内でスクロールする）。
+ */
+export function placePopupVertically(
+  anchorBottom: number,
+  popupHeight: number,
+  viewportHeight: number,
+  gap = 4,
+  margin = 8
+): { top: number; maxHeight: number } {
+  const maxTop = Math.max(margin, viewportHeight - popupHeight - margin)
+  const top = Math.min(Math.max(anchorBottom + gap, margin), maxTop)
+  return { top, maxHeight: viewportHeight - top - margin }
+}

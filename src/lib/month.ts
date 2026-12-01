@@ -18,3 +18,13 @@ export function shiftMonth(view: CalendarView, delta: number): CalendarView {
   const total = view.year * 12 + view.month + delta
   return clampToMinMonth(Math.floor(total / 12), total % 12)
 }
+
+/** 前の月へ戻れないか（month - 1 が -1 でも同じ年として比較できる） */
+export function isAtMinMonth(view: CalendarView): boolean {
+  return isBeforeMinMonth(view.year, view.month - 1)
+}
+
+/** 前の年へ戻れないか（年月選択の年の切り替え） */
+export function isAtMinYear(year: number): boolean {
+  return year <= MIN_VIEW.year
+}

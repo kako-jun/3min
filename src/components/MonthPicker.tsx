@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons'
 import { useCalendarStore } from '../lib/store'
-import { MIN_VIEW, isBeforeMinMonth } from '../lib/month'
-import { clampPopupLeft } from '../lib/layout'
+import { isAtMinYear, isBeforeMinMonth } from '../lib/month'
+import { getMonthLabels } from '../lib/monthPicker'
+import { clampPopupLeft, placePopupVertically } from '../lib/layout'
 import { APP_THEMES } from '../lib/types'
 
 interface MonthPickerProps {
@@ -21,20 +22,16 @@ export function MonthPicker({ anchorRef, onClose }: MonthPickerProps) {
   const settings = useCalendarStore((state) => state.settings)
   const appTheme = APP_THEMES[settings.appTheme]
   const [year, setYear] = useState(view.year)
-  const [left, setLeft] = useState(0)
+  const [position, setPosition] = useState<{ left: number; top: number; maxHeight: number }>()
   const popupRef = useRef<HTMLDivElement>(null)
   const currentMonthRef = useRef<HTMLButtonElement>(null)
 
   const yearSuffix = t('calendar.yearSuffix')
   const monthNames = t('calendar.monthNames', { returnObjects: true }) as string[] | string
-  // monthNames を持たない言語は英語にフォールバックするため、年の接尾辞の有無で形式を決める
-  const monthLabels = Array.from({ length: 12 }, (_, month) =>
-    !yearSuffix && Array.isArray(monthNames)
-      ? monthNames[month]
-      : `${month + 1}${t('calendar.monthSuffix')}`
-  )
+  const monthLabels = getMonthLabels(yearSuffix, monthNames, t('calendar.monthSuffix'))
+  const atMinYear = isAtMinYear(year)
 
-  // タイトルの中央に合わせつつ、画面からはみ出さない位置にする
+  // タイトルの中央・直下に合わせつつ、画面からはみ出さない位置にする
   useLayoutEffect(() => {
     const updatePosition = () => {
       const anchor = anchorRef.current
@@ -42,9 +39,16 @@ export function MonthPicker({ anchorRef, onClose }: MonthPickerProps) {
       if (!anchor || !popup) return
       const anchorRect = anchor.getBoundingClientRect()
       const width = popup.offsetWidth
+      // 高さを制限した後の再計算でも、中身全体の高さを使う
+      const height = popup.scrollHeight + popup.offsetHeight - popup.clientHeight
       const centered = anchorRect.left + anchorRect.width / 2 - width / 2
       const viewportWidth = document.documentElement.clientWidth
-      setLeft(clampPopupLeft(centered, width, viewportWidth) - anchorRect.left)
+      const { top, maxHeight } = placePopupVertically(anchorRect.bottom, height, window.innerHeight)
+      setPosition({
+        left: clampPopupLeft(centered, width, viewportWidth) - anchorRect.left,
+        top: top - anchorRect.top,
+        maxHeight,
+      })
     }
     updatePosition()
     window.addEventListener('resize', updatePosition)
@@ -65,9 +69,9 @@ export function MonthPicker({ anchorRef, onClose }: MonthPickerProps) {
       ref={popupRef}
       role="dialog"
       aria-label={t('aria.monthPicker')}
-      className="absolute top-full z-50 mt-1 w-[240px] max-w-[calc(100vw-16px)] rounded-lg border p-2 shadow-lg"
+      className="absolute z-50 w-[240px] max-w-[calc(100vw-16px)] overflow-y-auto overscroll-contain rounded-lg border p-2 shadow-lg"
       style={{
-        left,
+        ...position,
         backgroundColor: appTheme.surface,
         color: appTheme.text,
         borderColor: `${appTheme.textMuted}40`,
@@ -76,9 +80,12 @@ export function MonthPicker({ anchorRef, onClose }: MonthPickerProps) {
       <div className="flex items-center justify-between">
         <button
           type="button"
-          onClick={() => setYear(year - 1)}
-          disabled={year <= MIN_VIEW.year}
-          className="h-8 w-10 rounded transition-opacity hover:opacity-70 disabled:opacity-30"
+          onClick={() => {
+            if (!atMinYear) setYear(year - 1)
+          }}
+          // disabled にするとフォーカスが body へ落ちるため aria-disabled にする
+          aria-disabled={atMinYear}
+          className={`h-8 w-10 rounded transition-opacity ${atMinYear ? 'cursor-default opacity-30' : 'hover:opacity-70'}`}
           aria-label={t('aria.previousYear')}
         >
           <FontAwesomeIcon icon={faChevronLeft} />

@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest'
-import { MIN_VIEW, clampToMinMonth, isBeforeMinMonth, shiftMonth } from './month'
+import {
+  MIN_VIEW,
+  clampToMinMonth,
+  isAtMinMonth,
+  isAtMinYear,
+  isBeforeMinMonth,
+  shiftMonth,
+} from './month'
 
 // month はすべて 0 始まり（4 = 5月）
 describe('isBeforeMinMonth', () => {
@@ -44,5 +51,24 @@ describe('shiftMonth', () => {
     ['遠い未来の年またぎ', 9999, 11, 1, 10000, 0],
   ])('%s', (_label, year, month, delta, expectedYear, expectedMonth) => {
     expect(shiftMonth({ year, month }, delta)).toEqual({ year: expectedYear, month: expectedMonth })
+  })
+})
+
+describe('isAtMinMonth', () => {
+  it.each([
+    [2019, 4, true],
+    [2019, 5, false],
+    [2020, 0, false],
+  ])('%d-%i -> %s', (year, month, expected) => {
+    expect(isAtMinMonth({ year, month })).toBe(expected)
+  })
+})
+
+describe('isAtMinYear', () => {
+  it.each([
+    [2019, true],
+    [2020, false],
+  ])('%d -> %s', (year, expected) => {
+    expect(isAtMinYear(year)).toBe(expected)
   })
 })
