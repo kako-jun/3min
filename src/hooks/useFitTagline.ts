@@ -16,8 +16,10 @@ export interface TaglineRefs {
  * 年月の縮小で右隣の位置が決まるので、useFitHeaderTitle より後に呼ぶ。
  *
  * @param text 表示中のコピー（言語の切り替えで測り直す）
+ * @param neighborText 右隣に表示中の文字（年月）。変わると右隣の位置が動くので、
+ *   重なりが 1 フレームも描かれないよう同じコミット内で測り直す
  */
-export function useFitTagline(refs: TaglineRefs, text: string) {
+export function useFitTagline(refs: TaglineRefs, text: string, neighborText?: string) {
   const fontLoadCount = useFontLoadCount()
   const { row: rowRef, appName: appNameRef, tagline: taglineRef, limit: limitRef } = refs
 
@@ -62,5 +64,5 @@ export function useFitTagline(refs: TaglineRefs, text: string) {
       observer.disconnect()
       window.removeEventListener('resize', scheduleFit)
     }
-  }, [rowRef, appNameRef, taglineRef, limitRef, text, fontLoadCount])
+  }, [rowRef, appNameRef, taglineRef, limitRef, text, neighborText, fontLoadCount])
 }

@@ -89,7 +89,8 @@ export function Calendar() {
   )
   useFitTagline(
     { row: headerRowRef, appName: appNameRef, tagline: taglineRef, limit: monthSelectorRef },
-    t('app.tagline')
+    t('app.tagline'),
+    title
   )
 
   return (
