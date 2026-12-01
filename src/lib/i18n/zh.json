@@ -200,7 +200,11 @@
   },
   "aria": {
     "previousMonth": "上个月",
-    "nextMonth": "下个月"
+    "nextMonth": "下个月",
+    "openMonthPicker": "{{title}}（选择年月）",
+    "monthPicker": "选择年月",
+    "previousYear": "上一年",
+    "nextYear": "下一年"
   },
   "pwa": {
     "updateRestarting": "有新版本可用，正在重启..."

@@ -214,7 +214,11 @@
   },
   "aria": {
     "previousMonth": "Nakaraang buwan",
-    "nextMonth": "Susunod na buwan"
+    "nextMonth": "Susunod na buwan",
+    "openMonthPicker": "{{title}} (pumili ng buwan at taon)",
+    "monthPicker": "Pumili ng buwan at taon",
+    "previousYear": "Nakaraang taon",
+    "nextYear": "Susunod na taon"
   },
   "pwa": {
     "updateRestarting": "May bagong bersyon. Nagre-restart..."

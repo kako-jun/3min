@@ -60,6 +60,8 @@ Nhấn vào ngày trên lịch, màn hình chỉnh sửa sẽ xuất hiện bên
 Chỉ cần nhấn nút!
 Cũng có thể nhập thời gian và ghi chú tự do.
 
+**Chuyển tháng** - Vuốt lịch sang trái hoặc phải để chuyển sang tháng sau hoặc tháng trước (vuốt sang trái là tháng sau). Nhấn vào tháng và năm để chọn thẳng một tháng bất kỳ (từ tháng 5/2019).
+
 ### Bước 2: Đặt tên cửa hàng (tùy chọn)
 
 Nhấn nút **⚙️Cài đặt** góc trên bên phải để đặt tên và logo cửa hàng.

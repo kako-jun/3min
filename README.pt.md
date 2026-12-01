@@ -60,6 +60,8 @@ Toque em uma data no calendário, a tela de edição aparecerá abaixo.
 Só toque nos botões!
 Também pode inserir horário e comentários livres.
 
+**Mudar de mês** - Deslize o calendário para a esquerda ou direita para ir ao próximo mês ou ao anterior (para a esquerda é o próximo). Toque no mês e ano para escolher diretamente qualquer mês (a partir de maio de 2019).
+
 ### Passo 2: Configure o nome da loja (opcional)
 
 Toque no botão **⚙️Configurações** no canto superior direito para configurar o nome e logo da loja.
