@@ -1,5 +1,14 @@
 import { useEffect, useRef, type RefObject } from 'react'
-import { endGesture, moveGesture, startGesture, type Gesture } from '../lib/swipe'
+import {
+  cancelGesture,
+  endGesture,
+  moveGesture,
+  splitTouches,
+  startGesture,
+  trackOutsideFingers,
+  type FingerOrigins,
+  type Gesture,
+} from '../lib/swipe'
 
 /**
  * 要素上の左右スワイプを検出する（タッチ操作のみ）。
@@ -18,31 +27,52 @@ export function useMonthSwipe(
     const target = targetRef.current
     if (!target) return
     let gesture: Gesture | null = null
+    let outsideOrigins: FingerOrigins = new Map()
 
-    const handleStart = (e: TouchEvent) => {
-      const touch = e.touches[0]
-      if (!touch) return
-      if (e.touches.length === 1) {
-        gesture = startGesture(touch.clientX, touch.clientY, 1)
-        suppressTapRef.current = false
-      } else {
-        gesture = gesture && moveGesture(gesture, touch.clientX, touch.clientY, e.touches.length)
+    const split = (touches: TouchList) =>
+      splitTouches(touches, (node) => target.contains(node as Node))
+
+    // 外の指が動いていたら、この操作を無効にする
+    const checkOutside = (outside: Touch[]) => {
+      const tracked = trackOutsideFingers(outsideOrigins, outside)
+      outsideOrigins = tracked.origins
+      if (gesture && tracked.moved) {
+        gesture = cancelGesture(gesture)
         suppressTapRef.current = true
       }
     }
 
+    const handleStart = (e: TouchEvent) => {
+      const { inside, outside } = split(e.touches)
+      const touch = inside[0]
+      if (!touch) return
+      if (inside.length === 1) {
+        gesture = startGesture(touch.clientX, touch.clientY, 1)
+        outsideOrigins = new Map()
+        suppressTapRef.current = false
+      } else {
+        gesture = gesture && moveGesture(gesture, touch.clientX, touch.clientY, inside.length)
+        suppressTapRef.current = true
+      }
+      checkOutside(outside)
+    }
+
     const handleMove = (e: TouchEvent) => {
-      const touch = e.touches[0]
+      const { inside, outside } = split(e.touches)
+      const touch = inside[0]
       if (!gesture || !touch) return
-      gesture = moveGesture(gesture, touch.clientX, touch.clientY, e.touches.length)
+      gesture = moveGesture(gesture, touch.clientX, touch.clientY, inside.length)
       if (gesture.moved || gesture.cancelled) suppressTapRef.current = true
+      checkOutside(outside)
     }
 
     const handleEnd = (e: TouchEvent) => {
-      const touch = e.changedTouches[0]
+      const touch = split(e.changedTouches).inside[0]
       if (!gesture || !touch) return
-      // 複数指のときは、全ての指が離れるまで無効のままにする
-      if (e.touches.length > 0) return
+      const { inside, outside } = split(e.touches)
+      checkOutside(outside)
+      // 対象内が複数指のときは、全ての指が離れるまで無効のままにする
+      if (inside.length > 0) return
       const result = endGesture(gesture, touch.clientX, touch.clientY)
       gesture = null
       suppressTapRef.current = result !== 'tap'

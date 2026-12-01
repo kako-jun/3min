@@ -16,6 +16,7 @@ import { isHoliday } from '../lib/holidays'
 import { getRokuyoName } from '../lib/rokuyo'
 import { getWarekiYear } from '../lib/wareki'
 import { useMonthSwipe } from '../hooks/useMonthSwipe'
+import { createHitAreaProps } from '../lib/hitArea'
 import { THEMES, SYMBOL_STYLES, STAMP_STYLES } from '../lib/types'
 
 /** 記号系スタイルを取得 */
@@ -274,19 +275,6 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
     const suppressTapRef = useMonthSwipe(containerRef, (direction) => {
       if (direction === 'prev') goToPrevMonth()
       else goToNextMonth()
-    })
-
-    // タップ・クリックを受ける透明な領域の共通設定
-    const hitAreaProps = (onPress: () => void) => ({
-      fill: 'transparent',
-      // Konva の既定（true）は touchstart を打ち消し、カレンダー上からの縦スクロールを止める
-      preventDefault: false,
-      onClick: onPress,
-      onTap: (e: Konva.KonvaEventObject<TouchEvent>) => {
-        // 後続の擬似 click を止める（二重実行や、開いた直後のポップアップの誤タップを防ぐ）
-        if (e.evt.cancelable) e.evt.preventDefault()
-        if (!suppressTapRef.current) onPress()
-      },
     })
 
     // エクスポート用メソッド
@@ -824,7 +812,7 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
                   y={pos.y}
                   width={cellWidth}
                   height={cellHeight}
-                  {...hitAreaProps(() => setSelectedDate(day.dateString))}
+                  {...createHitAreaProps(() => setSelectedDate(day.dateString), suppressTapRef)}
                 />
               )
             })}
@@ -834,7 +822,7 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
                 y={0}
                 width={YEAR_MONTH_HIT_WIDTH}
                 height={YEAR_MONTH_HIT_HEIGHT}
-                {...hitAreaProps(onYearMonthPress)}
+                {...createHitAreaProps(onYearMonthPress, suppressTapRef)}
                 onMouseEnter={(e) => {
                   const container = e.target.getStage()?.container()
                   if (container) container.style.cursor = 'pointer'

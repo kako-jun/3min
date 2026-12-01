@@ -43,3 +43,45 @@ export function endGesture(gesture: Gesture, x: number, y: number): GestureResul
   if (Math.abs(dx) <= Math.abs(dy) * SWIPE_AXIS_RATIO) return 'none'
   return dx < 0 ? 'next' : 'prev'
 }
+
+/** 操作を無効にする（以後、タップにもスワイプにもならない） */
+export function cancelGesture(gesture: Gesture): Gesture {
+  return { ...gesture, cancelled: true }
+}
+
+/**
+ * 画面上の指を、対象の中で触れ始めた指と外の指に分ける。
+ * TouchEvent.touches は画面全体の指を含むため、そのまま数えない。
+ */
+export function splitTouches<T extends { target: unknown }>(
+  touches: ArrayLike<T>,
+  isInside: (target: T['target']) => boolean
+): { inside: T[]; outside: T[] } {
+  const inside: T[] = []
+  const outside: T[] = []
+  for (const touch of Array.from(touches)) {
+    ;(isInside(touch.target) ? inside : outside).push(touch)
+  }
+  return { inside, outside }
+}
+
+/** 指の識別子ごとの、最初に確認した位置 */
+export type FingerOrigins = ReadonlyMap<number, { x: number; y: number }>
+
+/**
+ * 対象の外の指を追う。置いたままの指は無視してよいが、
+ * TAP_SLOP を超えて動いた指があれば、内外にまたがるピンチなどの複数指操作とみなす。
+ */
+export function trackOutsideFingers(
+  origins: FingerOrigins,
+  outside: ReadonlyArray<{ identifier: number; clientX: number; clientY: number }>
+): { origins: FingerOrigins; moved: boolean } {
+  const next = new Map(origins)
+  let moved = false
+  for (const { identifier, clientX, clientY } of outside) {
+    const origin = next.get(identifier)
+    if (!origin) next.set(identifier, { x: clientX, y: clientY })
+    else if (Math.hypot(clientX - origin.x, clientY - origin.y) > TAP_SLOP) moved = true
+  }
+  return { origins: next, moved }
+}

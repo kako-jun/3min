@@ -14,7 +14,31 @@ vi.mock('react', () => ({
 type TouchType = 'touchstart' | 'touchmove' | 'touchend' | 'touchcancel'
 type Point = [number, number]
 
-const toTouches = (points: Point[]) => points.map(([clientX, clientY]) => ({ clientX, clientY }))
+/** 対象内で触れた指と、対象外で触れた指の target */
+const INSIDE = { name: 'inside' }
+const OUTSIDE = { name: 'outside' }
+
+interface FakeTouch {
+  identifier: number
+  clientX: number
+  clientY: number
+  target: object
+}
+
+const toTouches = (points: Point[]): FakeTouch[] =>
+  points.map(([clientX, clientY], identifier) => ({
+    identifier,
+    clientX,
+    clientY,
+    target: INSIDE,
+  }))
+
+const outsideTouch = (identifier: number, clientX: number, clientY: number): FakeTouch => ({
+  identifier,
+  clientX,
+  clientY,
+  target: OUTSIDE,
+})
 
 function setup() {
   const listeners = new Map<string, (e: unknown) => void>()
@@ -23,24 +47,28 @@ function setup() {
       listeners.set(type, listener)
     }),
     removeEventListener: vi.fn(),
+    contains: (node: unknown) => node === INSIDE,
   }
   const onSwipe = vi.fn()
   const suppressTap = useMonthSwipe(
     { current: target } as unknown as RefObject<HTMLElement>,
     onSwipe
   )
-  const fire = (type: TouchType, touches: Point[], changed: Point[] = []) => {
+  const emit = (type: TouchType, touches: FakeTouch[], changedTouches: FakeTouch[] = []) => {
     const listener = listeners.get(type)
     if (!listener) throw new Error(`${type} is not registered`)
-    listener({ touches: toTouches(touches), changedTouches: toTouches(changed) })
+    listener({ touches, changedTouches })
   }
+  /** 対象内の指だけのイベント */
+  const fire = (type: TouchType, touches: Point[], changed: Point[] = []) =>
+    emit(type, toTouches(touches), toTouches(changed))
   /** 1本指で from から to へ動かして離す */
   const drag = (from: Point, to: Point) => {
     fire('touchstart', [from], [from])
     fire('touchmove', [to], [to])
     fire('touchend', [], [to])
   }
-  return { target, onSwipe, suppressTap, fire, drag }
+  return { target, onSwipe, suppressTap, emit, fire, drag }
 }
 
 beforeEach(() => {
@@ -149,6 +177,63 @@ describe('useMonthSwipe: 複数指', () => {
     )
     expect(onSwipe).not.toHaveBeenCalled()
     expect(suppressTap.current).toBe(true)
+  })
+})
+
+describe('useMonthSwipe: 対象の外にある指', () => {
+  // 外の指を touches の先頭に置く（先に触れた指が先に並ぶ）
+  const rest = outsideTouch(9, 20, 700)
+  const finger = (x: number, y: number): FakeTouch => ({
+    identifier: 1,
+    clientX: x,
+    clientY: y,
+    target: INSIDE,
+  })
+
+  it('外に指を置いたままでも、対象内のタップは抑止しない', () => {
+    const { emit, onSwipe, suppressTap } = setup()
+    emit('touchstart', [rest, finger(100, 100)], [finger(100, 100)])
+    emit('touchend', [rest], [finger(100, 100)])
+    expect(suppressTap.current).toBe(false)
+    expect(onSwipe).not.toHaveBeenCalled()
+  })
+
+  it('外に指を置いたままでも、対象内のスワイプで月を変える', () => {
+    const { emit, onSwipe } = setup()
+    emit('touchstart', [rest, finger(200, 100)], [finger(200, 100)])
+    emit('touchmove', [rest, finger(100, 100)], [finger(100, 100)])
+    emit('touchend', [rest], [finger(100, 100)])
+    expect(onSwipe.mock.calls).toEqual([['next']])
+  })
+
+  it('置いた指の遊び以内の揺れは無視する', () => {
+    const { emit, onSwipe } = setup()
+    emit('touchstart', [rest, finger(200, 100)], [finger(200, 100)])
+    emit('touchmove', [outsideTouch(9, 26, 708), finger(100, 100)])
+    emit('touchend', [outsideTouch(9, 26, 708)], [finger(100, 100)])
+    expect(onSwipe).toHaveBeenCalledTimes(1)
+  })
+
+  it('内外にまたがるピンチ（外の指も動く）では月を変えず、タップを抑止する', () => {
+    const { emit, onSwipe, suppressTap } = setup()
+    emit('touchstart', [finger(100, 100)], [finger(100, 100)])
+    emit('touchmove', [finger(130, 100), outsideTouch(9, 300, 700)])
+    emit('touchmove', [finger(180, 100), outsideTouch(9, 250, 700)])
+    // 外の指を先に離しても無効のまま
+    emit('touchend', [], [finger(200, 100)])
+    expect(onSwipe).not.toHaveBeenCalled()
+    expect(suppressTap.current).toBe(true)
+  })
+
+  it('次の操作には、前の操作の外の指の位置を持ち越さない', () => {
+    const { emit, onSwipe } = setup()
+    emit('touchstart', [rest, finger(200, 100)])
+    emit('touchend', [rest], [finger(200, 100)])
+    const moved = outsideTouch(9, 200, 500)
+    emit('touchstart', [moved, finger(200, 100)])
+    emit('touchmove', [moved, finger(100, 100)])
+    emit('touchend', [moved], [finger(100, 100)])
+    expect(onSwipe.mock.calls).toEqual([['next']])
   })
 })
 
