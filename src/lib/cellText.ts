@@ -18,3 +18,33 @@ export function fitFreeTextFontSize(
     MIN_FREE_TEXT_FONT_SIZE
   )
 }
+
+/** 行数の計測に使う設定。太さと折り返し方は描画側の予定テキストと揃える */
+export interface TextMeasureConfig {
+  text: string
+  width: number
+  fontSize: number
+  fontFamily: string
+}
+
+/** 行数の計測に使うノード（Konva.Text のうち使う部分） */
+export interface TextMeasureNode {
+  textArr: ReadonlyArray<unknown>
+  destroy: () => void
+}
+
+/**
+ * 描画と同じ折り返しで、全文が何行になるかを数える。
+ * Konva のノードは破棄するまで内部の一覧に残るため、計測のたびに必ず破棄する
+ */
+export function countTextLines(
+  createNode: (config: TextMeasureConfig & { fontStyle: 'bold'; wrap: 'char' }) => TextMeasureNode,
+  config: TextMeasureConfig
+): number {
+  const node = createNode({ ...config, fontStyle: 'bold', wrap: 'char' })
+  try {
+    return node.textArr.length
+  } finally {
+    node.destroy()
+  }
+}

@@ -17,7 +17,7 @@ import { getRokuyoName } from '../lib/rokuyo'
 import { getWarekiYear } from '../lib/wareki'
 import { useMonthSwipe } from '../hooks/useMonthSwipe'
 import { createHitAreaProps } from '../lib/hitArea'
-import { fitFreeTextFontSize } from '../lib/cellText'
+import { countTextLines, fitFreeTextFontSize } from '../lib/cellText'
 import { useFontLoadCount } from '../hooks/useFontLoadCount'
 import { THEMES, SYMBOL_STYLES, STAMP_STYLES } from '../lib/types'
 
@@ -31,19 +31,6 @@ function getSymbolStyle(symbolKey: string | null | undefined) {
 function getStampStyle(stampKey: string | null | undefined) {
   if (!stampKey) return null
   return STAMP_STYLES.find((s) => s.key === stampKey) ?? null
-}
-
-/** 描画と同じ折り返しで、全文が何行になるかを数える */
-function countTextLines(text: string, width: number, fontSize: number): number {
-  const node = new Konva.Text({
-    text,
-    width,
-    fontSize,
-    fontStyle: 'bold',
-    fontFamily: FONT_FAMILY,
-    wrap: 'char',
-  })
-  return node.textArr.length
 }
 
 /** Canvas のベースサイズ（論理ピクセル） */
@@ -227,6 +214,9 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
 
     // Web フォントが後から届いたら、予定テキストを測り直して描き直す
     const fontLoadCount = useFontLoadCount()
+    // 同じ入力は測り直さない（コメントの打鍵などで再描画のたびに全セルを測らない）。
+    // フォントが届くたびに作り直して捨てる
+    const fontSizeCache = useMemo(() => new Map<string, number>(), [fontLoadCount])
 
     const entryMap = useMemo(() => {
       const map = new Map<string, (typeof entries)[number]>()
@@ -732,9 +722,19 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
                       if (availableH < 10) return null
                       // 時刻があるセルは使える高さが減るが、その範囲でも全文が収まれば文字を大きくする（スタンプは上帯にあり干渉しない）
                       const textWidth = cellWidth - 8
-                      const fontSize = fitFreeTextFontSize(availableH, (size) =>
-                        countTextLines(freeText, textWidth, size)
-                      )
+                      const cacheKey = JSON.stringify([textWidth, availableH, freeText])
+                      let fontSize = fontSizeCache.get(cacheKey)
+                      if (fontSize === undefined) {
+                        fontSize = fitFreeTextFontSize(availableH, (size) =>
+                          countTextLines((config) => new Konva.Text(config), {
+                            text: freeText,
+                            width: textWidth,
+                            fontSize: size,
+                            fontFamily: FONT_FAMILY,
+                          })
+                        )
+                        fontSizeCache.set(cacheKey, fontSize)
+                      }
                       return (
                         <Text
                           // Konva は折り返し結果を保持するため、フォント到着後は作り直す

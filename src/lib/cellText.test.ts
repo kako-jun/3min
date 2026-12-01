@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest'
-import { fitFreeTextFontSize } from './cellText'
+import { describe, it, expect, vi } from 'vitest'
+import { countTextLines, fitFreeTextFontSize } from './cellText'
 
 const always = (lines: number) => () => lines
 const bySize = (lines: Record<number, number>) => (fontSize: number) => {
@@ -82,5 +82,45 @@ describe('fitFreeTextFontSize: 半角大文字・6週の高さ', () => {
     ['罫線・時刻なし', 68 - 30, LINED_WIDTH, 'ABCDEFGHIJKL', 13],
   ])('%s (高さ %d)', (_label, availableH, width, text, expected) => {
     expect(fitFreeTextFontSize(availableH, uppercaseLines(text, width))).toBe(expected)
+  })
+})
+
+describe('countTextLines: 計測ノードの扱い', () => {
+  const config = { text: 'ABC', width: 60, fontSize: 12, fontFamily: 'sans-serif' }
+
+  it('描画と同じ太字・文字単位の折り返しでノードを作り、行数を返して破棄する', () => {
+    const destroy = vi.fn()
+    const createNode = vi.fn(() => ({ textArr: [{}, {}, {}], destroy }))
+
+    expect(countTextLines(createNode, config)).toBe(3)
+    expect(createNode).toHaveBeenCalledWith({ ...config, fontStyle: 'bold', wrap: 'char' })
+    expect(destroy).toHaveBeenCalledTimes(1)
+  })
+
+  it('作ったノードは、文字サイズを試すたびにすべて破棄する', () => {
+    const destroys: ReturnType<typeof vi.fn>[] = []
+    const createNode = () => {
+      const destroy = vi.fn()
+      destroys.push(destroy)
+      return { textArr: [{}, {}, {}], destroy }
+    }
+
+    fitFreeTextFontSize(20, (fontSize) => countTextLines(createNode, { ...config, fontSize }))
+
+    expect(destroys).toHaveLength(4)
+    for (const destroy of destroys) expect(destroy).toHaveBeenCalledTimes(1)
+  })
+
+  it('行数の読み取りに失敗しても破棄する', () => {
+    const destroy = vi.fn()
+    const createNode = () => ({
+      get textArr(): unknown[] {
+        throw new Error('measure failed')
+      },
+      destroy,
+    })
+
+    expect(() => countTextLines(createNode, config)).toThrow('measure failed')
+    expect(destroy).toHaveBeenCalledTimes(1)
   })
 })
