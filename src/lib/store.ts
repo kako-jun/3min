@@ -16,6 +16,7 @@ import {
   StorageError,
 } from './storage'
 import { initHolidays } from './holidays'
+import { clampToMinMonth, shiftMonth } from './month'
 
 interface CalendarActions {
   // 初期化
@@ -136,35 +137,22 @@ export const useCalendarStore = create<
     }
   },
 
-  // 表示制御
+  // 表示制御（どの経路でも令和元年5月（2019年5月）より前にはならない）
   setView: (year, month) => {
-    set({ view: { year, month } })
+    set({ view: clampToMinMonth(year, month) })
   },
 
   goToPrevMonth: () => {
-    const { year, month } = get().view
-    // 令和元年5月（2019年5月）より前には戻れない
-    if (year === 2019 && month <= 4) return
-    if (year < 2019) return
-    if (month === 0) {
-      set({ view: { year: year - 1, month: 11 } })
-    } else {
-      set({ view: { year, month: month - 1 } })
-    }
+    set({ view: shiftMonth(get().view, -1) })
   },
 
   goToNextMonth: () => {
-    const { year, month } = get().view
-    if (month === 11) {
-      set({ view: { year: year + 1, month: 0 } })
-    } else {
-      set({ view: { year, month: month + 1 } })
-    }
+    set({ view: shiftMonth(get().view, 1) })
   },
 
   goToToday: () => {
     const today = new Date()
-    set({ view: { year: today.getFullYear(), month: today.getMonth() } })
+    get().setView(today.getFullYear(), today.getMonth())
   },
 
   // 選択日
