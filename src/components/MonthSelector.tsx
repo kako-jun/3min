@@ -32,25 +32,38 @@ export function MonthSelector({ title, isPickerOpen, onPickerOpenChange }: Month
     titleButtonRef.current?.focus({ preventScroll: true })
   }, [onPickerOpenChange])
 
-  // 外側タップ・Escape で閉じる
+  // 開いている間に表示月が変わったら閉じる（選択中の年や月が古いまま残らないように）
+  const monthKey = `${view.year}-${view.month}`
+  const lastMonthKeyRef = useRef(monthKey)
+  useEffect(() => {
+    if (lastMonthKeyRef.current === monthKey) return
+    lastMonthKeyRef.current = monthKey
+    onPickerOpenChange(false)
+  }, [monthKey, onPickerOpenChange])
+
+  // 外側タップ・フォーカスの移動・Escape で閉じる
   useEffect(() => {
     if (!isPickerOpen) return
 
+    // ポップアップと開閉ボタン以外への操作・フォーカス移動で閉じる。
     // タッチ操作では mousedown が発火しない場合があるため pointerdown を使う
-    const handlePointerDown = (event: PointerEvent) => {
+    const handleOutside = (event: Event) => {
       const target = event.target as Node
       if (titleButtonRef.current?.contains(target)) return
       if (containerRef.current?.querySelector('[role="dialog"]')?.contains(target)) return
+      // 外へ移ったフォーカスは奪い返さない
       onPickerOpenChange(false)
     }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') closePicker()
     }
 
-    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('pointerdown', handleOutside)
+    document.addEventListener('focusin', handleOutside)
     document.addEventListener('keydown', handleKeyDown)
     return () => {
-      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('pointerdown', handleOutside)
+      document.removeEventListener('focusin', handleOutside)
       document.removeEventListener('keydown', handleKeyDown)
     }
   }, [isPickerOpen, onPickerOpenChange, closePicker])
@@ -92,6 +105,9 @@ export function MonthSelector({ title, isPickerOpen, onPickerOpenChange }: Month
         </button>
       </h1>
 
+      {/* 開閉ボタンの直後に置き、Tab でそのまま中へ移れるようにする */}
+      {isPickerOpen && <MonthPicker anchorRef={containerRef} onClose={closePicker} />}
+
       <button
         onClick={goToNextMonth}
         className="px-1 text-lg transition-opacity hover:opacity-70"
@@ -100,8 +116,6 @@ export function MonthSelector({ title, isPickerOpen, onPickerOpenChange }: Month
       >
         ▶
       </button>
-
-      {isPickerOpen && <MonthPicker anchorRef={containerRef} onClose={closePicker} />}
     </div>
   )
 }

@@ -52,7 +52,7 @@ export function MonthPicker({ anchorRef, onClose }: MonthPickerProps) {
   }, [anchorRef])
 
   useEffect(() => {
-    currentMonthRef.current?.focus()
+    currentMonthRef.current?.focus({ preventScroll: true })
   }, [])
 
   const handleSelect = (month: number) => {
