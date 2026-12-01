@@ -86,6 +86,7 @@
     "copy": "复制",
     "paste": "粘贴",
     "clear": "清除",
+    "clearDay": "清除当天全部内容",
     "settings": "设置",
     "copyFromPrev": "从上月复制",
     "copyFromPrevShort": "从上月"

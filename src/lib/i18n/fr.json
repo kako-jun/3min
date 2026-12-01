@@ -100,6 +100,7 @@
     "copy": "Copier",
     "paste": "Coller",
     "clear": "Effacer",
+    "clearDay": "Effacer toute la journée",
     "settings": "Paramètres",
     "copyFromPrev": "Copier du mois précédent",
     "copyFromPrevShort": "Mois précédent"

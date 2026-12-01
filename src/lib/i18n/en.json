@@ -100,6 +100,7 @@
     "copy": "Copy",
     "paste": "Paste",
     "clear": "Clear",
+    "clearDay": "Clear this day",
     "settings": "Settings",
     "copyFromPrev": "Copy from last month",
     "copyFromPrevShort": "Last month"

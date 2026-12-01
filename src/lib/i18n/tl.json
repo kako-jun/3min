@@ -100,6 +100,7 @@
     "copy": "Kopyahin",
     "paste": "I-paste",
     "clear": "Burahin",
+    "clearDay": "Burahin lahat sa araw na ito",
     "settings": "Mga Setting",
     "copyFromPrev": "Kopyahin mula sa nakaraang buwan",
     "copyFromPrevShort": "Nakaraang buwan"
