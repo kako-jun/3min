@@ -134,7 +134,9 @@ Font rendering: `optimizeLegibility`, antialiased.
 
 ### App Header
 
-- Tagline: centered below the app name pill and wrapped to the pill width (no indent). Its length never widens the header column or moves the pill. Same size and color. Korean wraps only at spaces
+- Tagline: below the app name pill, no indent. Its length never widens the header column or moves other header items. Same size and color
+  - One line whenever it fits (measured, no breakpoint) in the pill width, or in the free space from the pill's left edge to the next item (the month selector on the calendar, the gear on `/qr`), without shrinking the year-month title. Up to the pill width it is centered on the pill; a longer line starts at the pill's left edge and extends to the right
+  - Otherwise it wraps to the pill width, centered. Korean wraps only at spaces
 - `1px` space above the app name pill so that its top border stays visible at the top edge of the screen; it does not move other header items
 - Year-month title: only when the header row cannot fit it without overlap, its font size shrinks by just as much as needed (measured, no breakpoint), but never below `12px` (and never enlarged if it is already smaller). At the floor, some overlap is accepted (e.g. a `320px` viewport or a large browser default font size). Other header items keep their size. It returns to the normal size when there is room
 
