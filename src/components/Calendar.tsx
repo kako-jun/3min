@@ -1,12 +1,12 @@
-import { useRef, useState, useEffect, useLayoutEffect } from 'react'
+import { useRef, useState, useEffect, useLayoutEffect, useMemo, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGear, faCopy } from '@fortawesome/free-solid-svg-icons'
 import { useCalendarStore } from '../lib/store'
-import { getYearMonthParams } from '../lib/calendar'
 import { APP_THEMES } from '../lib/types'
 import { useFitHeaderTitle } from '../hooks/useFitHeaderTitle'
 import { useFitTagline } from '../hooks/useFitTagline'
+import { widestTitleCandidates } from '../lib/taglineFit'
 import { AppHeader } from './AppHeader'
 import { MonthSelector } from './MonthSelector'
 import { CalendarGridCanvas, type CalendarGridCanvasHandle } from './CalendarGridCanvas'
@@ -63,10 +63,16 @@ export function Calendar() {
     setIsCopying(false)
   }
 
-  const yearMonthParams = getYearMonthParams(view.year, view.month)
-  const monthNames = t('calendar.monthNames', { returnObjects: true }) as string[] | string
-  const monthName = Array.isArray(monthNames) ? monthNames[view.month] : String(view.month + 1)
-  const title = t('calendar.yearMonth', { ...yearMonthParams, monthName })
+  const formatTitle = useCallback(
+    (year: number | string, month: number) => {
+      const monthNames = t('calendar.monthNames', { returnObjects: true }) as string[] | string
+      const monthName = Array.isArray(monthNames) ? monthNames[month] : String(month + 1)
+      return t('calendar.yearMonth', { year, month: month + 1, monthName })
+    },
+    [t]
+  )
+  const title = formatTitle(view.year, view.month)
+  const titleCandidates = useMemo(() => widestTitleCandidates(formatTitle), [formatTitle])
   const filename = `calendar-${view.year}-${String(view.month + 1).padStart(2, '0')}`
 
   const headerRowRef = useRef<HTMLDivElement>(null)
@@ -90,7 +96,12 @@ export function Calendar() {
   useFitTagline(
     { row: headerRowRef, appName: appNameRef, tagline: taglineRef, limit: monthSelectorRef },
     t('app.tagline'),
-    title
+    {
+      appHeader: appHeaderRef,
+      title: monthTitleRef,
+      settingsButton: settingsButtonRef,
+      candidates: titleCandidates,
+    }
   )
 
   return (
