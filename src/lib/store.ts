@@ -62,10 +62,7 @@ export const useCalendarStore = create<
   CalendarState & CalendarActions & { selectedDate: string | null }
 >((set, get) => ({
   // 初期状態
-  view: {
-    year: now.getFullYear(),
-    month: now.getMonth(),
-  },
+  view: clampToMinMonth(now.getFullYear(), now.getMonth()),
   entries: [],
   calendarComments: {},
   calendarThemes: {},
