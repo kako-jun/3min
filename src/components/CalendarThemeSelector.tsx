@@ -102,11 +102,12 @@ export function CalendarThemeSelector() {
       buttonRef.current?.focus({ preventScroll: true })
     }
 
-    document.addEventListener('mousedown', handleOutside)
+    // タッチ操作では mousedown が発火しない場合があるため pointerdown を使う
+    document.addEventListener('pointerdown', handleOutside)
     document.addEventListener('focusin', handleOutside)
     document.addEventListener('keydown', handleKeyDown)
     return () => {
-      document.removeEventListener('mousedown', handleOutside)
+      document.removeEventListener('pointerdown', handleOutside)
       document.removeEventListener('focusin', handleOutside)
       document.removeEventListener('keydown', handleKeyDown)
     }
