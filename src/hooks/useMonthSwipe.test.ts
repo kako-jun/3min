@@ -533,7 +533,7 @@ describe('useMonthSwipe: 指への追従とスライド', () => {
   })
 
   it('アニメ中の touchstart は無視する（二重に月が替わらない）', () => {
-    const { drag, fire, onSwipe, style } = setupStyled()
+    const { drag, onSwipe, style } = setupStyled()
     drag([200, 100], [100, 100])
     vi.advanceTimersByTime(50)
     drag([200, 100], [100, 100])
