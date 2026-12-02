@@ -36,6 +36,12 @@ export function useMonthSwipe(
     let following = false
     let animating = false
     let timer: ReturnType<typeof setTimeout> | undefined
+    // 戻しアニメ終了後に inline の transform/transition を空にするタイマー（常に1本だけ）
+    let resetTimer: ReturnType<typeof setTimeout> | undefined
+    const clearResetTimer = () => {
+      if (resetTimer !== undefined) clearTimeout(resetTimer)
+      resetTimer = undefined
+    }
 
     // style を持たない環境（テスト用スタブ等）では見た目の動きを付けず、月だけ切り替える
     const canAnimate = !!target.style
@@ -49,8 +55,16 @@ export function useMonthSwipe(
     const slideEase = `transform ${SLIDE_DURATION_MS}ms ease-out`
     const reset = (animate: boolean) => {
       following = false
-      if (!animate || reduceMotion()) setX(0, '')
-      else setX(0, slideEase)
+      clearResetTimer()
+      if (!animate || reduceMotion()) {
+        setX(0, '')
+        return
+      }
+      setX(0, slideEase)
+      resetTimer = setTimeout(() => {
+        resetTimer = undefined
+        setX(0, '')
+      }, SLIDE_DURATION_MS)
     }
 
     const split = (touches: TouchList) =>
@@ -76,6 +90,10 @@ export function useMonthSwipe(
         return
       }
       if (inside.length === 1) {
+        if (resetTimer !== undefined) {
+          clearResetTimer()
+          setX(0, '')
+        }
         gesture = startGesture(touch.clientX, touch.clientY, 1)
         outsideOrigins = new Map()
         suppressTapRef.current = false
@@ -142,7 +160,6 @@ export function useMonthSwipe(
         }, SLIDE_DURATION_MS)
       } else if (wasFollowing) {
         reset(true)
-        timer = setTimeout(() => setX(0, ''), SLIDE_DURATION_MS)
       }
     }
 
@@ -164,6 +181,7 @@ export function useMonthSwipe(
       target.removeEventListener('touchend', handleEnd, options)
       target.removeEventListener('touchcancel', handleCancel, options)
       if (timer !== undefined) clearTimeout(timer)
+      clearResetTimer()
       if (canAnimate) {
         target.style.transition = ''
         target.style.transform = ''

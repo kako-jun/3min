@@ -471,8 +471,8 @@ describe('useMonthSwipe: 指への追従とスライド', () => {
     )
     vi.advanceTimersByTime(1000)
     expect(onSwipe).not.toHaveBeenCalled()
-    // 注: 戻し後に inline transform を空へ戻すタイマーが無く、translateX(0px) が残りうる（報告済みの不具合）
-    expect(style.transform).toMatch(/^(translateX\(0px\))?$/)
+    expect(style.transform).toBe('')
+    expect(style.transition).toBe('')
   })
 
   it('追従中に外の指が10pxを超えて動いたら戻し、onSwipe を呼ばない', () => {
@@ -485,8 +485,8 @@ describe('useMonthSwipe: 指への追従とスライド', () => {
     emit('touchend', [], toTouches([[100, 100]]))
     vi.advanceTimersByTime(1000)
     expect(onSwipe).not.toHaveBeenCalled()
-    // 注: 同上
-    expect(style.transform).toMatch(/^(translateX\(0px\))?$/)
+    expect(style.transform).toBe('')
+    expect(style.transition).toBe('')
   })
 
   it('追従中に touchcancel が来たら戻し、onSwipe を呼ばない', () => {
@@ -498,6 +498,19 @@ describe('useMonthSwipe: 指への追従とスライド', () => {
     fire('touchend', [], [[120, 100]])
     vi.advanceTimersByTime(1000)
     expect(onSwipe).not.toHaveBeenCalled()
+    expect(style.transform).toBe('')
+    expect(style.transition).toBe('')
+  })
+
+  it('戻し中に次の touchstart が来ると、タイマーを整理して空にする', () => {
+    const { fire, emit, style } = setupStyled()
+    fire('touchstart', [[200, 100]], [[200, 100]])
+    fire('touchmove', [[120, 100]], [[120, 100]])
+    emit('touchcancel', [])
+    expect(style.transform).toBe('translateX(0px)')
+    fire('touchstart', [[200, 100]], [[200, 100]])
+    expect(style.transform).toBe('')
+    expect(style.transition).toBe('')
   })
 
   it('追従していないときの touchcancel では transform を触らない', () => {
