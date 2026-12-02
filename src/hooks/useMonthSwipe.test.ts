@@ -360,8 +360,13 @@ describe('useMonthSwipe: 指への追従とスライド', () => {
     return { ...base, style }
   }
 
+  const FRAME = 16
+
   beforeEach(() => {
     vi.useFakeTimers()
+    // node 環境には rAF が無いので、フェイクタイマー上の 1 フレーム相当で代用する
+    vi.stubGlobal('requestAnimationFrame', (cb: () => void) => setTimeout(cb, FRAME))
+    vi.stubGlobal('cancelAnimationFrame', (id: number) => clearTimeout(id))
   })
   afterEach(() => {
     vi.useRealTimers()
@@ -411,7 +416,13 @@ describe('useMonthSwipe: 指への追従とスライド', () => {
     expect(onSwipe).not.toHaveBeenCalled()
     vi.advanceTimersByTime(1)
     expect(onSwipe.mock.calls).toEqual([['next']])
-    // 反対側から滑り込む
+    // 新しい月の描画を待つ間は、反対側の画面外で止めておく（旧月を見せない）
+    expect(style.transform).toBe(`translateX(${WIDTH}px)`)
+    expect(style.transition).toBe('none')
+    vi.advanceTimersByTime(FRAME)
+    expect(style.transform).toBe(`translateX(${WIDTH}px)`)
+    // 2フレーム後に反対側から滑り込む
+    vi.advanceTimersByTime(FRAME)
     expect(style.transform).toBe('translateX(0px)')
     expect(style.transition).toContain(`${DURATION}ms`)
     vi.advanceTimersByTime(DURATION)
@@ -602,6 +613,18 @@ describe('useMonthSwipe: 指への追従とスライド', () => {
     expect(vi.getTimerCount()).toBe(0)
     vi.advanceTimersByTime(1000)
     expect(onSwipe).not.toHaveBeenCalled()
+  })
+
+  it('スライドイン待ち（rAF）の間にアンマウントしても、後から transform を触らない', () => {
+    const { drag, style } = setupStyled()
+    drag([200, 100], [100, 100])
+    vi.advanceTimersByTime(DURATION) // 月を更新し、rAF 待ち
+    react.cleanup?.()
+    expect(style.transform).toBe('')
+    expect(vi.getTimerCount()).toBe(0)
+    vi.advanceTimersByTime(1000)
+    expect(style.transform).toBe('')
+    expect(style.transition).toBe('')
   })
 
   it('追従中のアンマウントでも transform を消す', () => {

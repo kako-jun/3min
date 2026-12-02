@@ -4,9 +4,9 @@ import {
   endGesture,
   followOffset,
   isHorizontalIntent,
+  moveGesture,
   slideOutOffset,
   SLIDE_DURATION_MS,
-  moveGesture,
   splitTouches,
   startGesture,
   trackOutsideFingers,
@@ -36,6 +36,12 @@ export function useMonthSwipe(
     let following = false
     let animating = false
     let timer: ReturnType<typeof setTimeout> | undefined
+    // スライドイン開始を遅らせる rAF（新しい月の描画後に動かす）
+    let rafIds: number[] = []
+    const cancelRafs = () => {
+      rafIds.forEach((id) => cancelAnimationFrame(id))
+      rafIds = []
+    }
     // 戻しアニメ終了後に inline の transform/transition を空にするタイマー（常に1本だけ）
     let resetTimer: ReturnType<typeof setTimeout> | undefined
     const clearResetTimer = () => {
@@ -86,6 +92,8 @@ export function useMonthSwipe(
       const touch = inside[0]
       if (!touch) return
       if (animating) {
+        // スライド中の操作は無視する。suppressTapRef は意図して更新しない
+        // （直前のスワイプが立てた true のまま、このタッチ由来の tap も抑止される）
         gesture = null
         return
       }
@@ -151,12 +159,22 @@ export function useMonthSwipe(
         timer = setTimeout(() => {
           onSwipeRef.current(direction)
           setX(-slideOutOffset(direction, width), 'none')
-          void target.offsetWidth // 位置を確定させてからアニメを始める
-          setX(0, slideEase)
-          timer = setTimeout(() => {
-            animating = false
-            setX(0, '')
-          }, SLIDE_DURATION_MS)
+          // 新しい月が描画（Konva の再描画）されるまで画面外で待ち、2フレーム後にスライドインさせる。
+          // 即座に動かすと旧月が1フレーム映るため
+          rafIds = [
+            requestAnimationFrame(() => {
+              rafIds = [
+                requestAnimationFrame(() => {
+                  rafIds = []
+                  setX(0, slideEase)
+                  timer = setTimeout(() => {
+                    animating = false
+                    setX(0, '')
+                  }, SLIDE_DURATION_MS)
+                }),
+              ]
+            }),
+          ]
         }, SLIDE_DURATION_MS)
       } else if (wasFollowing) {
         reset(true)
@@ -181,6 +199,7 @@ export function useMonthSwipe(
       target.removeEventListener('touchend', handleEnd, options)
       target.removeEventListener('touchcancel', handleCancel, options)
       if (timer !== undefined) clearTimeout(timer)
+      cancelRafs()
       clearResetTimer()
       if (canAnimate) {
         target.style.transition = ''
