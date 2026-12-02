@@ -85,3 +85,25 @@ export function trackOutsideFingers(
   }
   return { origins: next, moved }
 }
+
+/** スライドのアニメ時間（ミリ秒） */
+export const SLIDE_DURATION_MS = 180
+
+/**
+ * 横方向の操作と確定したか（追従を始めてよいか）。
+ * 縦スクロールとの取り違えを避けるため、TAP_SLOP を超え、かつ横が縦の SWIPE_AXIS_RATIO 倍を超えたときだけ。
+ */
+export function isHorizontalIntent(dx: number, dy: number): boolean {
+  return Math.abs(dx) > TAP_SLOP && Math.abs(dx) > Math.abs(dy) * SWIPE_AXIS_RATIO
+}
+
+/** 指の横移動量から、カレンダー部分の表示位置のずれを求める（幅を超えては動かさない） */
+export function followOffset(dx: number, width: number): number {
+  if (width <= 0) return 0
+  return Math.max(-width, Math.min(width, dx))
+}
+
+/** 月を切り替えるとき、現在の月が滑り出る先の位置。翌月は左へ、前月は右へ送る */
+export function slideOutOffset(direction: 'prev' | 'next', width: number): number {
+  return direction === 'next' ? -width : width
+}
