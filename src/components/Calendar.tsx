@@ -104,8 +104,9 @@ export function Calendar() {
     }
   )
 
+  // overflow-x-clip: スワイプ中のスライドが画面外にはみ出しても横スクロールを生まないよう、横方向だけ切る
   return (
-    <div className="mx-auto max-w-6xl px-2">
+    <div className="mx-auto max-w-6xl overflow-x-clip px-2">
       {/* アプリヘッダー + 月セレクター */}
       <div ref={headerRowRef} className="flex items-center justify-between">
         <AppHeader headerRef={appHeaderRef} nameButtonRef={appNameRef} taglineRef={taglineRef} />

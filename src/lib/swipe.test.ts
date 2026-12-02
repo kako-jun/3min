@@ -1,5 +1,13 @@
 import { describe, it, expect } from 'vitest'
-import { endGesture, moveGesture, startGesture } from './swipe'
+import {
+  endGesture,
+  followOffset,
+  isHorizontalIntent,
+  moveGesture,
+  slideOutOffset,
+  SLIDE_DURATION_MS,
+  startGesture,
+} from './swipe'
 
 const ORIGIN = 100
 
@@ -97,5 +105,55 @@ describe('moveGesture', () => {
     const gesture = startGesture(ORIGIN, ORIGIN, 1)
     moveGesture(gesture, 0, 0, 2)
     expect(gesture).toEqual({ startX: ORIGIN, startY: ORIGIN, moved: false, cancelled: false })
+  })
+})
+
+describe('isHorizontalIntent', () => {
+  it.each([
+    [10, 0, false],
+    [-10, 0, false],
+    [11, 0, true],
+    [-11, 0, true],
+    [15, 10, false],
+    [15, 9, true],
+    [-15, -10, false],
+    [-15, -9, true],
+    [0, 50, false],
+    [30, 30, false],
+  ] as const)('(%d, %d) -> %s', (dx, dy, expected) => {
+    expect(isHorizontalIntent(dx, dy)).toBe(expected)
+  })
+})
+
+describe('followOffset', () => {
+  it('幅の範囲内ではそのまま返す（正負とも）', () => {
+    expect(followOffset(40, 300)).toBe(40)
+    expect(followOffset(-40, 300)).toBe(-40)
+    expect(followOffset(0, 300)).toBe(0)
+  })
+
+  it('幅を超えたら幅で止める（正負とも）', () => {
+    expect(followOffset(500, 300)).toBe(300)
+    expect(followOffset(-500, 300)).toBe(-300)
+    expect(followOffset(300, 300)).toBe(300)
+    expect(followOffset(-300, 300)).toBe(-300)
+  })
+
+  it('幅が0以下なら動かさない', () => {
+    expect(followOffset(100, 0)).toBe(0)
+    expect(followOffset(-100, -5)).toBe(0)
+  })
+})
+
+describe('slideOutOffset', () => {
+  it('翌月は左（負）へ、前月は右（正）へ送る', () => {
+    expect(slideOutOffset('next', 300)).toBe(-300)
+    expect(slideOutOffset('prev', 300)).toBe(300)
+  })
+})
+
+describe('SLIDE_DURATION_MS', () => {
+  it('正の値である', () => {
+    expect(SLIDE_DURATION_MS).toBeGreaterThan(0)
   })
 })
