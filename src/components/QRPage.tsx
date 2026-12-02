@@ -205,36 +205,6 @@ export function QRPage() {
               {t('actions.download')}
             </button>
           </div>
-
-          {/* 安全性アピール */}
-          <div
-            className="w-full max-w-md rounded p-3 text-xs"
-            style={{ backgroundColor: appTheme.surface, color: appTheme.textMuted }}
-          >
-            <p className="flex items-start gap-2">
-              <FontAwesomeIcon icon={faShieldHalved} className="mt-0.5 shrink-0 text-green-500" />
-              <span>{t('qr.safety')}</span>
-            </p>
-            <p className="mt-2 text-center">
-              {t('qr.madeInJapan')}
-              <span className="mx-2">·</span>
-              <a
-                href="https://github.com/kako-jun/3min"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 underline transition-opacity hover:opacity-70"
-                style={{ color: appTheme.accent }}
-              >
-                <FontAwesomeIcon icon={faGithub} />
-                {t('qr.openSource')}
-              </a>
-            </p>
-          </div>
-
-          {/* 商標表記 */}
-          <footer className="text-center text-xs" style={{ color: appTheme.textMuted }}>
-            {t('qr.trademark')}
-          </footer>
         </div>
 
         {/* 右側: 設定項目 */}
@@ -379,6 +349,32 @@ export function QRPage() {
           </div>
         </div>
       </div>
+
+      {/* 注意書き（安全性・商標）: ページ最下部に1枠でまとめる */}
+      <footer
+        className="mx-auto mt-6 w-full max-w-md rounded p-3 text-xs"
+        style={{ backgroundColor: appTheme.surface, color: appTheme.textMuted }}
+      >
+        <p className="flex items-start gap-2">
+          <FontAwesomeIcon icon={faShieldHalved} className="mt-0.5 shrink-0 text-green-500" />
+          <span>{t('qr.safety')}</span>
+        </p>
+        <p className="mt-2 text-center">
+          {t('qr.madeInJapan')}
+          <span className="mx-2">·</span>
+          <a
+            href="https://github.com/kako-jun/3min"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 underline transition-opacity hover:opacity-70"
+            style={{ color: appTheme.accent }}
+          >
+            <FontAwesomeIcon icon={faGithub} />
+            {t('qr.openSource')}
+          </a>
+        </p>
+        <p className="mt-2 text-center">{t('qr.trademark')}</p>
+      </footer>
 
       <SettingsPanel isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
     </div>
