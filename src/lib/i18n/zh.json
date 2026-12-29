@@ -202,6 +202,8 @@
   "aria": {
     "previousMonth": "上个月",
     "nextMonth": "下个月",
+    "calendarGrid": "{{year}}年{{month}}月日历网格。使用方向键移动日期，按 Enter 选择",
+    "focusedDate": "焦点日期：{{date}}",
     "openMonthPicker": "{{title}}（选择年月）",
     "monthPicker": "选择年月",
     "previousYear": "上一年",

@@ -216,6 +216,8 @@
   "aria": {
     "previousMonth": "अघिल्लो महिना",
     "nextMonth": "अर्को महिना",
+    "calendarGrid": "{{year}}/{{month}} को क्यालेन्डर ग्रिड। मितिहरू बीच सार्न एरो कुञ्जी र चयन गर्न Enter प्रयोग गर्नुहोस्।",
+    "focusedDate": "केन्द्रित: {{date}}",
     "openMonthPicker": "{{title}} (महिना र वर्ष छान्नुहोस्)",
     "monthPicker": "महिना र वर्ष छान्नुहोस्",
     "previousYear": "अघिल्लो वर्ष",

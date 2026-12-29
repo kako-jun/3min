@@ -216,6 +216,8 @@
   "aria": {
     "previousMonth": "Mes anterior",
     "nextMonth": "Mes siguiente",
+    "calendarGrid": "Calendario de {{month}}/{{year}}. Use las flechas para moverse entre fechas y Enter para seleccionar.",
+    "focusedDate": "Enfocado: {{date}}",
     "openMonthPicker": "{{title}} (elegir mes y año)",
     "monthPicker": "Elegir mes y año",
     "previousYear": "Año anterior",

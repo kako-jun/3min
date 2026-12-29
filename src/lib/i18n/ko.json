@@ -202,6 +202,8 @@
   "aria": {
     "previousMonth": "이전 달",
     "nextMonth": "다음 달",
+    "calendarGrid": "{{year}}년 {{month}}월 달력 그리드. 화살표 키로 날짜를 이동하고 Enter 키로 선택합니다",
+    "focusedDate": "포커스: {{date}}",
     "openMonthPicker": "{{title}} (연월 선택)",
     "monthPicker": "연월 선택",
     "previousYear": "이전 해",

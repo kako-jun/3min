@@ -216,6 +216,8 @@
   "aria": {
     "previousMonth": "Nakaraang buwan",
     "nextMonth": "Susunod na buwan",
+    "calendarGrid": "Calendar grid para sa {{month}}/{{year}}. Gamitin ang arrow keys para lumipat ng petsa at Enter para pumili.",
+    "focusedDate": "Naka-focus: {{date}}",
     "openMonthPicker": "{{title}} (pumili ng buwan at taon)",
     "monthPicker": "Pumili ng buwan at taon",
     "previousYear": "Nakaraang taon",

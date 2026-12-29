@@ -6,12 +6,21 @@ import {
   useMemo,
   forwardRef,
   useImperativeHandle,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type FocusEvent as ReactFocusEvent,
 } from 'react'
 import { Stage, Layer, Rect, Text, Group, Circle, Line, Image as KonvaImage } from 'react-konva'
 import { useTranslation } from 'react-i18next'
 import Konva from 'konva'
 import { useCalendarStore } from '../lib/store'
 import { getCalendarDays, getWeekdayHeaders, getYearMonthParams } from '../lib/calendar'
+import {
+  isArrowKey,
+  isSelectionKey,
+  moveFocusedDate,
+  initialFocusedDate,
+  focusWithinGrid,
+} from '../lib/calendarKeyboard'
 import { isHoliday } from '../lib/holidays'
 import { getRokuyoName } from '../lib/rokuyo'
 import { getWarekiYear } from '../lib/wareki'
@@ -135,6 +144,45 @@ function SelectionRect({
   )
 }
 
+/** キーボードフォーカス中のセル枠（選択枠の実線と区別できるよう破線で描く） */
+interface FocusRectProps {
+  days: ReturnType<typeof getCalendarDays>
+  focusedDate: string | null
+  getCellPosition: (index: number) => { x: number; y: number }
+  cellWidth: number
+  cellHeight: number
+  theme: (typeof THEMES)[keyof typeof THEMES]
+  isLinedStyle: boolean
+}
+
+function FocusRect({
+  days,
+  focusedDate,
+  getCellPosition,
+  cellWidth,
+  cellHeight,
+  theme,
+  isLinedStyle,
+}: FocusRectProps) {
+  const focusedIndex = days.findIndex((d) => d.dateString === focusedDate)
+  if (focusedIndex === -1) return null
+  const pos = getCellPosition(focusedIndex)
+
+  return (
+    <Rect
+      x={pos.x + 2}
+      y={pos.y + 2}
+      width={cellWidth - 4}
+      height={cellHeight - 4}
+      stroke={theme.text}
+      strokeWidth={2}
+      dash={[6, 4]}
+      cornerRadius={isLinedStyle ? 0 : CELL_RADIUS}
+      listening={false}
+    />
+  )
+}
+
 /** 画像をロードする */
 function useLoadImage(src: string | null): HTMLImageElement | null {
   const [image, setImage] = useState<HTMLImageElement | null>(null)
@@ -251,6 +299,59 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
       else goToNextMonth()
     })
 
+    // キーボード操作: フォーカス中の日付と、キーボード由来のフォーカスが当たっているか
+    // （マウス・タッチでコンテナにフォーカスが当たっただけではフォーカス枠を出さない）
+    const [focusedDate, setFocusedDate] = useState<string | null>(null)
+    const [hasKeyboardFocus, setHasKeyboardFocus] = useState(false)
+    // フォーカス日は表示グリッド（前月・翌月の食み出しセルを含む）の内側だけ。
+    // グリッドの外の日付は初期値（選択日→今日→表示月の初日）に落とす。
+    // 矢印キーで表示月を切り替えることはしない（月移動は既存のボタン／スワイプの役割）。
+    const effectiveFocusedDate =
+      focusWithinGrid(days, focusedDate) ?? initialFocusedDate(days, selectedDate)
+    const focusedDay = effectiveFocusedDate
+      ? days.find((d) => d.dateString === effectiveFocusedDate)
+      : undefined
+
+    // 日付の選択（マウス・タッチと共通）。選択した日付にキーボードフォーカスも合わせる
+    const handleSelectDate = useCallback(
+      (dateString: string) => {
+        setFocusedDate(dateString)
+        setSelectedDate(dateString)
+      },
+      [setSelectedDate]
+    )
+
+    // フォーカスがキーボード由来のときだけフォーカス枠を出す。
+    // ブラウザの :focus-visible 判定に寄せ、マウス・タッチでのフォーカスでは立てない。
+    // :focus-visible に対応しない環境では従来どおりフォーカス全般で立てる。
+    const handleFocus = (e: ReactFocusEvent<HTMLDivElement>) => {
+      try {
+        setHasKeyboardFocus(e.currentTarget.matches(':focus-visible'))
+      } catch {
+        setHasKeyboardFocus(true)
+      }
+    }
+
+    const handleKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+      if (isArrowKey(e.key) || isSelectionKey(e.key)) {
+        // キー操作中は確実にキーボードフォーカスとして扱う（:focus-visible の取りこぼし対策）
+        setHasKeyboardFocus(true)
+      }
+      if (isArrowKey(e.key)) {
+        e.preventDefault()
+        if (!effectiveFocusedDate) return
+        const next = moveFocusedDate(effectiveFocusedDate, e.key)
+        // グリッドの外へは移動しない（端で止まる。表示月は切り替えない）
+        if (next && focusWithinGrid(days, next)) setFocusedDate(next)
+        return
+      }
+      if (isSelectionKey(e.key)) {
+        e.preventDefault()
+        // マウス・タッチと同じく、選択できるのは表示月の日付だけ
+        if (focusedDay?.isCurrentMonth) handleSelectDate(focusedDay.dateString)
+      }
+    }
+
     // エクスポート用メソッド
     useImperativeHandle(ref, () => ({
       toDataURL: (pixelRatio = 2) => {
@@ -300,6 +401,12 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
     return (
       <div
         ref={containerRef}
+        tabIndex={0}
+        role="grid"
+        aria-label={t('aria.calendarGrid', { year: view.year, month: view.month + 1 })}
+        onKeyDown={handleKeyDown}
+        onFocus={handleFocus}
+        onBlur={() => setHasKeyboardFocus(false)}
         style={{
           position: 'relative',
           width: '100%',
@@ -783,6 +890,18 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
               theme={theme}
               isLinedStyle={isLinedStyle}
             />
+            {/* キーボードフォーカス枠（フォーカス中のみ。選択枠と一緒にエクスポート時は隠れる） */}
+            {hasKeyboardFocus && (
+              <FocusRect
+                days={days}
+                focusedDate={effectiveFocusedDate}
+                getCellPosition={getCellPosition}
+                cellWidth={cellWidth}
+                cellHeight={cellHeight}
+                theme={theme}
+                isLinedStyle={isLinedStyle}
+              />
+            )}
           </Layer>
 
           {/* 操作レイヤー（透明。描画はせず、タップ・クリックだけを受ける） */}
@@ -797,7 +916,7 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
                   y={pos.y}
                   width={cellWidth}
                   height={cellHeight}
-                  {...createHitAreaProps(() => setSelectedDate(day.dateString), suppressTapRef)}
+                  {...createHitAreaProps(() => handleSelectDate(day.dateString), suppressTapRef)}
                 />
               )
             })}
@@ -820,6 +939,10 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
             )}
           </Layer>
         </Stage>
+        {/* スクリーンリーダー向け: フォーカス中の日付を読み上げる */}
+        <span className="sr-only" role="status">
+          {focusedDay ? t('aria.focusedDate', { date: focusedDay.dateString }) : ''}
+        </span>
       </div>
     )
   }

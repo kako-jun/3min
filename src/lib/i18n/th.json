@@ -216,6 +216,8 @@
   "aria": {
     "previousMonth": "เดือนก่อนหน้า",
     "nextMonth": "เดือนถัดไป",
+    "calendarGrid": "ตารางปฏิทิน {{month}}/{{year}} ใช้ปุ่มลูกศรเพื่อเลื่อนวันที่ และ Enter เพื่อเลือก",
+    "focusedDate": "วันที่โฟกัส: {{date}}",
     "openMonthPicker": "{{title}} (เลือกเดือนและปี)",
     "monthPicker": "เลือกเดือนและปี",
     "previousYear": "ปีก่อนหน้า",

@@ -216,6 +216,8 @@
   "aria": {
     "previousMonth": "Tháng trước",
     "nextMonth": "Tháng sau",
+    "calendarGrid": "Lưới lịch {{month}}/{{year}}. Dùng phím mũi tên để di chuyển giữa các ngày và Enter để chọn.",
+    "focusedDate": "Đang tập trung: {{date}}",
     "openMonthPicker": "{{title}} (chọn tháng và năm)",
     "monthPicker": "Chọn tháng và năm",
     "previousYear": "Năm trước",
