@@ -216,6 +216,8 @@
   "aria": {
     "previousMonth": "Mois précédent",
     "nextMonth": "Mois suivant",
+    "calendarGrid": "Grille du calendrier pour {{month}}/{{year}}. Utilisez les flèches pour changer de date et Entrée pour sélectionner.",
+    "focusedDate": "Date ciblée : {{date}}",
     "openMonthPicker": "{{title}} (choisir le mois et l’année)",
     "monthPicker": "Choisir le mois et l’année",
     "previousYear": "Année précédente",

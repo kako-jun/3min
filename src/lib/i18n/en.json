@@ -216,6 +216,8 @@
   "aria": {
     "previousMonth": "Previous month",
     "nextMonth": "Next month",
+    "calendarGrid": "Calendar grid for {{month}}/{{year}}. Use the arrow keys to move between dates and Enter to select.",
+    "focusedDate": "Focused: {{date}}",
     "openMonthPicker": "{{title}} (choose month and year)",
     "monthPicker": "Choose month and year",
     "previousYear": "Previous year",
