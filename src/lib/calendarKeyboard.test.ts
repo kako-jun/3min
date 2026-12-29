@@ -34,6 +34,14 @@ describe('moveFocusedDate', () => {
     expect(moveFocusedDate('2025-01-15', 'a')).toBeNull()
     expect(moveFocusedDate('2025-01-15', 'Tab')).toBeNull()
   })
+
+  it('returns null (does not throw) for inherited property names', () => {
+    // 'constructor' 等は Object の継承プロパティ。矢印キー扱いしてはいけない
+    expect(moveFocusedDate('2025-01-15', 'constructor')).toBeNull()
+    expect(moveFocusedDate('2025-01-15', 'toString')).toBeNull()
+    expect(moveFocusedDate('2025-01-15', 'hasOwnProperty')).toBeNull()
+    expect(moveFocusedDate('2025-01-15', '__proto__')).toBeNull()
+  })
 })
 
 describe('key classification', () => {
@@ -43,6 +51,13 @@ describe('key classification', () => {
     expect(isSelectionKey('Enter')).toBe(true)
     expect(isSelectionKey(' ')).toBe(true)
     expect(isSelectionKey('ArrowDown')).toBe(false)
+  })
+
+  it('does not treat inherited property names as arrow keys', () => {
+    expect(isArrowKey('constructor')).toBe(false)
+    expect(isArrowKey('toString')).toBe(false)
+    expect(isArrowKey('hasOwnProperty')).toBe(false)
+    expect(isArrowKey('__proto__')).toBe(false)
   })
 })
 

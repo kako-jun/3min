@@ -15,7 +15,9 @@ const ARROW_KEY_DELTAS: Record<string, number> = {
 
 /** そのキーが矢印キーによる日付移動かどうか */
 export function isArrowKey(key: string): boolean {
-  return key in ARROW_KEY_DELTAS
+  // `in` だと継承プロパティ（'constructor' 等）も一致してしまうため、自前プロパティのみを見る
+  // （Object.hasOwn と同等。tsconfig の lib が ES2022 未満のため hasOwnProperty 経由にする）
+  return Object.prototype.hasOwnProperty.call(ARROW_KEY_DELTAS, key)
 }
 
 /** そのキーが日付の確定（選択）キーかどうか */
@@ -29,6 +31,8 @@ export function isSelectionKey(key: string): boolean {
  * 収まるかどうかは呼び出し側が判定する）。
  */
 export function moveFocusedDate(dateString: string, key: string): string | null {
+  // 継承プロパティ（'constructor' 等）は矢印キーではないので null を返す
+  if (!Object.prototype.hasOwnProperty.call(ARROW_KEY_DELTAS, key)) return null
   const delta = ARROW_KEY_DELTAS[key]
   if (delta === undefined) return null
   return format(addDays(parseISO(dateString), delta), 'yyyy-MM-dd')

@@ -7,6 +7,7 @@ import {
   forwardRef,
   useImperativeHandle,
   type KeyboardEvent as ReactKeyboardEvent,
+  type FocusEvent as ReactFocusEvent,
 } from 'react'
 import { Stage, Layer, Rect, Text, Group, Circle, Line, Image as KonvaImage } from 'react-konva'
 import { useTranslation } from 'react-i18next'
@@ -298,7 +299,8 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
       else goToNextMonth()
     })
 
-    // キーボード操作: フォーカス中の日付と、コンテナにフォーカスがあるか
+    // キーボード操作: フォーカス中の日付と、キーボード由来のフォーカスが当たっているか
+    // （マウス・タッチでコンテナにフォーカスが当たっただけではフォーカス枠を出さない）
     const [focusedDate, setFocusedDate] = useState<string | null>(null)
     const [hasKeyboardFocus, setHasKeyboardFocus] = useState(false)
     // フォーカス日は表示グリッド（前月・翌月の食み出しセルを含む）の内側だけ。
@@ -319,7 +321,22 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
       [setSelectedDate]
     )
 
+    // フォーカスがキーボード由来のときだけフォーカス枠を出す。
+    // ブラウザの :focus-visible 判定に寄せ、マウス・タッチでのフォーカスでは立てない。
+    // :focus-visible に対応しない環境では従来どおりフォーカス全般で立てる。
+    const handleFocus = (e: ReactFocusEvent<HTMLDivElement>) => {
+      try {
+        setHasKeyboardFocus(e.currentTarget.matches(':focus-visible'))
+      } catch {
+        setHasKeyboardFocus(true)
+      }
+    }
+
     const handleKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+      if (isArrowKey(e.key) || isSelectionKey(e.key)) {
+        // キー操作中は確実にキーボードフォーカスとして扱う（:focus-visible の取りこぼし対策）
+        setHasKeyboardFocus(true)
+      }
       if (isArrowKey(e.key)) {
         e.preventDefault()
         if (!effectiveFocusedDate) return
@@ -388,7 +405,7 @@ export const CalendarGridCanvas = forwardRef<CalendarGridCanvasHandle, CalendarG
         role="grid"
         aria-label={t('aria.calendarGrid', { year: view.year, month: view.month + 1 })}
         onKeyDown={handleKeyDown}
-        onFocus={() => setHasKeyboardFocus(true)}
+        onFocus={handleFocus}
         onBlur={() => setHasKeyboardFocus(false)}
         style={{
           position: 'relative',
