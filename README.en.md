@@ -19,13 +19,11 @@
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-7030f117&format=image" alt="Welcome" align="middle"></a>
 </p>
 
-**Save time for busy small business owners**
+**Save time for hardworking solo business owners**
 
 Create this month's business calendar in just 3 minutes.
 
 Share it instantly on Instagram or LINE with your customers.
-
-**https://3min.llll-ll.com**
 
 **https://3min.llll-ll.com**
 
@@ -156,7 +154,7 @@ We recommend recreating it with this app.
 
 This app's QR code feature works **completely offline**.
 
-Like DENSO WAVE (the inventor of QR codes), we encode your URL directly without any modification.
+Like DENSO WAVE, the inventor of the QR Code, we encode your URL exactly as entered.
 
 Use it with confidence.
 
@@ -246,7 +244,7 @@ Languages were selected based on shop owners the author has seen in Japan.
 
 If you know a shop owner who wants to use this app but their native language isn't supported, please request it!
 
-Starting a business is admirable. We hope your business thrives.
+Anyone who starts a business deserves respect. We hope your business thrives.
 
 ---
 

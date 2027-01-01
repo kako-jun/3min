@@ -22,7 +22,7 @@
     "styles": {
       "squares": "Vuông",
       "dots": "Chấm",
-      "fluid": "Lỏng"
+      "fluid": "Dạng lỏng"
     },
     "eyeStyle": "Hình dạng mắt",
     "eyeStyles": {
@@ -30,14 +30,14 @@
       "rounded": "Bo tròn",
       "circle": "Tròn"
     },
-    "logo": "Logo giữa",
+    "logo": "Logo ở giữa",
     "selectLogo": "Chọn ảnh",
     "removeLogo": "Xóa logo",
-    "safety": "URL của bạn không bao giờ được gửi đến bất kỳ máy chủ nào. Được tạo cục bộ trong trình duyệt mà không có theo dõi hoặc URL chuyển hướng.",
+    "safety": "URL không được gửi lên máy chủ nào. Mã được tạo ngay trong trình duyệt, không theo dõi, không chèn URL chuyển hướng.",
     "madeInJapan": "Made in Japan",
     "openSource": "Mã nguồn có sẵn trên GitHub",
     "trademark": "Mã QR là nhãn hiệu đã đăng ký của DENSO WAVE INCORPORATED",
-    "description": "Tiện lợi khi trưng bày cùng lịch kinh doanh"
+    "description": "Tiện lợi khi đặt cạnh lịch bán hàng của cửa hàng"
   },
   "calendar": {
     "today": "Hôm nay",
@@ -81,18 +81,18 @@
     "shopLogo": "Logo cửa hàng",
     "showHolidays": "Hiển thị ngày lễ",
     "showRokuyo": "Hiển thị Rokuyo",
-    "useWareki": "Dùng niên đại Nhật",
+    "useWareki": "Dùng niên hiệu Nhật Bản",
     "backgroundImage": "Ảnh nền",
     "selectImage": "Chọn ảnh",
     "removeImage": "Xóa",
-    "backgroundOpacity": "Độ mờ nền",
+    "backgroundOpacity": "Độ đậm của nền",
     "qrCodeDescription": "Quét để sử dụng trên điện thoại",
     "aboutApp": "Về ứng dụng này"
   },
   "about": {
     "author": "Tác giả",
     "amazonSupport": "Ủng hộ qua Amazon",
-    "amazonHint": "Dù không phải sản phẩm này,\nchỉ cần mua sắm qua đây là đã ủng hộ"
+    "amazonHint": "Dù mua sản phẩm khác,\nchỉ cần mua qua liên kết này là đã ủng hộ chúng tôi"
   },
   "actions": {
     "share": "Chia sẻ",
@@ -111,18 +111,18 @@
     "none": "-"
   },
   "quickInput": {
-    "closed": "Đóng",
+    "closed": "Đóng cửa",
     "available": "◯",
     "few": "△",
-    "full": "Hết",
+    "full": "Hết chỗ",
     "reserved": "✕"
   },
   "messages": {
     "copied": "Đã sao chép vào clipboard",
     "pasted": "Đã dán",
     "downloaded": "Đã tải xuống",
-    "shareFailed": "Chia sẻ thất bại",
-    "downloadFailed": "Tải xuống thất bại"
+    "shareFailed": "Không chia sẻ được",
+    "downloadFailed": "Tải xuống không thành công"
   },
   "dataManagement": {
     "title": "Quản lý dữ liệu",
@@ -194,7 +194,7 @@
     "IN": "Ấn Độ",
     "SG": "Singapore",
     "HK": "Hồng Kông",
-    "NZ": "New Zealand"
+    "NZ": "Niu Di-lân"
   },
   "onboarding": {
     "qrTip": "Bạn cũng có thể tạo mã QR",
@@ -217,7 +217,7 @@
     "previousMonth": "Tháng trước",
     "nextMonth": "Tháng sau",
     "calendarGrid": "Lưới lịch {{month}}/{{year}}. Dùng phím mũi tên để di chuyển giữa các ngày và Enter để chọn.",
-    "focusedDate": "Đang tập trung: {{date}}",
+    "focusedDate": "Ngày đang chọn: {{date}}",
     "openMonthPicker": "{{title}} (chọn tháng và năm)",
     "monthPicker": "Chọn tháng và năm",
     "previousYear": "Năm trước",

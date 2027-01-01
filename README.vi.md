@@ -75,7 +75,7 @@ Nhấn vào ngày trên lịch, màn hình chỉnh sửa sẽ xuất hiện bên
 
 **Con dấu (2 loại)** - Hiển thị trạng thái bằng chữ
 
-- **"Đóng"** → Ngày nghỉ
+- **"Đóng cửa"** → Ngày nghỉ
 - **"Hết"** → Hết chỗ
 
 Chỉ cần nhấn nút!
@@ -107,7 +107,7 @@ Nhấn nút **⚙️Cài đặt** góc trên bên phải để thực hiện cá
 | Hiển thị ngày lễ   | Bật/Tắt                                                                                                  |
 | Quốc gia/Khu vực   | Chọn quốc gia, ngày lễ tự động đổi màu                                                                   |
 | Hiển thị Rokuyo    | Hiển thị ngày may mắn của Nhật Bản                                                                       |
-| Dùng niên đại NB   | Hiển thị "Reiwa 7" thay vì "2025"                                                                        |
+| Dùng niên hiệu Nhật Bản   | Hiển thị "Reiwa 7" thay vì "2025"                                                                        |
 | Tên cửa hàng       | Tên cửa hàng hiển thị góc trên trái lịch                                                                 |
 | Logo cửa hàng      | Ảnh logo nhỏ bên cạnh tên cửa hàng                                                                       |
 | Ảnh nền            | Đặt ảnh yêu thích làm nền lịch                                                                           |
@@ -150,7 +150,7 @@ Nếu hiển thị URL rút gọn lạ thay vì URL cửa hàng... đó là mã 
 Khuyến nghị tạo lại bằng ứng dụng này.
 
 Tính năng mã QR của ứng dụng này hoạt động **hoàn toàn offline**.
-Giống như DENSO WAVE chính thức, URL nhập vào được mã hóa thành mã QR nguyên vẹn, không chỉnh sửa gì.
+Giống như DENSO WAVE, đơn vị phát minh ra mã QR, URL nhập vào được mã hóa thành mã QR nguyên vẹn, không chỉnh sửa gì.
 
 Hãy yên tâm sử dụng.
 
@@ -229,7 +229,7 @@ Nếu không cần thì tắt đi.
 
 日本語, English, 中文, 한국어, नेपाली, ไทย, Tiếng Việt, Filipino, Español, Português, Français
 
-Được chọn từ ngôn ngữ mà chủ cửa hàng tác giả thấy ở Nhật Bản sử dụng.
+Được chọn từ các ngôn ngữ của những chủ cửa hàng mà tác giả từng gặp ở Nhật Bản.
 
 Nếu chủ cửa hàng bạn biết muốn dùng ứng dụng này nhưng ngôn ngữ mẹ đẻ không được hỗ trợ, hãy yêu cầu nhé.
 
@@ -272,7 +272,7 @@ Nếu có thể thao tác trong 3 phút, chúng tôi sẽ cố gắng thực hi�
 
 ---
 
-**3 min. Calendar** - Hoàn thành lịch tháng này trong lúc chờ mì gói!
+**3 min. Calendar** - Hoàn thành lịch tháng này trong lúc chờ mì tôm!
 
 _Ủng hộ các chủ doanh nghiệp chăm chỉ_ 🍜
 

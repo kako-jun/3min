@@ -2,7 +2,7 @@
   "app": {
     "title": "3 min. Calendar",
     "titleQR": "3 min. QR",
-    "tagline": "Economize tempo para proprietários ocupados"
+    "tagline": "Poupe tempo para quem toca o próprio negócio"
   },
   "nav": {
     "calendar": "Calendário",
@@ -33,9 +33,9 @@
     "logo": "Logo central",
     "selectLogo": "Selecionar imagem",
     "removeLogo": "Remover logo",
-    "safety": "Sua URL nunca é enviada para nenhum servidor. Gerada localmente no seu navegador sem rastreamento ou URLs de redirecionamento.",
+    "safety": "Sua URL nunca é enviada para nenhum servidor. Ela é gerada localmente no seu navegador, sem rastreamento nem URLs de redirecionamento.",
     "madeInJapan": "Made in Japan",
-    "openSource": "Código fonte disponível no GitHub",
+    "openSource": "Código-fonte disponível no GitHub",
     "trademark": "QR Code é uma marca registrada da DENSO WAVE INCORPORATED",
     "description": "Ideal para exibir junto ao calendário do seu negócio"
   },
@@ -70,7 +70,7 @@
     "sat": "Sáb"
   },
   "settings": {
-    "weekStart": "Semana começa",
+    "weekStart": "Início da semana",
     "sunday": "Domingo",
     "monday": "Segunda",
     "country": "País/Região",
@@ -92,7 +92,7 @@
   "about": {
     "author": "Autor",
     "amazonSupport": "Apoiar na Amazon",
-    "amazonHint": "Mesmo outros produtos,\ncomprar por aqui já ajuda"
+    "amazonHint": "Mesmo que seja outro produto,\ncomprar por aqui já ajuda"
   },
   "actions": {
     "share": "Compartilhar",
@@ -100,7 +100,7 @@
     "copy": "Copiar",
     "paste": "Colar",
     "clear": "Limpar",
-    "clearDay": "Limpar o dia inteiro",
+    "clearDay": "Apagar tudo deste dia",
     "settings": "Configurações",
     "copyFromPrev": "Copiar do mês anterior",
     "copyFromPrevShort": "Mês anterior"
@@ -114,7 +114,7 @@
     "closed": "Fech.",
     "available": "◯",
     "few": "△",
-    "full": "Cheio",
+    "full": "Lotado",
     "reserved": "✕"
   },
   "messages": {
@@ -139,19 +139,19 @@
   },
   "calendarThemes": {
     "light": "Claro",
-    "light-red": "Claro Vermelho",
-    "light-orange": "Claro Laranja",
-    "light-yellow": "Claro Amarelo",
-    "light-green": "Claro Verde",
-    "light-blue": "Claro Azul",
-    "light-purple": "Claro Roxo",
+    "light-red": "Vermelho claro",
+    "light-orange": "Laranja claro",
+    "light-yellow": "Amarelo claro",
+    "light-green": "Verde claro",
+    "light-blue": "Azul claro",
+    "light-purple": "Roxo claro",
     "dark": "Escuro",
-    "dark-red": "Escuro Vermelho",
-    "dark-orange": "Escuro Laranja",
-    "dark-yellow": "Escuro Amarelo",
-    "dark-green": "Escuro Verde",
-    "dark-blue": "Escuro Azul",
-    "dark-purple": "Escuro Roxo"
+    "dark-red": "Vermelho escuro",
+    "dark-orange": "Laranja escuro",
+    "dark-yellow": "Amarelo escuro",
+    "dark-green": "Verde escuro",
+    "dark-blue": "Azul escuro",
+    "dark-purple": "Roxo escuro"
   },
   "gridStyles": {
     "rounded": "Arredondado",
@@ -171,8 +171,8 @@
     "fr": "Français"
   },
   "editor": {
-    "selectDay": "Clique em uma data no calendário que você quer editar",
-    "freeTextPlaceholder": "Digite um comentário de agenda"
+    "selectDay": "Clique na data do calendário que deseja editar",
+    "freeTextPlaceholder": "Digite uma nota sobre o compromisso"
   },
   "countries": {
     "JP": "Japão",
@@ -192,12 +192,12 @@
     "BR": "Brasil",
     "MX": "México",
     "IN": "Índia",
-    "SG": "Singapura",
+    "SG": "Cingapura",
     "HK": "Hong Kong",
     "NZ": "Nova Zelândia"
   },
   "onboarding": {
-    "qrTip": "Você também pode criar QR codes",
+    "qrTip": "Você também pode criar códigos QR",
     "calendarTip": "Você também pode criar calendários"
   },
   "emoji": {
@@ -217,7 +217,7 @@
     "previousMonth": "Mês anterior",
     "nextMonth": "Próximo mês",
     "calendarGrid": "Grade do calendário de {{month}}/{{year}}. Use as setas para mover entre datas e Enter para selecionar.",
-    "focusedDate": "Em foco: {{date}}",
+    "focusedDate": "Data em foco: {{date}}",
     "openMonthPicker": "{{title}} (escolher mês e ano)",
     "monthPicker": "Escolher mês e ano",
     "previousYear": "Ano anterior",

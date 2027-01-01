@@ -2,7 +2,7 @@
   "app": {
     "title": "3 min. Calendar",
     "titleQR": "3 min. QR",
-    "tagline": "바쁜 자영업자를 위한 시간 절약"
+    "tagline": "바쁜 자영업자의 시간을 아껴 드려요"
   },
   "nav": {
     "calendar": "캘린더",
@@ -35,7 +35,7 @@
     "removeLogo": "로고 삭제",
     "safety": "입력한 URL은 서버로 전송되지 않습니다. 브라우저에서 생성되며 리디렉션 URL이 추가되지 않습니다.",
     "madeInJapan": "Made in Japan",
-    "openSource": "소스 코드는 GitHub에서 공개 중",
+    "openSource": "소스 코드는 GitHub에 공개되어 있습니다",
     "trademark": "QR 코드는 주식회사 덴소웨이브의 등록상표입니다",
     "description": "영업 달력과 함께 매장에 게시하면 편리합니다"
   },
@@ -72,8 +72,8 @@
     "selectImage": "이미지 선택",
     "removeImage": "삭제",
     "backgroundOpacity": "배경 투명도",
-    "qrCodeDescription": "모바일로 사용하려면 스캔",
-    "aboutApp": "이 앱에 대해"
+    "qrCodeDescription": "모바일에서 사용하려면 스캔하세요",
+    "aboutApp": "앱 정보"
   },
   "about": {
     "author": "제작자",
@@ -86,7 +86,7 @@
     "copy": "복사",
     "paste": "붙여넣기",
     "clear": "지우기",
-    "clearDay": "이 날 전체 지우기",
+    "clearDay": "이날 전체 지우기",
     "settings": "설정",
     "copyFromPrev": "지난달에서 복사",
     "copyFromPrevShort": "지난달에서"
@@ -106,7 +106,7 @@
   "messages": {
     "copied": "클립보드에 복사되었습니다",
     "pasted": "붙여넣었습니다",
-    "downloaded": "다운로드 완료",
+    "downloaded": "다운로드되었습니다",
     "shareFailed": "공유 실패",
     "downloadFailed": "다운로드 실패"
   },
@@ -116,7 +116,7 @@
     "import": "가져오기",
     "exportSuccess": "데이터를 내보냈습니다",
     "importSuccess": "데이터를 가져왔습니다. 페이지를 새로고침합니다.",
-    "importConfirm": "가져오기를 하면 현재 데이터가 덮어쓰기됩니다. 계속하시겠습니까?",
+    "importConfirm": "가져오면 현재 데이터가 덮어씌워집니다. 계속하시겠습니까?",
     "invalidFile": "잘못된 파일입니다"
   },
   "appThemes": {
@@ -183,8 +183,8 @@
     "NZ": "뉴질랜드"
   },
   "onboarding": {
-    "qrTip": "QR코드도 만들 수 있어요",
-    "calendarTip": "캘린더도 만들 수 있어요"
+    "qrTip": "QR코드도 만들 수 있습니다",
+    "calendarTip": "캘린더도 만들 수 있습니다"
   },
   "emoji": {
     "title": "이모지 추가",
@@ -203,17 +203,17 @@
     "previousMonth": "이전 달",
     "nextMonth": "다음 달",
     "calendarGrid": "{{year}}년 {{month}}월 달력 그리드. 화살표 키로 날짜를 이동하고 Enter 키로 선택합니다",
-    "focusedDate": "포커스: {{date}}",
+    "focusedDate": "포커스된 날짜: {{date}}",
     "openMonthPicker": "{{title}} (연월 선택)",
     "monthPicker": "연월 선택",
-    "previousYear": "이전 해",
-    "nextYear": "다음 해"
+    "previousYear": "이전 연도",
+    "nextYear": "다음 연도"
   },
   "pwa": {
     "updateRestarting": "새 버전이 있습니다. 재시작합니다..."
   },
   "pwaInstall": {
-    "message": "홈 화면에 추가하면 더 편리하게 사용할 수 있어요",
+    "message": "홈 화면에 추가하면 더 편리하게 사용할 수 있습니다",
     "install": "설치",
     "later": "나중에"
   }

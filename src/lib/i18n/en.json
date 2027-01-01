@@ -2,7 +2,7 @@
   "app": {
     "title": "3 min. Calendar",
     "titleQR": "3 min. QR",
-    "tagline": "Save time for hardworking solo owners"
+    "tagline": "Helping hardworking solo business owners save time"
   },
   "nav": {
     "calendar": "Calendar",
@@ -27,7 +27,7 @@
     "eyeStyle": "Eye Shape",
     "eyeStyles": {
       "square": "Square",
-      "rounded": "Round",
+      "rounded": "Rounded",
       "circle": "Circle"
     },
     "logo": "Center Logo",
@@ -73,7 +73,7 @@
     "weekStart": "Week starts",
     "sunday": "Sunday",
     "monday": "Monday",
-    "country": "Country",
+    "country": "Country / Region",
     "language": "Language",
     "appTheme": "Appearance",
     "calendarTheme": "Calendar theme",
@@ -81,7 +81,7 @@
     "shopLogo": "Shop logo",
     "showHolidays": "Show holidays",
     "showRokuyo": "Show Rokuyo",
-    "useWareki": "Use Japanese era",
+    "useWareki": "Use Japanese era names",
     "backgroundImage": "Background image",
     "selectImage": "Select image",
     "removeImage": "Remove",
@@ -91,8 +91,8 @@
   },
   "about": {
     "author": "Author",
-    "amazonSupport": "Support on Amazon",
-    "amazonHint": "Even for other items,\njust shopping through here helps us out"
+    "amazonSupport": "Support us on Amazon",
+    "amazonHint": "You don't need to buy that item —\nshopping via this link still helps"
   },
   "actions": {
     "share": "Share",
@@ -103,7 +103,7 @@
     "clearDay": "Clear this day",
     "settings": "Settings",
     "copyFromPrev": "Copy from last month",
-    "copyFromPrevShort": "Last month"
+    "copyFromPrevShort": "From last month"
   },
   "time": {
     "from": "From",
@@ -111,7 +111,7 @@
     "none": "-"
   },
   "quickInput": {
-    "closed": "Off",
+    "closed": "Closed",
     "available": "◯",
     "few": "△",
     "full": "Full",
@@ -171,8 +171,8 @@
     "fr": "Français"
   },
   "editor": {
-    "selectDay": "Click a date on the calendar you want to edit",
-    "freeTextPlaceholder": "Enter schedule comment"
+    "selectDay": "Click a date on the calendar to edit it",
+    "freeTextPlaceholder": "Enter a schedule comment"
   },
   "countries": {
     "JP": "Japan",

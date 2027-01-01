@@ -33,7 +33,7 @@ Compartilhe instantaneamente com seus clientes no Instagram ou LINE.
 
 "Quero postar o calendário da minha loja no Instagram."
 
-Quando pesquisei, só encontrei **editar templates do Canva todo mês**.
+Quando pesquisei, só encontrei **editar modelos do Canva todo mês**.
 
 - As linhas da tabela não se alinham, precisa ajustar posições manualmente
 - Os feriados também precisam ser coloridos de vermelho manualmente todo mês
@@ -45,7 +45,7 @@ Mas não havia nenhum app dedicado.
 
 Então eu criei.
 
-Só apertar botões. Feriados são automáticos. Pronto em 3 minutos.
+Basta tocar nos botões. Feriados são automáticos. Pronto em 3 minutos.
 
 Espero poder devolver um pouco de tempo para os proprietários ocupados todos os dias.
 
@@ -105,13 +105,13 @@ Toque no botão **⚙️Configurações** no canto superior direito:
 | Idioma            | 日本語 / English / 中文 / 한국어 / नेपाली / ไทย / Tiếng Việt / Filipino / Español / Português / Français |
 | Início da semana  | Começa domingo / Começa segunda                                                                          |
 | Mostrar feriados  | Ligar/Desligar                                                                                           |
-| País/Região       | Escolha seu país, feriados colorem automaticamente                                                       |
+| País/Região       | Escolha seu país, os feriados são coloridos automaticamente                                                       |
 | Mostrar Rokuyo    | Mostrar dias de sorte japoneses                                                                          |
 | Usar era japonesa | Mostrar "Reiwa 7" em vez de "2025"                                                                       |
 | Nome da loja      | Nome que aparece no canto superior esquerdo                                                              |
 | Logo da loja      | Pequeno logo ao lado do nome                                                                             |
 | Imagem de fundo   | Coloque sua imagem favorita como fundo                                                                   |
-| Gestão de dados   | Backup e restauração de dados                                                                            |
+| Gerenciamento de dados   | Backup e restauração de dados                                                                            |
 
 ---
 
@@ -204,7 +204,7 @@ Não são enviados para a internet.
 **Sim, serão perdidos.**
 Não são transferidos automaticamente para o novo celular.
 
-Para transferir dados, vá em "Gestão de dados" na tela de configurações → "Exportar" para salvar um arquivo de backup, depois "Importar" no novo celular.
+Para transferir dados, vá em "Gerenciamento de dados" na tela de configurações → "Exportar" para salvar um arquivo de backup, depois "Importar" no novo celular.
 
 ### P. Não sei como postar no Instagram ou LINE
 
@@ -233,7 +233,7 @@ Selecionados dos idiomas usados por proprietários de lojas que o autor viu no J
 
 Se um proprietário de loja que você conhece quiser usar este app mas seu idioma nativo não for suportado, por favor solicite.
 
-Quem começa um negócio merece respeito. Esperamos que seu negócio prospere.
+Quem abre um negócio merece respeito. Desejamos sucesso ao seu negócio.
 
 ---
 

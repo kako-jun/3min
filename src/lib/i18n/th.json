@@ -22,7 +22,7 @@
     "styles": {
       "squares": "สี่เหลี่ยม",
       "dots": "จุด",
-      "fluid": "ไหล"
+      "fluid": "แบบไหล"
     },
     "eyeStyle": "รูปทรงตา",
     "eyeStyles": {
@@ -92,7 +92,7 @@
   "about": {
     "author": "ผู้สร้าง",
     "amazonSupport": "สนับสนุนผ่าน Amazon",
-    "amazonHint": "แม้ไม่ใช่สินค้าเหล่านี้\nเพียงช้อปผ่านลิงก์นี้ก็ช่วยได้"
+    "amazonHint": "แม้ไม่ใช่สินค้านี้\nเพียงช้อปผ่านลิงก์นี้ก็ช่วยได้"
   },
   "actions": {
     "share": "แชร์",
@@ -100,7 +100,7 @@
     "copy": "คัดลอก",
     "paste": "วาง",
     "clear": "ล้าง",
-    "clearDay": "ล้างข้อมูลทั้งหมดของวันนี้",
+    "clearDay": "ล้างข้อมูลทั้งหมดของวันที่เลือก",
     "settings": "ตั้งค่า",
     "copyFromPrev": "คัดลอกจากเดือนที่แล้ว",
     "copyFromPrevShort": "เดือนที่แล้ว"
@@ -121,8 +121,8 @@
     "copied": "คัดลอกไปยังคลิปบอร์ดแล้ว",
     "pasted": "วางแล้ว",
     "downloaded": "ดาวน์โหลดแล้ว",
-    "shareFailed": "แชร์ล้มเหลว",
-    "downloadFailed": "ดาวน์โหลดล้มเหลว"
+    "shareFailed": "แชร์ไม่สำเร็จ",
+    "downloadFailed": "ดาวน์โหลดไม่สำเร็จ"
   },
   "dataManagement": {
     "title": "จัดการข้อมูล",
@@ -143,7 +143,7 @@
     "light-orange": "สว่างส้ม",
     "light-yellow": "สว่างเหลือง",
     "light-green": "สว่างเขียว",
-    "light-blue": "สว่างน้ำเงิน",
+    "light-blue": "สว่างฟ้า",
     "light-purple": "สว่างม่วง",
     "dark": "มืด",
     "dark-red": "มืดแดง",
@@ -172,7 +172,7 @@
   },
   "editor": {
     "selectDay": "คลิกวันที่ในปฏิทินที่ต้องการแก้ไข",
-    "freeTextPlaceholder": "ใส่ความคิดเห็นตารางเวลา"
+    "freeTextPlaceholder": "ใส่หมายเหตุกำหนดการ"
   },
   "countries": {
     "JP": "ญี่ปุ่น",
@@ -217,7 +217,7 @@
     "previousMonth": "เดือนก่อนหน้า",
     "nextMonth": "เดือนถัดไป",
     "calendarGrid": "ตารางปฏิทิน {{month}}/{{year}} ใช้ปุ่มลูกศรเพื่อเลื่อนวันที่ และ Enter เพื่อเลือก",
-    "focusedDate": "วันที่โฟกัส: {{date}}",
+    "focusedDate": "วันที่เลือกอยู่: {{date}}",
     "openMonthPicker": "{{title}} (เลือกเดือนและปี)",
     "monthPicker": "เลือกเดือนและปี",
     "previousYear": "ปีก่อนหน้า",
