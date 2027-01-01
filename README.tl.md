@@ -99,9 +99,9 @@ Lalabas ito sa kaliwang itaas ng calendar image.
 
 I-tap ang **⚙️Mga Setting** na button sa kanang itaas para sa mga sumusunod na setting:
 
-| Setting Item             | Paglalarawan                                                                                             |
+| Item ng setting          | Paglalarawan                                                                                             |
 | ------------------------ | -------------------------------------------------------------------------------------------------------- |
-| App Theme                | Maliwanag / Madilim                                                                                      |
+| Tema ng app              | Maliwanag / Madilim                                                                                      |
 | Wika                     | 日本語 / English / 中文 / 한국어 / नेपाली / ไทย / Tiếng Việt / Filipino / Español / Português / Français |
 | Simula ng Linggo         | Simula sa Linggo / Simula sa Lunes                                                                       |
 | Ipakita ang Holiday      | On/Off                                                                                                   |

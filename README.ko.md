@@ -27,8 +27,6 @@ Instagram이나 LINE으로 고객에게 바로 공유할 수 있습니다.
 
 **https://3min.llll-ll.com**
 
-**https://3min.llll-ll.com**
-
 ---
 
 ## 이 앱을 만든 이유

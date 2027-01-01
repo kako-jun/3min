@@ -27,8 +27,6 @@ Compártelo al instante con tus clientes en Instagram o LINE.
 
 **https://3min.llll-ll.com**
 
-**https://3min.llll-ll.com**
-
 ---
 
 ## Por qué creé esta app

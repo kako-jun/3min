@@ -27,8 +27,6 @@ Partagez-le instantanément avec vos clients sur Instagram ou LINE.
 
 **https://3min.llll-ll.com**
 
-**https://3min.llll-ll.com**
-
 ---
 
 ## Pourquoi j'ai créé cette app
@@ -264,7 +262,7 @@ Si ça ne fonctionne pas bien, essayez ce qui suit :
 
 ---
 
-## Une Demande
+## Une demande
 
 Si vous trouvez cette app utile, veuillez la recommander aux autres propriétaires d'entreprise que vous connaissez.
 
