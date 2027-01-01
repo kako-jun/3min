@@ -2,7 +2,7 @@
   "app": {
     "title": "3 min. Calendar",
     "titleQR": "3 min. QR",
-    "tagline": "Ahorra tiempo para propietarios ocupados"
+    "tagline": "Ahorra tiempo en tu pequeño negocio"
   },
   "nav": {
     "calendar": "Calendario",
@@ -20,7 +20,7 @@
     "transparent": "Fondo transparente",
     "style": "Estilo",
     "styles": {
-      "squares": "Cuadros",
+      "squares": "Cuadrados",
       "dots": "Puntos",
       "fluid": "Fluido"
     },
@@ -70,7 +70,7 @@
     "sat": "Sáb"
   },
   "settings": {
-    "weekStart": "La semana comienza",
+    "weekStart": "Inicio de la semana",
     "sunday": "Domingo",
     "monday": "Lunes",
     "country": "País/Región",
@@ -86,7 +86,7 @@
     "selectImage": "Seleccionar imagen",
     "removeImage": "Eliminar",
     "backgroundOpacity": "Opacidad del fondo",
-    "qrCodeDescription": "Escanea para usar en móvil",
+    "qrCodeDescription": "Escanea para usarlo en el móvil",
     "aboutApp": "Acerca de esta app"
   },
   "about": {
@@ -100,7 +100,7 @@
     "copy": "Copiar",
     "paste": "Pegar",
     "clear": "Borrar",
-    "clearDay": "Borrar todo el día",
+    "clearDay": "Borrar todo lo de este día",
     "settings": "Configuración",
     "copyFromPrev": "Copiar del mes anterior",
     "copyFromPrevShort": "Mes anterior"
@@ -114,7 +114,7 @@
     "closed": "Cerr.",
     "available": "◯",
     "few": "△",
-    "full": "Lleno",
+    "full": "Completo",
     "reserved": "✕"
   },
   "messages": {
@@ -139,19 +139,19 @@
   },
   "calendarThemes": {
     "light": "Claro",
-    "light-red": "Claro Rojo",
-    "light-orange": "Claro Naranja",
-    "light-yellow": "Claro Amarillo",
-    "light-green": "Claro Verde",
-    "light-blue": "Claro Azul",
-    "light-purple": "Claro Morado",
+    "light-red": "Rojo claro",
+    "light-orange": "Naranja claro",
+    "light-yellow": "Amarillo claro",
+    "light-green": "Verde claro",
+    "light-blue": "Azul claro",
+    "light-purple": "Morado claro",
     "dark": "Oscuro",
-    "dark-red": "Oscuro Rojo",
-    "dark-orange": "Oscuro Naranja",
-    "dark-yellow": "Oscuro Amarillo",
-    "dark-green": "Oscuro Verde",
-    "dark-blue": "Oscuro Azul",
-    "dark-purple": "Oscuro Morado"
+    "dark-red": "Rojo oscuro",
+    "dark-orange": "Naranja oscuro",
+    "dark-yellow": "Amarillo oscuro",
+    "dark-green": "Verde oscuro",
+    "dark-blue": "Azul oscuro",
+    "dark-purple": "Morado oscuro"
   },
   "gridStyles": {
     "rounded": "Redondeado",
@@ -172,7 +172,7 @@
   },
   "editor": {
     "selectDay": "Haz clic en una fecha del calendario que quieras editar",
-    "freeTextPlaceholder": "Ingresa un comentario de horario"
+    "freeTextPlaceholder": "Escribe un comentario"
   },
   "countries": {
     "JP": "Japón",
@@ -216,8 +216,8 @@
   "aria": {
     "previousMonth": "Mes anterior",
     "nextMonth": "Mes siguiente",
-    "calendarGrid": "Calendario de {{month}}/{{year}}. Use las flechas para moverse entre fechas y Enter para seleccionar.",
-    "focusedDate": "Enfocado: {{date}}",
+    "calendarGrid": "Calendario de {{month}}/{{year}}. Usa las flechas para moverte entre fechas y Enter para seleccionar.",
+    "focusedDate": "Fecha enfocada: {{date}}",
     "openMonthPicker": "{{title}} (elegir mes y año)",
     "monthPicker": "Elegir mes y año",
     "previousYear": "Año anterior",

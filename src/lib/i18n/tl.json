@@ -14,30 +14,30 @@
     "enterUrl": "Maglagay ng URL",
     "generate": "Gumawa",
     "sizeLabel": "Laki",
-    "fgColor": "Kulay ng Code",
-    "bgColor": "Background",
+    "fgColor": "Kulay ng code",
+    "bgColor": "Kulay ng background",
     "invert": "Baligtarin ang kulay",
     "transparent": "Transparent na background",
     "style": "Istilo",
     "styles": {
       "squares": "Parisukat",
       "dots": "Tuldok",
-      "fluid": "Likido"
+      "fluid": "Parang likido"
     },
-    "eyeStyle": "Hugis ng Mata",
+    "eyeStyle": "Hugis ng mata",
     "eyeStyles": {
       "square": "Parisukat",
-      "rounded": "Bilog",
+      "rounded": "Bilog ang sulok",
       "circle": "Bilog"
     },
-    "logo": "Gitnang Logo",
+    "logo": "Gitnang logo",
     "selectLogo": "Pumili ng larawan",
     "removeLogo": "Alisin ang logo",
-    "safety": "Ang iyong URL ay hindi ipinapadala sa anumang server. Nalikha nang lokal sa iyong browser nang walang pagsubaybay o mga redirect URL.",
+    "safety": "Hindi ipinapadala ang URL mo sa anumang server. Ginagawa ito mismo sa browser mo, walang tracking at walang redirect URL.",
     "madeInJapan": "Made in Japan",
     "openSource": "Available ang source code sa GitHub",
     "trademark": "Ang QR Code ay registered trademark ng DENSO WAVE INCORPORATED",
-    "description": "Maginhawang ipaskil kasama ng business calendar"
+    "description": "Madaling ipakita kasama ng kalendaryo ng tindahan"
   },
   "calendar": {
     "today": "Ngayon",
@@ -81,11 +81,11 @@
     "shopLogo": "Logo ng tindahan",
     "showHolidays": "Ipakita ang mga piyesta opisyal",
     "showRokuyo": "Ipakita ang Rokuyo",
-    "useWareki": "Gamitin ang Japanese era",
-    "backgroundImage": "Larawan sa likod",
+    "useWareki": "Gamitin ang era ng Hapon",
+    "backgroundImage": "Larawang background",
     "selectImage": "Pumili ng larawan",
     "removeImage": "Alisin",
-    "backgroundOpacity": "Opacity ng background",
+    "backgroundOpacity": "Lino ng background",
     "qrCodeDescription": "I-scan para gamitin sa mobile",
     "aboutApp": "Tungkol sa app na ito"
   },
@@ -101,7 +101,7 @@
     "paste": "I-paste",
     "clear": "Burahin",
     "clearDay": "Burahin lahat sa araw na ito",
-    "settings": "Mga Setting",
+    "settings": "Mga setting",
     "copyFromPrev": "Kopyahin mula sa nakaraang buwan",
     "copyFromPrevShort": "Nakaraang buwan"
   },
@@ -111,7 +111,7 @@
     "none": "-"
   },
   "quickInput": {
-    "closed": "Sara",
+    "closed": "Sarado",
     "available": "◯",
     "few": "△",
     "full": "Puno",
@@ -125,12 +125,12 @@
     "downloadFailed": "Nabigo ang pag-download"
   },
   "dataManagement": {
-    "title": "Pamamahala ng Data",
+    "title": "Pamamahala ng data",
     "export": "I-export",
     "import": "I-import",
     "exportSuccess": "Na-export ang data",
     "importSuccess": "Na-import ang data. Nire-reload ang pahina.",
-    "importConfirm": "Ang pag-import ay mapapalitan ang kasalukuyang data. Magpatuloy?",
+    "importConfirm": "Papaltan ng pag-import ang kasalukuyang data. Magpatuloy?",
     "invalidFile": "Hindi wastong file"
   },
   "appThemes": {
@@ -139,22 +139,22 @@
   },
   "calendarThemes": {
     "light": "Maliwanag",
-    "light-red": "Maliwanag na Pula",
-    "light-orange": "Maliwanag na Kahel",
-    "light-yellow": "Maliwanag na Dilaw",
-    "light-green": "Maliwanag na Berde",
-    "light-blue": "Maliwanag na Asul",
-    "light-purple": "Maliwanag na Lila",
+    "light-red": "Maliwanag na pula",
+    "light-orange": "Maliwanag na kahel",
+    "light-yellow": "Maliwanag na dilaw",
+    "light-green": "Maliwanag na berde",
+    "light-blue": "Maliwanag na asul",
+    "light-purple": "Maliwanag na lila",
     "dark": "Madilim",
-    "dark-red": "Madilim na Pula",
-    "dark-orange": "Madilim na Kahel",
-    "dark-yellow": "Madilim na Dilaw",
-    "dark-green": "Madilim na Berde",
-    "dark-blue": "Madilim na Asul",
-    "dark-purple": "Madilim na Lila"
+    "dark-red": "Madilim na pula",
+    "dark-orange": "Madilim na kahel",
+    "dark-yellow": "Madilim na dilaw",
+    "dark-green": "Madilim na berde",
+    "dark-blue": "Madilim na asul",
+    "dark-purple": "Madilim na lila"
   },
   "gridStyles": {
-    "rounded": "Bilugan",
+    "rounded": "Pabilog",
     "lined": "Grid"
   },
   "languages": {
@@ -177,7 +177,7 @@
   "countries": {
     "JP": "Hapon",
     "US": "Estados Unidos",
-    "GB": "United Kingdom",
+    "GB": "Reyno Unido",
     "DE": "Alemanya",
     "FR": "Pransya",
     "IT": "Italya",
@@ -197,27 +197,27 @@
     "NZ": "New Zealand"
   },
   "onboarding": {
-    "qrTip": "Makakalikha rin ng QR code",
-    "calendarTip": "Makakalikha rin ng kalendaryo"
+    "qrTip": "Maaari ka ring gumawa ng QR code",
+    "calendarTip": "Maaari ka ring gumawa ng kalendaryo"
   },
   "emoji": {
     "title": "Magdagdag ng emoji",
     "categories": {
-      "events": "Mga Kaganapan",
+      "events": "Mga kaganapan",
       "food": "Pagkain",
       "beauty": "Kagandahan",
       "nature": "Kalikasan",
-      "symbols": "Mga Simbolo",
+      "symbols": "Mga simbolo",
       "status": "Katayuan",
-      "faces": "Mga Mukha",
-      "hands": "Mga Kamay"
+      "faces": "Mga mukha",
+      "hands": "Mga kamay"
     }
   },
   "aria": {
     "previousMonth": "Nakaraang buwan",
     "nextMonth": "Susunod na buwan",
-    "calendarGrid": "Calendar grid para sa {{month}}/{{year}}. Gamitin ang arrow keys para lumipat ng petsa at Enter para pumili.",
-    "focusedDate": "Naka-focus: {{date}}",
+    "calendarGrid": "Grid ng kalendaryo para sa {{month}}/{{year}}. Gamitin ang mga arrow key para lumipat ng petsa at Enter para pumili.",
+    "focusedDate": "Napili: {{date}}",
     "openMonthPicker": "{{title}} (pumili ng buwan at taon)",
     "monthPicker": "Pumili ng buwan at taon",
     "previousYear": "Nakaraang taon",

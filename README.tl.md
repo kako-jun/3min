@@ -85,7 +85,7 @@ Maaari ring maglagay ng oras at libreng komento.
 
 ### Hakbang 2: I-set ang pangalan ng tindahan (opsyonal)
 
-I-tap ang **⚙️Settings** button sa kanang itaas para i-set ang pangalan at logo ng tindahan.
+I-tap ang **⚙️Mga Setting** na button sa kanang itaas para i-set ang pangalan at logo ng tindahan.
 Lalabas ito sa kaliwang itaas ng calendar image.
 
 ### Hakbang 3: Ibahagi o I-save
@@ -97,11 +97,11 @@ Lalabas ito sa kaliwang itaas ng calendar image.
 
 ## Ano ang Maaaring I-set
 
-I-tap ang **⚙️Settings** button sa kanang itaas para sa mga sumusunod na setting:
+I-tap ang **⚙️Mga Setting** na button sa kanang itaas para sa mga sumusunod na setting:
 
-| Setting Item             | Paglalarawan                                                                                             |
+| Item ng setting          | Paglalarawan                                                                                             |
 | ------------------------ | -------------------------------------------------------------------------------------------------------- |
-| App Theme                | Maliwanag / Madilim                                                                                      |
+| Tema ng app              | Maliwanag / Madilim                                                                                      |
 | Wika                     | 日本語 / English / 中文 / 한국어 / नेपाली / ไทย / Tiếng Việt / Filipino / Español / Português / Français |
 | Simula ng Linggo         | Simula sa Linggo / Simula sa Lunes                                                                       |
 | Ipakita ang Holiday      | On/Off                                                                                                   |
@@ -110,8 +110,8 @@ I-tap ang **⚙️Settings** button sa kanang itaas para sa mga sumusunod na set
 | Gamitin ang Japanese Era | Ipakita ang "Reiwa 7" sa halip na "2025"                                                                 |
 | Pangalan ng Tindahan     | Pangalan na lalabas sa kaliwang itaas ng calendar                                                        |
 | Logo ng Tindahan         | Maliit na logo sa tabi ng pangalan                                                                       |
-| Background Image         | I-set ang gusto mong image bilang background                                                             |
-| Data Management          | Backup at restore ng na-input na data                                                                    |
+| Larawan sa Background    | I-set ang gusto mong image bilang background                                                             |
+| Pamamahala ng Data       | Backup at restore ng na-input na data                                                                    |
 
 ---
 
@@ -129,7 +129,7 @@ Subukang palitan ang kulay ayon sa season.
 
 ---
 
-## QR Code Creation Feature
+## Feature sa Paggawa ng QR Code
 
 I-tap ang "QR" tab sa itaas ng screen para buksan ang QR code creation page.
 
@@ -152,7 +152,7 @@ Inirerekomenda kong gumawa muli gamit ang app na ito.
 Ang QR code feature ng app na ito ay gumagana **nang fully offline**.
 Katulad ng DENSO WAVE official, ang na-input na URL ay direktang ginagawang QR code nang walang anumang pagbabago.
 
-Gamitin nang may katiwasayan.
+Gamitin ito nang walang pag-aalala.
 
 ---
 
@@ -204,7 +204,7 @@ Hindi ito ina-upload sa internet.
 **Oo, mawawala.**
 Hindi automatic na naililipat sa bagong phone.
 
-Para ilipat ang data, pumunta sa "Data Management" sa settings screen → "Export" para i-save ang backup file, pagkatapos "Import" sa bagong phone.
+Para ilipat ang data, pumunta sa "Pamamahala ng data" sa settings screen → "Export" para i-save ang backup file, pagkatapos "Import" sa bagong phone.
 
 ### Q. Hindi ko alam paano mag-post sa Instagram o LINE
 
@@ -231,9 +231,9 @@ Kung hindi kailangan, i-off na lang.
 
 Pinili mula sa mga wika na ginagamit ng mga may-ari ng tindahan na nakita ng may-akda sa Japan.
 
-Kung ang may-ari ng tindahan na kakilala mo ay gustong gamitin ang app na ito pero hindi suportado ang kanyang mother tongue, mangyaring mag-request.
+Kung ang may-ari ng tindahan na kakilala mo ay gustong gamitin ang app na ito pero hindi sinusuportahan ang kanyang sariling wika, mag-request lang.
 
-Ang nagsisimula ng negosyo ay kagalang-galang. Sana maging matagumpay ang negosyo mo.
+Kapuri-puri ang sinumang nagsisimula ng negosyo. Sana maging matagumpay ang negosyo mo.
 
 ---
 

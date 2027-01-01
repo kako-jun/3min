@@ -27,11 +27,9 @@ Partagez-le instantanément avec vos clients sur Instagram ou LINE.
 
 **https://3min.llll-ll.com**
 
-**https://3min.llll-ll.com**
-
 ---
 
-## Pourquoi J'ai Créé Cette App
+## Pourquoi j'ai créé cette app
 
 "Je veux publier le calendrier de ma boutique sur Instagram."
 
@@ -47,13 +45,13 @@ Mais il n'y avait pas d'app dédiée.
 
 Alors j'en ai créé une.
 
-Appuyez simplement sur les boutons. Les jours fériés sont automatiques. Fini en 3 minutes.
+Touchez simplement les boutons. Les jours fériés sont automatiques. Fini en 3 minutes.
 
 J'espère pouvoir rendre un peu de temps aux propriétaires occupés chaque jour.
 
 ---
 
-## Pour Qui Est-Ce ?
+## Pour qui est-ce ?
 
 - Propriétaires de restaurants, cafés, bars
 - Propriétaires d'hôtels, maisons d'hôtes, hébergements
@@ -63,7 +61,7 @@ J'espère pouvoir rendre un peu de temps aux propriétaires occupés chaque jour
 
 ---
 
-## Comment Utiliser (3 Étapes Faciles)
+## Comment utiliser (3 étapes faciles)
 
 ### Étape 1 : Touchez une date pour saisir
 
@@ -90,16 +88,16 @@ Vous pouvez aussi saisir des horaires et des commentaires libres.
 Touchez le bouton **⚙️Paramètres** en haut à droite pour configurer le nom et le logo du commerce.
 Il apparaîtra en haut à gauche de l'image du calendrier.
 
-### Étape 3 : Partager ou Enregistrer
+### Étape 3 : Partager ou enregistrer
 
 - **📤 Partager** → Publier directement sur Instagram, LINE, X
 - **💾 Enregistrer** → Enregistrer l'image sur le téléphone ou l'ordinateur
 
 ---
 
-## Ce Qui Peut Être Configuré
+## Ce qui peut être configuré
 
-Appuyez sur le bouton **⚙️Paramètres** en haut à droite :
+Touchez le bouton **⚙️Paramètres** en haut à droite :
 
 | Élément                  | Description                                                                                              |
 | ------------------------ | -------------------------------------------------------------------------------------------------------- |
@@ -107,7 +105,7 @@ Appuyez sur le bouton **⚙️Paramètres** en haut à droite :
 | Langue                   | 日本語 / English / 中文 / 한국어 / नेपाली / ไทย / Tiếng Việt / Filipino / Español / Português / Français |
 | Début de semaine         | Commence dimanche / Commence lundi                                                                       |
 | Afficher les fériés      | Activer/Désactiver                                                                                       |
-| Pays/Région              | Choisissez votre pays, les fériés se colorent auto.                                                      |
+| Pays/Région              | Choisissez votre pays, les jours fériés sont colorés automatiquement.                                    |
 | Afficher Rokuyo          | Afficher les jours de chance japonais                                                                    |
 | Utiliser l'ère japonaise | Afficher "Reiwa 7" au lieu de "2025"                                                                     |
 | Nom du commerce          | Nom affiché en haut à gauche du calendrier                                                               |
@@ -117,7 +115,7 @@ Appuyez sur le bouton **⚙️Paramètres** en haut à droite :
 
 ---
 
-## Thèmes (Motifs de Couleur)
+## Thèmes (motifs de couleur)
 
 Choisissez le design avec les boutons de couleur sous le calendrier.
 
@@ -131,7 +129,7 @@ Essayez de changer les couleurs selon la saison !
 
 ---
 
-## Fonction de Création de Code QR
+## Fonction de création de code QR
 
 Touchez l'onglet "QR" en haut de l'écran pour ouvrir la page de création de QR.
 
@@ -139,7 +137,7 @@ Touchez l'onglet "QR" en haut de l'écran pour ouvrir la page de création de QR
 - Personnalisez le design du code QR (couleur, forme, logo)
 - Téléchargez le code QR créé
 
-### Pourquoi Nous Avons Ajouté la Fonction QR
+### Pourquoi nous avons ajouté la fonction QR
 
 Certains sites gratuits de création de codes QR passent par des sites publicitaires suspects ou des services de redirection.
 
@@ -152,13 +150,13 @@ S'il affiche une URL courte inconnue au lieu de l'URL de votre boutique... ce co
 Nous recommandons de le recréer avec cette app.
 
 La fonction de code QR de cette app fonctionne **entièrement hors ligne**.
-Comme DENSO WAVE officiel, l'URL saisie est convertie directement en code QR sans aucune modification.
+Comme DENSO WAVE elle-même, nous convertissons l'URL saisie directement en code QR sans aucune modification.
 
 Utilisez-la en toute tranquillité.
 
 ---
 
-## Installer sur le Téléphone
+## Installer sur le téléphone
 
 Cette app prend en charge PWA (Progressive Web App).
 
@@ -182,7 +180,7 @@ Après l'installation, elle fonctionne aussi hors ligne.
 
 ---
 
-## Questions Fréquentes
+## Questions fréquentes
 
 ### Q. Puis-je l'utiliser sans internet ?
 
@@ -210,7 +208,7 @@ Pour transférer les données, allez dans "Gestion des données" dans l'écran d
 
 ### Q. Je ne sais pas comment publier sur Instagram ou LINE
 
-1. Appuyez sur le bouton **📤Partager**
+1. Touchez le bouton **📤Partager**
 2. Choisissez "Instagram" ou "LINE"
 3. Publiez comme d'habitude
 
@@ -227,7 +225,7 @@ Si vous n'en avez pas besoin, désactivez-le.
 
 ---
 
-## Langues Prises en Charge
+## Langues prises en charge
 
 日本語, English, 中文, 한국어, नेपाली, ไทย, Tiếng Việt, Filipino, Español, Português, Français
 
@@ -239,7 +237,7 @@ Celui qui commence un commerce mérite le respect. Nous espérons que votre comm
 
 ---
 
-## Pays Pris en Charge (Jours Fériés)
+## Pays pris en charge (jours fériés)
 
 Japon, États-Unis, Royaume-Uni, Allemagne, France, Italie, Espagne,
 Chine, Corée du Sud, Taïwan, Thaïlande, Vietnam, Australie, Canada, Brésil,
@@ -247,7 +245,7 @@ Mexique, Inde, Singapour, Hong Kong, Nouvelle-Zélande
 
 ---
 
-## En Cas de Problème
+## En cas de problème
 
 Si ça ne fonctionne pas bien, essayez ce qui suit :
 
@@ -264,7 +262,7 @@ Si ça ne fonctionne pas bien, essayez ce qui suit :
 
 ---
 
-## Une Demande
+## Une demande
 
 Si vous trouvez cette app utile, veuillez la recommander aux autres propriétaires d'entreprise que vous connaissez.
 
@@ -277,23 +275,6 @@ Tant que cela peut être fait en 3 minutes, nous ferons de notre mieux pour y r�
 **3 min. Calendar** - Complétez le calendrier de ce mois pendant que vos nouilles instantanées cuisent !
 
 _Soutenir les propriétaires d'entreprise travailleurs_ 🍜
-
-## Contribuer
-
-Les rapports de bogues et les pull requests corrigeant des bogues sont les bienvenus. En en envoyant une, vous acceptez que kako-jun puisse l’utiliser, la modifier et la redistribuer.
-
-## Auteur
-
-kako-jun
-
-- https://llll-ll.com
-- https://github.com/kako-jun
-
-## Licence
-
-Copyright (c) 2025 kako-jun. Tous droits réservés. [LICENSE](LICENSE)
-
-Les éléments tiers (code, polices, images, données) restent soumis à leurs propres licences. Les versions publiées auparavant sous une autre licence restent disponibles sous cette licence.
 
 ## Documentation
 

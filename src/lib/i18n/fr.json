@@ -2,7 +2,7 @@
   "app": {
     "title": "3 min. Calendar",
     "titleQR": "3 min. QR",
-    "tagline": "Gagnez du temps pour les propriétaires occupés"
+    "tagline": "Un gain de temps pour les commerçants indépendants"
   },
   "nav": {
     "calendar": "Calendrier",
@@ -70,7 +70,7 @@
     "sat": "Sam"
   },
   "settings": {
-    "weekStart": "La semaine commence",
+    "weekStart": "Début de la semaine",
     "sunday": "Dimanche",
     "monday": "Lundi",
     "country": "Pays/Région",
@@ -86,12 +86,12 @@
     "selectImage": "Sélectionner une image",
     "removeImage": "Supprimer",
     "backgroundOpacity": "Opacité du fond",
-    "qrCodeDescription": "Scannez pour utiliser sur mobile",
+    "qrCodeDescription": "Scannez pour l'utiliser sur votre mobile",
     "aboutApp": "À propos de cette app"
   },
   "about": {
     "author": "Auteur",
-    "amazonSupport": "Soutenir sur Amazon",
+    "amazonSupport": "Nous soutenir sur Amazon",
     "amazonHint": "Même pour d’autres articles,\nacheter via ce lien nous aide"
   },
   "actions": {
@@ -114,7 +114,7 @@
     "closed": "Fermé",
     "available": "◯",
     "few": "△",
-    "full": "Plein",
+    "full": "Complet",
     "reserved": "✕"
   },
   "messages": {
@@ -139,19 +139,19 @@
   },
   "calendarThemes": {
     "light": "Clair",
-    "light-red": "Clair Rouge",
-    "light-orange": "Clair Orange",
-    "light-yellow": "Clair Jaune",
-    "light-green": "Clair Vert",
-    "light-blue": "Clair Bleu",
-    "light-purple": "Clair Violet",
+    "light-red": "Rouge clair",
+    "light-orange": "Orange clair",
+    "light-yellow": "Jaune clair",
+    "light-green": "Vert clair",
+    "light-blue": "Bleu clair",
+    "light-purple": "Violet clair",
     "dark": "Sombre",
-    "dark-red": "Sombre Rouge",
-    "dark-orange": "Sombre Orange",
-    "dark-yellow": "Sombre Jaune",
-    "dark-green": "Sombre Vert",
-    "dark-blue": "Sombre Bleu",
-    "dark-purple": "Sombre Violet"
+    "dark-red": "Rouge foncé",
+    "dark-orange": "Orange foncé",
+    "dark-yellow": "Jaune foncé",
+    "dark-green": "Vert foncé",
+    "dark-blue": "Bleu foncé",
+    "dark-purple": "Violet foncé"
   },
   "gridStyles": {
     "rounded": "Arrondi",
@@ -172,7 +172,7 @@
   },
   "editor": {
     "selectDay": "Cliquez sur une date du calendrier que vous souhaitez modifier",
-    "freeTextPlaceholder": "Entrez un commentaire d'horaire"
+    "freeTextPlaceholder": "Saisissez un commentaire"
   },
   "countries": {
     "JP": "Japon",
@@ -197,7 +197,7 @@
     "NZ": "Nouvelle-Zélande"
   },
   "onboarding": {
-    "qrTip": "Vous pouvez aussi créer des QR codes",
+    "qrTip": "Vous pouvez aussi créer des codes QR",
     "calendarTip": "Vous pouvez aussi créer des calendriers"
   },
   "emoji": {
@@ -217,7 +217,7 @@
     "previousMonth": "Mois précédent",
     "nextMonth": "Mois suivant",
     "calendarGrid": "Grille du calendrier pour {{month}}/{{year}}. Utilisez les flèches pour changer de date et Entrée pour sélectionner.",
-    "focusedDate": "Date ciblée : {{date}}",
+    "focusedDate": "Date sélectionnée : {{date}}",
     "openMonthPicker": "{{title}} (choisir le mois et l’année)",
     "monthPicker": "Choisir le mois et l’année",
     "previousYear": "Année précédente",
@@ -227,7 +227,7 @@
     "updateRestarting": "Nouvelle version disponible. Redémarrage..."
   },
   "pwaInstall": {
-    "message": "Ajoutez cette appli à votre écran d'accueil pour un accès plus rapide",
+    "message": "Ajoutez cette app à votre écran d'accueil pour un accès plus rapide",
     "install": "Installer",
     "later": "Plus tard"
   }

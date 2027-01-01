@@ -14,7 +14,7 @@
     "enterUrl": "请输入URL",
     "generate": "生成",
     "sizeLabel": "尺寸",
-    "fgColor": "码色",
+    "fgColor": "二维码颜色",
     "bgColor": "背景色",
     "invert": "反转颜色",
     "transparent": "透明背景",
@@ -35,8 +35,8 @@
     "removeLogo": "删除Logo",
     "safety": "输入的URL不会发送到服务器。在浏览器内生成，不添加任何跳转链接。",
     "madeInJapan": "日本制造",
-    "openSource": "源代码已在GitHub公开",
-    "trademark": "QR码是株式会社电装波动的注册商标",
+    "openSource": "源代码已在 GitHub 上公开",
+    "trademark": "QR码是DENSO WAVE INCORPORATED（株式会社电装波浪）的注册商标",
     "description": "与营业日历一起张贴在店内很方便"
   },
   "calendar": {
@@ -56,7 +56,7 @@
     "sat": "六"
   },
   "settings": {
-    "weekStart": "周起始日",
+    "weekStart": "一周起始日",
     "sunday": "周日",
     "monday": "周一",
     "country": "国家/地区",
@@ -71,13 +71,13 @@
     "backgroundImage": "背景图片",
     "selectImage": "选择图片",
     "removeImage": "删除",
-    "backgroundOpacity": "背景透明度",
-    "qrCodeDescription": "手机使用请扫码",
-    "aboutApp": "关于此应用"
+    "backgroundOpacity": "背景不透明度",
+    "qrCodeDescription": "扫码即可在手机上使用",
+    "aboutApp": "关于本应用"
   },
   "about": {
     "author": "作者",
-    "amazonSupport": "在 Amazon 上支持",
+    "amazonSupport": "通过 Amazon 支持作者",
     "amazonHint": "即使不是这些商品，\n只要通过这里购物就能支持我们"
   },
   "actions": {
@@ -141,7 +141,7 @@
   },
   "gridStyles": {
     "rounded": "圆角",
-    "lined": "线框"
+    "lined": "网格"
   },
   "languages": {
     "ja": "日本語",
@@ -203,7 +203,7 @@
     "previousMonth": "上个月",
     "nextMonth": "下个月",
     "calendarGrid": "{{year}}年{{month}}月日历网格。使用方向键移动日期，按 Enter 选择",
-    "focusedDate": "焦点日期：{{date}}",
+    "focusedDate": "当前焦点：{{date}}",
     "openMonthPicker": "{{title}}（选择年月）",
     "monthPicker": "选择年月",
     "previousYear": "上一年",

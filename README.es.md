@@ -27,18 +27,16 @@ Compártelo al instante con tus clientes en Instagram o LINE.
 
 **https://3min.llll-ll.com**
 
-**https://3min.llll-ll.com**
-
 ---
 
-## Por Qué Creé Esta App
+## Por qué creé esta app
 
 "Quiero publicar el calendario de mi tienda en Instagram."
 
 Cuando busqué, solo encontré **editar plantillas de Canva cada mes**.
 
 - Las líneas de la tabla no coinciden, hay que ajustar posiciones manualmente
-- Los festivos también hay que colorearlos de rojo manualmente cada mes
+- También hay que marcar los festivos en rojo a mano cada mes
 - Repetir el mismo trabajo cada mes...
 
 **"¿Por qué es tan complicado?"**
@@ -53,7 +51,7 @@ Espero poder devolver algo de tiempo a los propietarios ocupados cada día.
 
 ---
 
-## ¿Para Quién Es?
+## ¿Para quién es?
 
 - Propietarios de restaurantes, cafeterías, bares
 - Propietarios de hoteles, casas de huéspedes, alojamientos
@@ -63,7 +61,7 @@ Espero poder devolver algo de tiempo a los propietarios ocupados cada día.
 
 ---
 
-## Cómo Usar (3 Pasos Fáciles)
+## Cómo usar (3 pasos fáciles)
 
 ### Paso 1: Toca una fecha para introducir
 
@@ -90,14 +88,14 @@ También puedes introducir horario y comentarios libres.
 Toca el botón **⚙️Configuración** arriba a la derecha para configurar el nombre y logo de la tienda.
 Aparecerá arriba a la izquierda de la imagen del calendario.
 
-### Paso 3: Compartir o Guardar
+### Paso 3: Compartir o guardar
 
 - **📤 Compartir** → Publicar directamente en Instagram, LINE, X
 - **💾 Guardar** → Guardar la imagen en el móvil o ordenador
 
 ---
 
-## Qué Se Puede Configurar
+## Qué se puede configurar
 
 Pulsa el botón **⚙️Configuración** arriba a la derecha:
 
@@ -107,7 +105,7 @@ Pulsa el botón **⚙️Configuración** arriba a la derecha:
 | Idioma            | 日本語 / English / 中文 / 한국어 / नेपाली / ไทย / Tiếng Việt / Filipino / Español / Português / Français |
 | Inicio de semana  | Empieza domingo / Empieza lunes                                                                          |
 | Mostrar festivos  | Activar/Desactivar                                                                                       |
-| País/Región       | Elige tu país, los festivos se colorean auto.                                                            |
+| País/Región       | Elige tu país, los festivos se marcan automáticamente.                                                   |
 | Mostrar Rokuyo    | Mostrar días de suerte japoneses                                                                         |
 | Usar era japonesa | Mostrar "Reiwa 7" en lugar de "2025"                                                                     |
 | Nombre de tienda  | Nombre que aparece arriba izquierda del calendario                                                       |
@@ -117,7 +115,7 @@ Pulsa el botón **⚙️Configuración** arriba a la derecha:
 
 ---
 
-## Temas (Patrones de Color)
+## Temas (patrones de color)
 
 Elige el diseño con los botones de color debajo del calendario.
 
@@ -131,7 +129,7 @@ Puedes configurar diferentes temas para cada mes.
 
 ---
 
-## Función de Creación de Código QR
+## Función de creación de código QR
 
 Toca la pestaña "QR" arriba de la pantalla para abrir la página de creación de QR.
 
@@ -139,7 +137,7 @@ Toca la pestaña "QR" arriba de la pantalla para abrir la página de creación d
 - Personaliza el diseño del código QR (color, forma, logo)
 - Descarga el código QR creado
 
-### Por Qué Añadimos la Función QR
+### Por qué añadimos la función QR
 
 Algunos sitios gratuitos de creación de códigos QR pasan por sitios de anuncios sospechosos o servicios de redirección.
 
@@ -152,13 +150,13 @@ Si muestra una URL corta desconocida en lugar de la URL de tu tienda... ese cód
 Recomendamos recrearlo con esta app.
 
 La función de código QR de esta app funciona **completamente offline**.
-Como DENSO WAVE oficial, la URL introducida se convierte directamente en código QR sin ninguna modificación.
+Al igual que la propia DENSO WAVE, convertimos la URL introducida directamente en un código QR sin ninguna modificación.
 
 Úsalo con tranquilidad.
 
 ---
 
-## Instalar en el Móvil
+## Instalar en el móvil
 
 Esta app soporta PWA (Progressive Web App).
 
@@ -182,7 +180,7 @@ Después de instalar, también funciona offline.
 
 ---
 
-## Preguntas Frecuentes
+## Preguntas frecuentes
 
 ### P. ¿Se puede usar sin internet?
 
@@ -227,7 +225,7 @@ Si no lo necesitas, desactívalo.
 
 ---
 
-## Idiomas Soportados
+## Idiomas soportados
 
 日本語, English, 中文, 한국어, नेपाली, ไทย, Tiếng Việt, Filipino, Español, Português, Français
 
@@ -239,7 +237,7 @@ Quien empieza un negocio merece respeto. Esperamos que tu negocio prospere.
 
 ---
 
-## Países Soportados (Festivos)
+## Países soportados (festivos)
 
 Japón, EE.UU., Reino Unido, Alemania, Francia, Italia, España,
 China, Corea del Sur, Taiwán, Tailandia, Vietnam, Australia, Canadá, Brasil,
@@ -247,7 +245,7 @@ México, India, Singapur, Hong Kong, Nueva Zelanda
 
 ---
 
-## Si Tienes Problemas
+## Si tienes problemas
 
 Si no funciona bien, prueba lo siguiente:
 
@@ -264,7 +262,7 @@ Si no funciona bien, prueba lo siguiente:
 
 ---
 
-## Una Petición
+## Una petición
 
 Si encuentras esta app útil, por favor recomiéndala a otros propietarios de negocios que conozcas.
 
@@ -277,29 +275,6 @@ Mientras se pueda hacer en 3 minutos, haremos lo posible por cumplirlo.
 **3 min. Calendar** - ¡Completa el calendario de este mes mientras se cocina tu ramen instantáneo!
 
 _Apoyando a propietarios de negocios trabajadores_ 🍜
-
-## Documentación
-
-- [Funciones](docs/features.md)
-- [Arquitectura](docs/architecture.md)
-- [Contexto](docs/background.md)
-
-## Contribuir
-
-Se agradecen los informes de errores y los pull requests que corrijan errores. Al enviar uno, aceptas que kako-jun pueda usarlo, modificarlo y redistribuirlo.
-
-## Autor
-
-kako-jun
-
-- https://llll-ll.com
-- https://github.com/kako-jun
-
-## Licencia
-
-Copyright (c) 2025 kako-jun. Todos los derechos reservados. [LICENSE](LICENSE)
-
-Los materiales de terceros (código, fuentes, imágenes, datos) siguen bajo sus propias licencias. Las versiones publicadas anteriormente bajo otra licencia siguen disponibles bajo esa licencia.
 
 ## Documentación
 
