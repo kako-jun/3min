@@ -2,7 +2,7 @@
 
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-7030f117&format=image&theme=github" alt="Visitors" align="middle"></a>
-  <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-90f41cc7&format=image" alt="Welcome" align="middle"></a>
+  <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-7030f117&format=image" alt="Welcome" align="middle"></a>
 </p>
 
 **ประหยัดเวลาสำหรับเจ้าของกิจการที่ยุ่ง**
