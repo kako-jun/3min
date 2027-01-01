@@ -20,6 +20,11 @@
   <a href="./README.fr.md">Français</a>
 </p>
 
+<p align="center">
+  <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-7030f117&format=image&theme=github" alt="Visitors" align="middle"></a>
+  <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-7030f117&format=image" alt="Welcome" align="middle"></a>
+</p>
+
 **がんばる個人経営者の時短に**
 
 カップラーメンができる3分で、今月の営業カレンダーが完成。
