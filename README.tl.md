@@ -110,8 +110,8 @@ I-tap ang **⚙️Mga Setting** na button sa kanang itaas para sa mga sumusunod 
 | Gamitin ang Japanese Era | Ipakita ang "Reiwa 7" sa halip na "2025"                                                                 |
 | Pangalan ng Tindahan     | Pangalan na lalabas sa kaliwang itaas ng calendar                                                        |
 | Logo ng Tindahan         | Maliit na logo sa tabi ng pangalan                                                                       |
-| Larawan sa Background         | I-set ang gusto mong image bilang background                                                             |
-| Pamamahala ng Data          | Backup at restore ng na-input na data                                                                    |
+| Larawan sa Background    | I-set ang gusto mong image bilang background                                                             |
+| Pamamahala ng Data       | Backup at restore ng na-input na data                                                                    |
 
 ---
 

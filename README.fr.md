@@ -105,7 +105,7 @@ Touchez le bouton **⚙️Paramètres** en haut à droite :
 | Langue                   | 日本語 / English / 中文 / 한국어 / नेपाली / ไทย / Tiếng Việt / Filipino / Español / Português / Français |
 | Début de semaine         | Commence dimanche / Commence lundi                                                                       |
 | Afficher les fériés      | Activer/Désactiver                                                                                       |
-| Pays/Région              | Choisissez votre pays, les jours fériés sont colorés automatiquement.                                                      |
+| Pays/Région              | Choisissez votre pays, les jours fériés sont colorés automatiquement.                                    |
 | Afficher Rokuyo          | Afficher les jours de chance japonais                                                                    |
 | Utiliser l'ère japonaise | Afficher "Reiwa 7" au lieu de "2025"                                                                     |
 | Nom du commerce          | Nom affiché en haut à gauche du calendrier                                                               |
