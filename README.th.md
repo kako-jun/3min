@@ -1,5 +1,19 @@
 # 3 min. Calendar
 
+<p align="center">
+  <a href="./README.md">日本語</a> ・
+  <a href="./README.en.md">English</a> ・
+  <a href="./README.zh.md">中文</a> ・
+  <a href="./README.ko.md">한국어</a> ・
+  <a href="./README.th.md">ไทย</a> ・
+  <a href="./README.vi.md">Tiếng Việt</a> ・
+  <a href="./README.ne.md">नेपाली</a> ・
+  <a href="./README.tl.md">Filipino</a> ・
+  <a href="./README.es.md">Español</a> ・
+  <a href="./README.pt.md">Português</a> ・
+  <a href="./README.fr.md">Français</a>
+</p>
+
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-7030f117&format=image&theme=github" alt="Visitors" align="middle"></a>
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-7030f117&format=image" alt="Welcome" align="middle"></a>
@@ -10,6 +24,8 @@
 สร้างปฏิทินธุรกิจเดือนนี้ได้ภายใน 3 นาที
 
 แชร์ไปยัง Instagram หรือ LINE ให้ลูกค้าได้ทันที
+
+**https://3min.llll-ll.com**
 
 ---
 
@@ -259,3 +275,26 @@
 **3 min. Calendar** - สร้างปฏิทินเดือนนี้ระหว่างรอบะหมี่กึ่งสำเร็จรูป!
 
 _เชียร์เจ้าของกิจการที่ทำงานหนัก_ 🍜
+
+## เอกสาร
+
+- [ฟีเจอร์](docs/features.md)
+- [สถาปัตยกรรม](docs/architecture.md)
+- [ความเป็นมา](docs/background.md)
+
+## การมีส่วนร่วม
+
+ยินดีรับรายงานข้อบกพร่องและ Pull Request ที่แก้ไขข้อบกพร่อง การส่ง Pull Request ถือว่าคุณยินยอมให้ kako-jun ใช้ แก้ไข และเผยแพร่ต่อได้
+
+## ผู้พัฒนา
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
+## สัญญาอนุญาต
+
+Copyright (c) 2025 kako-jun. สงวนลิขสิทธิ์ทั้งหมด [LICENSE](LICENSE)
+
+เนื้อหาของบุคคลที่สาม (โค้ด ฟอนต์ รูปภาพ ข้อมูล) ยังคงอยู่ภายใต้สัญญาอนุญาตของแต่ละรายการ เวอร์ชันที่เคยเผยแพร่ภายใต้สัญญาอนุญาตอื่นยังคงใช้ได้ภายใต้สัญญาอนุญาตนั้น

@@ -1,13 +1,7 @@
 # 3 min. Calendar
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Made%20with-React-61DAFB?logo=react" alt="Made with React">
-  <img src="https://img.shields.io/badge/Build-Vite-646CFF?logo=vite" alt="Build with Vite">
-  <img src="https://img.shields.io/badge/PWA-Offline%20Ready-5A0FC8?logo=pwa" alt="PWA Offline Ready">
-  <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
-</p>
-
-<p align="center">
+  <a href="./README.md">日本語</a> ・
   <a href="./README.en.md">English</a> ・
   <a href="./README.zh.md">中文</a> ・
   <a href="./README.ko.md">한국어</a> ・
@@ -21,6 +15,12 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Made%20with-React-61DAFB?logo=react" alt="Made with React">
+  <img src="https://img.shields.io/badge/Build-Vite-646CFF?logo=vite" alt="Build with Vite">
+  <img src="https://img.shields.io/badge/PWA-Offline%20Ready-5A0FC8?logo=pwa" alt="PWA Offline Ready">
+</p>
+
+<p align="center">
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-7030f117&format=image&theme=github" alt="Visitors" align="middle"></a>
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-7030f117&format=image" alt="Welcome" align="middle"></a>
 </p>
@@ -30,6 +30,8 @@
 カップラーメンができる3分で、今月の営業カレンダーが完成。
 
 InstagramやLINEで、お客様にサッと共有できます。
+
+**https://3min.llll-ll.com**
 
 ---
 
@@ -289,3 +291,26 @@ InstagramやLINEで、お客様にサッと共有できます。
 **3 min. Calendar** - カップラーメンができる間に、今月のカレンダー完成！
 
 _がんばる個人経営者を応援しています_ 🍜
+
+## ドキュメント
+
+- [機能](docs/features.md)
+- [アーキテクチャ](docs/architecture.md)
+- [背景](docs/background.md)
+
+## コントリビューション
+
+バグ報告と、バグを修正するプルリクエストを歓迎します。プルリクエストを送ることで、kako-jun がその内容を利用・改変・再配布することに同意したものとします。
+
+## 作者
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
+## ライセンス
+
+Copyright (c) 2025 kako-jun. All rights reserved.（無断での利用・複製・再配布はできません） [LICENSE](LICENSE)
+
+第三者の素材（コード・フォント・画像・データ）には、それぞれのライセンスが適用されます。 以前に別のライセンスで公開した版は、そのライセンスのまま利用できます。

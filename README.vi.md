@@ -1,5 +1,19 @@
 # 3 min. Calendar
 
+<p align="center">
+  <a href="./README.md">日本語</a> ・
+  <a href="./README.en.md">English</a> ・
+  <a href="./README.zh.md">中文</a> ・
+  <a href="./README.ko.md">한국어</a> ・
+  <a href="./README.th.md">ไทย</a> ・
+  <a href="./README.vi.md">Tiếng Việt</a> ・
+  <a href="./README.ne.md">नेपाली</a> ・
+  <a href="./README.tl.md">Filipino</a> ・
+  <a href="./README.es.md">Español</a> ・
+  <a href="./README.pt.md">Português</a> ・
+  <a href="./README.fr.md">Français</a>
+</p>
+
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-7030f117&format=image&theme=github" alt="Visitors" align="middle"></a>
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-7030f117&format=image" alt="Welcome" align="middle"></a>
@@ -10,6 +24,8 @@
 Tạo lịch kinh doanh tháng này chỉ trong 3 phút.
 
 Chia sẻ ngay cho khách hàng qua Instagram hoặc LINE.
+
+**https://3min.llll-ll.com**
 
 ---
 
@@ -259,3 +275,26 @@ Nếu có thể thao tác trong 3 phút, chúng tôi sẽ cố gắng thực hi�
 **3 min. Calendar** - Hoàn thành lịch tháng này trong lúc chờ mì gói!
 
 _Ủng hộ các chủ doanh nghiệp chăm chỉ_ 🍜
+
+## Tài liệu
+
+- [Tính năng](docs/features.md)
+- [Kiến trúc](docs/architecture.md)
+- [Bối cảnh](docs/background.md)
+
+## Đóng góp
+
+Hoan nghênh báo cáo lỗi và pull request sửa lỗi. Khi gửi pull request, bạn đồng ý rằng kako-jun được sử dụng, chỉnh sửa và phân phối lại nội dung đó.
+
+## Tác giả
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
+## Giấy phép
+
+Copyright (c) 2025 kako-jun. Bảo lưu mọi quyền. [LICENSE](LICENSE)
+
+Tài liệu của bên thứ ba (mã nguồn, phông chữ, hình ảnh, dữ liệu) vẫn theo giấy phép riêng của chúng. Các phiên bản đã phát hành trước đây theo giấy phép khác vẫn được dùng theo giấy phép đó.

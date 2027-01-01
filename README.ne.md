@@ -1,5 +1,19 @@
 # 3 min. Calendar
 
+<p align="center">
+  <a href="./README.md">日本語</a> ・
+  <a href="./README.en.md">English</a> ・
+  <a href="./README.zh.md">中文</a> ・
+  <a href="./README.ko.md">한국어</a> ・
+  <a href="./README.th.md">ไทย</a> ・
+  <a href="./README.vi.md">Tiếng Việt</a> ・
+  <a href="./README.ne.md">नेपाली</a> ・
+  <a href="./README.tl.md">Filipino</a> ・
+  <a href="./README.es.md">Español</a> ・
+  <a href="./README.pt.md">Português</a> ・
+  <a href="./README.fr.md">Français</a>
+</p>
+
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-7030f117&format=image&theme=github" alt="Visitors" align="middle"></a>
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-7030f117&format=image" alt="Welcome" align="middle"></a>
@@ -10,6 +24,8 @@
 यस महिनाको व्यापार क्यालेन्डर ३ मिनेटमा बनाउनुहोस्।
 
 Instagram वा LINE मा ग्राहकहरूलाई तुरुन्तै साझा गर्नुहोस्।
+
+**https://3min.llll-ll.com**
 
 ---
 
@@ -259,3 +275,26 @@ DENSO WAVE आधिकारिक जस्तै, इनपुट गरि�
 **3 min. Calendar** - चाउचाउ पाक्ने समयमा यस महिनाको क्यालेन्डर तयार!
 
 _मेहनती व्यवसायीहरूलाई समर्थन गर्दै_ 🍜
+
+## कागजात
+
+- [सुविधाहरू](docs/features.md)
+- [आर्किटेक्चर](docs/architecture.md)
+- [पृष्ठभूमि](docs/background.md)
+
+## योगदान
+
+बग रिपोर्ट र बग सुधार्ने pull request लाई स्वागत छ। pull request पठाएर तपाईं kako-jun ले त्यसलाई प्रयोग, परिमार्जन र पुनर्वितरण गर्न सक्ने कुरामा सहमत हुनुहुन्छ।
+
+## लेखक
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
+## इजाजतपत्र
+
+Copyright (c) 2025 kako-jun. सर्वाधिकार सुरक्षित। [LICENSE](LICENSE)
+
+तेस्रो पक्षका सामग्री (कोड, फन्ट, तस्बिर, डाटा) आ-आफ्नै इजाजतपत्र अन्तर्गत रहन्छन्। पहिले अर्को इजाजतपत्रमा जारी गरिएका संस्करणहरू सोही इजाजतपत्र अन्तर्गत उपलब्ध रहन्छन्।

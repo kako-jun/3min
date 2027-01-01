@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "author": "kako-jun",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

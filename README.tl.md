@@ -1,5 +1,19 @@
 # 3 min. Calendar
 
+<p align="center">
+  <a href="./README.md">日本語</a> ・
+  <a href="./README.en.md">English</a> ・
+  <a href="./README.zh.md">中文</a> ・
+  <a href="./README.ko.md">한국어</a> ・
+  <a href="./README.th.md">ไทย</a> ・
+  <a href="./README.vi.md">Tiếng Việt</a> ・
+  <a href="./README.ne.md">नेपाली</a> ・
+  <a href="./README.tl.md">Filipino</a> ・
+  <a href="./README.es.md">Español</a> ・
+  <a href="./README.pt.md">Português</a> ・
+  <a href="./README.fr.md">Français</a>
+</p>
+
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-7030f117&format=image&theme=github" alt="Visitors" align="middle"></a>
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-7030f117&format=image" alt="Welcome" align="middle"></a>
@@ -10,6 +24,8 @@
 Gumawa ng business calendar ngayong buwan sa loob lamang ng 3 minuto.
 
 Ibahagi kaagad sa mga customer sa Instagram o LINE.
+
+**https://3min.llll-ll.com**
 
 ---
 
@@ -259,3 +275,26 @@ Kung magagawa sa loob ng 3 minuto, gagawin namin ang aming makakaya.
 **3 min. Calendar** - Kumpletuhin ang calendar ngayong buwan habang nagluluto ng instant noodles!
 
 _Sumusuporta sa masipag na mga may-ari ng negosyo_ 🍜
+
+## Dokumentasyon
+
+- [Mga feature](docs/features.md)
+- [Arkitektura](docs/architecture.md)
+- [Background](docs/background.md)
+
+## Pag-aambag
+
+Malugod na tinatanggap ang mga ulat ng bug at mga pull request na nag-aayos ng bug. Sa pagpapadala nito, sumasang-ayon ka na maaaring gamitin, baguhin at ipamahagi muli ito ni kako-jun.
+
+## May-akda
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
+## Lisensya
+
+Copyright (c) 2025 kako-jun. Nakalaan ang lahat ng karapatan. [LICENSE](LICENSE)
+
+Ang mga materyal ng third party (code, font, larawan, data) ay nananatili sa ilalim ng kani-kanilang lisensya. Ang mga bersyong dating inilabas sa ilalim ng ibang lisensya ay magagamit pa rin sa ilalim ng lisensyang iyon.

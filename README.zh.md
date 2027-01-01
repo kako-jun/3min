@@ -1,5 +1,19 @@
 # 3 min. Calendar
 
+<p align="center">
+  <a href="./README.md">日本語</a> ・
+  <a href="./README.en.md">English</a> ・
+  <a href="./README.zh.md">中文</a> ・
+  <a href="./README.ko.md">한국어</a> ・
+  <a href="./README.th.md">ไทย</a> ・
+  <a href="./README.vi.md">Tiếng Việt</a> ・
+  <a href="./README.ne.md">नेपाली</a> ・
+  <a href="./README.tl.md">Filipino</a> ・
+  <a href="./README.es.md">Español</a> ・
+  <a href="./README.pt.md">Português</a> ・
+  <a href="./README.fr.md">Français</a>
+</p>
+
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-7030f117&format=image&theme=github" alt="Visitors" align="middle"></a>
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-7030f117&format=image" alt="Welcome" align="middle"></a>
@@ -10,6 +24,8 @@
 只需3分钟，即可完成本月的营业日历。
 
 轻松分享到Instagram或LINE，与顾客快速沟通。
+
+**https://3min.llll-ll.com**
 
 ---
 
@@ -269,3 +285,26 @@
 **3 min. Calendar** - 泡面的时间，就能完成本月日历！
 
 _支持努力奋斗的个体经营者_ 🍜
+
+## 文档
+
+- [功能](docs/features.md)
+- [架构](docs/architecture.md)
+- [背景](docs/background.md)
+
+## 贡献
+
+欢迎提交错误报告和修复错误的 Pull Request。提交即表示您同意 kako-jun 可以使用、修改和再分发其内容。
+
+## 作者
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
+## 许可证
+
+Copyright (c) 2025 kako-jun. 保留所有权利。 [LICENSE](LICENSE)
+
+第三方素材（代码、字体、图片、数据）仍适用其各自的许可证。 此前以其他许可证发布的版本，仍可按该许可证使用。

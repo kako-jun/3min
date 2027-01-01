@@ -1,5 +1,19 @@
 # 3 min. Calendar
 
+<p align="center">
+  <a href="./README.md">日本語</a> ・
+  <a href="./README.en.md">English</a> ・
+  <a href="./README.zh.md">中文</a> ・
+  <a href="./README.ko.md">한국어</a> ・
+  <a href="./README.th.md">ไทย</a> ・
+  <a href="./README.vi.md">Tiếng Việt</a> ・
+  <a href="./README.ne.md">नेपाली</a> ・
+  <a href="./README.tl.md">Filipino</a> ・
+  <a href="./README.es.md">Español</a> ・
+  <a href="./README.pt.md">Português</a> ・
+  <a href="./README.fr.md">Français</a>
+</p>
+
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-7030f117&format=image&theme=github" alt="Visitors" align="middle"></a>
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-7030f117&format=image" alt="Welcome" align="middle"></a>
@@ -10,6 +24,8 @@
 Crie o calendário de negócios deste mês em apenas 3 minutos.
 
 Compartilhe instantaneamente com seus clientes no Instagram ou LINE.
+
+**https://3min.llll-ll.com**
 
 ---
 
@@ -259,3 +275,26 @@ Enquanto puder ser feito em 3 minutos, faremos o possível para atender.
 **3 min. Calendar** - Complete o calendário deste mês enquanto seu miojo cozinha!
 
 _Apoiando proprietários de negócios trabalhadores_ 🍜
+
+## Documentação
+
+- [Funcionalidades](docs/features.md)
+- [Arquitetura](docs/architecture.md)
+- [Contexto](docs/background.md)
+
+## Contribuindo
+
+Relatos de bugs e pull requests com correções de bugs são bem-vindos. Ao enviar um, você concorda que kako-jun pode usá-lo, modificá-lo e redistribuí-lo.
+
+## Autor
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
+## Licença
+
+Copyright (c) 2025 kako-jun. Todos os direitos reservados. [LICENSE](LICENSE)
+
+Materiais de terceiros (código, fontes, imagens, dados) permanecem sob suas próprias licenças. Versões publicadas anteriormente sob outra licença continuam disponíveis sob essa licença.

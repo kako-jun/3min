@@ -1,5 +1,19 @@
 # 3 min. Calendar
 
+<p align="center">
+  <a href="./README.md">日本語</a> ・
+  <a href="./README.en.md">English</a> ・
+  <a href="./README.zh.md">中文</a> ・
+  <a href="./README.ko.md">한국어</a> ・
+  <a href="./README.th.md">ไทย</a> ・
+  <a href="./README.vi.md">Tiếng Việt</a> ・
+  <a href="./README.ne.md">नेपाली</a> ・
+  <a href="./README.tl.md">Filipino</a> ・
+  <a href="./README.es.md">Español</a> ・
+  <a href="./README.pt.md">Português</a> ・
+  <a href="./README.fr.md">Français</a>
+</p>
+
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-7030f117&format=image&theme=github" alt="Visitors" align="middle"></a>
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-7030f117&format=image" alt="Welcome" align="middle"></a>
@@ -10,6 +24,10 @@
 Créez le calendrier de votre entreprise ce mois-ci en seulement 3 minutes.
 
 Partagez-le instantanément avec vos clients sur Instagram ou LINE.
+
+**https://3min.llll-ll.com**
+
+**https://3min.llll-ll.com**
 
 ---
 
@@ -259,3 +277,43 @@ Tant que cela peut être fait en 3 minutes, nous ferons de notre mieux pour y r�
 **3 min. Calendar** - Complétez le calendrier de ce mois pendant que vos nouilles instantanées cuisent !
 
 _Soutenir les propriétaires d'entreprise travailleurs_ 🍜
+
+## Contribuer
+
+Les rapports de bogues et les pull requests corrigeant des bogues sont les bienvenus. En en envoyant une, vous acceptez que kako-jun puisse l’utiliser, la modifier et la redistribuer.
+
+## Auteur
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
+## Licence
+
+Copyright (c) 2025 kako-jun. Tous droits réservés. [LICENSE](LICENSE)
+
+Les éléments tiers (code, polices, images, données) restent soumis à leurs propres licences. Les versions publiées auparavant sous une autre licence restent disponibles sous cette licence.
+
+## Documentation
+
+- [Fonctionnalités](docs/features.md)
+- [Architecture](docs/architecture.md)
+- [Contexte](docs/background.md)
+
+## Contribuer
+
+Les rapports de bogues et les pull requests corrigeant des bogues sont les bienvenus. En en envoyant une, vous acceptez que kako-jun puisse l’utiliser, la modifier et la redistribuer.
+
+## Auteur
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
+## Licence
+
+Copyright (c) 2025 kako-jun. Tous droits réservés. [LICENSE](LICENSE)
+
+Les éléments tiers (code, polices, images, données) restent soumis à leurs propres licences. Les versions publiées auparavant sous une autre licence restent disponibles sous cette licence.

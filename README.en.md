@@ -1,5 +1,19 @@
 # 3 min. Calendar
 
+<p align="center">
+  <a href="./README.md">日本語</a> ・
+  <a href="./README.en.md">English</a> ・
+  <a href="./README.zh.md">中文</a> ・
+  <a href="./README.ko.md">한국어</a> ・
+  <a href="./README.th.md">ไทย</a> ・
+  <a href="./README.vi.md">Tiếng Việt</a> ・
+  <a href="./README.ne.md">नेपाली</a> ・
+  <a href="./README.tl.md">Filipino</a> ・
+  <a href="./README.es.md">Español</a> ・
+  <a href="./README.pt.md">Português</a> ・
+  <a href="./README.fr.md">Français</a>
+</p>
+
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-7030f117&format=image&theme=github" alt="Visitors" align="middle"></a>
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-7030f117&format=image" alt="Welcome" align="middle"></a>
@@ -10,6 +24,10 @@
 Create this month's business calendar in just 3 minutes.
 
 Share it instantly on Instagram or LINE with your customers.
+
+**https://3min.llll-ll.com**
+
+**https://3min.llll-ll.com**
 
 ---
 
@@ -270,3 +288,26 @@ As long as it can still be done in 3 minutes, we'll do our best to make it happe
 **3 min. Calendar** - Create this month's calendar while your instant noodles cook!
 
 _Supporting hardworking small business owners_ 🍜
+
+## Documentation
+
+- [Features](docs/features.md)
+- [Architecture](docs/architecture.md)
+- [Background](docs/background.md)
+
+## Contributing
+
+Bug reports and bug-fix pull requests are welcome. By sending one, you agree that kako-jun may use, modify and redistribute it.
+
+## Author
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
+## License
+
+Copyright (c) 2025 kako-jun. All rights reserved. [LICENSE](LICENSE)
+
+Third-party materials (code, fonts, images, data) remain under their own licenses. Versions previously released under another license remain available under that license.

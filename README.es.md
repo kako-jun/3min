@@ -1,5 +1,19 @@
 # 3 min. Calendar
 
+<p align="center">
+  <a href="./README.md">日本語</a> ・
+  <a href="./README.en.md">English</a> ・
+  <a href="./README.zh.md">中文</a> ・
+  <a href="./README.ko.md">한국어</a> ・
+  <a href="./README.th.md">ไทย</a> ・
+  <a href="./README.vi.md">Tiếng Việt</a> ・
+  <a href="./README.ne.md">नेपाली</a> ・
+  <a href="./README.tl.md">Filipino</a> ・
+  <a href="./README.es.md">Español</a> ・
+  <a href="./README.pt.md">Português</a> ・
+  <a href="./README.fr.md">Français</a>
+</p>
+
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-7030f117&format=image&theme=github" alt="Visitors" align="middle"></a>
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-7030f117&format=image" alt="Welcome" align="middle"></a>
@@ -10,6 +24,10 @@
 Crea el calendario de negocio de este mes en solo 3 minutos.
 
 Compártelo al instante con tus clientes en Instagram o LINE.
+
+**https://3min.llll-ll.com**
+
+**https://3min.llll-ll.com**
 
 ---
 
@@ -259,3 +277,49 @@ Mientras se pueda hacer en 3 minutos, haremos lo posible por cumplirlo.
 **3 min. Calendar** - ¡Completa el calendario de este mes mientras se cocina tu ramen instantáneo!
 
 _Apoyando a propietarios de negocios trabajadores_ 🍜
+
+## Documentación
+
+- [Funciones](docs/features.md)
+- [Arquitectura](docs/architecture.md)
+- [Contexto](docs/background.md)
+
+## Contribuir
+
+Se agradecen los informes de errores y los pull requests que corrijan errores. Al enviar uno, aceptas que kako-jun pueda usarlo, modificarlo y redistribuirlo.
+
+## Autor
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
+## Licencia
+
+Copyright (c) 2025 kako-jun. Todos los derechos reservados. [LICENSE](LICENSE)
+
+Los materiales de terceros (código, fuentes, imágenes, datos) siguen bajo sus propias licencias. Las versiones publicadas anteriormente bajo otra licencia siguen disponibles bajo esa licencia.
+
+## Documentación
+
+- [Funciones](docs/features.md)
+- [Arquitectura](docs/architecture.md)
+- [Contexto](docs/background.md)
+
+## Contribuir
+
+Se agradecen los informes de errores y los pull requests que corrijan errores. Al enviar uno, aceptas que kako-jun pueda usarlo, modificarlo y redistribuirlo.
+
+## Autor
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
+## Licencia
+
+Copyright (c) 2025 kako-jun. Todos los derechos reservados. [LICENSE](LICENSE)
+
+Los materiales de terceros (código, fuentes, imágenes, datos) siguen bajo sus propias licencias. Las versiones publicadas anteriormente bajo otra licencia siguen disponibles bajo esa licencia.

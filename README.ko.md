@@ -1,5 +1,19 @@
 # 3 min. Calendar
 
+<p align="center">
+  <a href="./README.md">日本語</a> ・
+  <a href="./README.en.md">English</a> ・
+  <a href="./README.zh.md">中文</a> ・
+  <a href="./README.ko.md">한국어</a> ・
+  <a href="./README.th.md">ไทย</a> ・
+  <a href="./README.vi.md">Tiếng Việt</a> ・
+  <a href="./README.ne.md">नेपाली</a> ・
+  <a href="./README.tl.md">Filipino</a> ・
+  <a href="./README.es.md">Español</a> ・
+  <a href="./README.pt.md">Português</a> ・
+  <a href="./README.fr.md">Français</a>
+</p>
+
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-7030f117&format=image&theme=github" alt="Visitors" align="middle"></a>
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-7030f117&format=image" alt="Welcome" align="middle"></a>
@@ -10,6 +24,10 @@
 단 3분 만에 이번 달 영업 캘린더를 완성하세요.
 
 Instagram이나 LINE으로 고객에게 바로 공유할 수 있습니다.
+
+**https://3min.llll-ll.com**
+
+**https://3min.llll-ll.com**
 
 ---
 
@@ -259,3 +277,49 @@ Instagram이나 LINE으로 고객에게 바로 공유할 수 있습니다.
 **3 min. Calendar** - 라면 끓이는 동안 이번 달 캘린더 완성!
 
 _열심히 일하는 자영업자를 응원합니다_ 🍜
+
+## 문서
+
+- [기능](docs/features.md)
+- [아키텍처](docs/architecture.md)
+- [배경](docs/background.md)
+
+## 기여
+
+버그 신고와 버그를 수정하는 Pull Request를 환영합니다. Pull Request를 보내면 kako-jun이 그 내용을 사용, 수정, 재배포하는 데 동의한 것으로 간주합니다.
+
+## 만든 사람
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
+## 라이선스
+
+Copyright (c) 2025 kako-jun. All rights reserved. [LICENSE](LICENSE)
+
+제3자 자료(코드, 글꼴, 이미지, 데이터)에는 각각의 라이선스가 적용됩니다. 이전에 다른 라이선스로 공개한 버전은 해당 라이선스로 계속 이용할 수 있습니다.
+
+## 문서
+
+- [기능](docs/features.md)
+- [아키텍처](docs/architecture.md)
+- [배경](docs/background.md)
+
+## 기여
+
+버그 신고와 버그를 수정하는 Pull Request를 환영합니다. Pull Request를 보내면 kako-jun이 그 내용을 사용, 수정, 재배포하는 데 동의한 것으로 간주합니다.
+
+## 만든 사람
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
+## 라이선스
+
+Copyright (c) 2025 kako-jun. All rights reserved. [LICENSE](LICENSE)
+
+제3자 자료(코드, 글꼴, 이미지, 데이터)에는 각각의 라이선스가 적용됩니다. 이전에 다른 라이선스로 공개한 버전은 해당 라이선스로 계속 이용할 수 있습니다.
